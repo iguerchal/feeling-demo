@@ -158,6 +158,47 @@ input[type=range]{width:100%;height:28px;accent-color:var(--bl)}
 pre{margin:0;background:var(--n0);color:#D7E0F5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-height:240px}
 .bo .bub.th{background:var(--bg);color:var(--ink)}
 .rp{display:flex;gap:8px}.rp input{flex:1;min-width:0}
+
+/* ---- thème clair de l'application chauffeur ---- */
+.phone{background:#F4F6FB;color:#0A1638;border-color:#0A1638}
+.phone .scr p,.phone .s,.phone .hi .s,.phone .rs,.phone .ct,.phone .s3 span,.phone .pg span,.phone .bl,.phone .bv,.phone .fld,.phone .hl,.phone .hs{color:#56628A}
+.phone .c,.phone .pc,.phone .s3 div,.phone .mi,.phone .hero,.phone .wk,.phone .bub.th{background:#fff;border:1px solid #E3E8F3;color:#0A1638}
+.phone .hero{box-shadow:0 6px 18px rgba(10,22,56,.06)}
+.phone .hero .st{background:#F4F6FB;color:#0A1638}
+.phone .pg div{background:#F4F6FB}
+.phone .ok,.phone .chip.ok{color:#2F7D16}.phone .chip.ok{background:#E8F6D6}
+.phone .chip{background:#EEF1F8;color:#56628A}.phone .wt{color:#9A6700}.phone .ko{color:#B42318}
+.phone .tabs{background:#fff;border-top:1px solid #E3E8F3}.phone .tabs button{color:#7A86AB}.phone .tabs button.on{color:var(--bl)}
+.phone .btn.gh{border-color:#C9D2E6;color:#0A1638}.phone .lk{color:var(--bl)}
+.phone .ride{border-top-color:#E3E8F3}
+.phone .fl button{background:#EEF1F8;color:#56628A}.phone .fl button.on{background:#0A1638;color:#fff}
+.phone .tip{background:#F4F6FB;border-color:#C9D2E6;color:#56628A}
+.phone .fld input,.phone .fld select,.phone .snd input{background:#fff;color:#0A1638;border-color:#C9D2E6}
+.phone .wk button{background:#F4F6FB;color:#0A1638}.phone .wk span{color:#0A1638}
+.phone .sheet>div{background:#fff;color:#0A1638}
+.phone .app{color:#0A1638}.phone .add{border-color:#C9D2E6;color:#56628A}.phone .rel i{border-color:#fff}
+.phone .st4 div{background:#E3E8F3}.phone .st4 div.on{background:var(--bl)}
+.phone .spin{border-color:#E3E8F3;border-top-color:var(--bl)}
+.phone .mi .ic{background:#F4F6FB;color:var(--bl)}
+.phone .ctr{border:1px solid #E3E8F3}
+.phone [style*="color:var(--li)"]{color:#2F7D16!important}
+.phone .bub.th b{color:var(--bl)!important}
+.phone .av{color:#fff}
+/* cascade de paie */
+.cas{display:flex;flex-direction:column}
+.cl{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border-top:1px solid #E3E8F3;color:#0A1638}
+.cas>.cl:first-child{border-top:0}
+.cl .lab2{display:block;font-weight:600;font-size:15px}.cl .sub2{display:block;font-size:12.5px;color:#56628A}
+.cl .amt{font-family:Sora,sans-serif;font-weight:600;font-size:15px;white-space:nowrap}
+.cl .pc2{font-size:11.5px;color:#56628A;font-weight:600;width:44px;text-align:right}
+.cl.sb{background:#F4F6FB;border-radius:12px;border:0;padding:10px 12px;margin:6px 0;font-weight:700}
+.cl.sb .amt{font-weight:800}
+.cx{background:#F4F6FB;border-radius:12px;padding:12px 14px;font-size:13px;color:#56628A;display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.cx .kv span:last-child{color:#0A1638}
+.netbig{background:#0A1638;color:#fff;border-radius:18px;padding:18px;margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.netbig span{font-size:13px;color:#A3B3DC;font-weight:600}.netbig b{font-family:Sora,sans-serif;font-size:36px;font-weight:800;color:#C8F53C;line-height:1.1}
+.wrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E3E8F3;border-radius:18px;padding:16px;width:100%;color:#0A1638;min-height:64px}
+.big2{font-family:Sora,sans-serif;font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.5px;color:#0A1638}
 @media(max-width:1020px){
  .sw{display:flex;max-width:none}.sw button{white-space:nowrap}.tag,.tb.nd,.tb.rs span{display:none}.tb.rs{padding:0 11px}.top{padding:8px 12px}.logo{font-size:16px;letter-spacing:2px}
  .stage{display:block;padding:0;max-width:none}
@@ -304,27 +345,42 @@ function onboard(d){
   <div class="s">Signez dans le cadre</div><canvas class="sig" id="sig" width="640" height="240" aria-label="Zone de signature"></canvas>
   <button class="btn gh sm" data-act="clearSig">Effacer</button><div class="grow"></div><button class="btn" data-act="sign">Signer électroniquement</button></div>`;
 }
+
+function cascade(d,old){
+ const c=calc(d,old),k=old?'o':'n',P=v=>c.ttc?Math.round(v/c.ttc*100)+' %':'';
+ const ln=(key,lab,sub,amt,pc,exp)=>{const o=S.open['c'+k+key];return `<button class="cl" data-act="open" data-k="c${k}${key}" aria-expanded="${!!o}"><span class="grow"><span class="lab2">${lab}</span>${sub?`<span class="sub2">${sub}</span>`:''}</span><span class="amt">${amt}</span><span class="pc2">${pc}</span><span style="color:#56628A;display:flex;transform:rotate(${o?90:0}deg)">${ic('chev',15)}</span></button>${o?`<div class="cx">${exp}</div>`:''}`;};
+ const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+ const pl=Object.keys(c.by).map(p=>`<div class="cl"><span>${mono(p,30)}</span><span class="grow"><span class="lab2">${PLAT[p].n}</span><span class="sub2">${c.by[p].n} courses</span></span><span class="amt">${eur(c.by[p].m)}</span><span class="pc2">${P(c.by[p].m)}</span><span style="width:15px"></span></div>`).join('')||'<p>Aucune course cette semaine.</p>';
+ return `<div class="cas">${pl}
+ <div class="cl sb"><span class="grow">Chiffre d'affaires brut</span><span class="amt">${eur(c.ttc)}</span></div>
+ ${ln('tva','TVA reversée à l\'État','Collectée moins celle de vos frais','− '+eur(c.tvaN),P(c.tvaN),kv(`TVA collectée (${S.r.tva} %)`,'− '+eur(c.tvaC))+kv('TVA déductible sur vos notes de frais','+ '+eur(c.tvaD)))}
+ ${ln('fra','Frais de gestion','Forfait de la semaine','− '+eur(c.gest),P(c.gest),'Paie, déclarations sociales et fiscales, assurance.')}
+ ${ln('cot','Cotisations sociales',`${S.r.cot} %, hors indemnités repas`,'− '+eur(c.cot),P(c.cot),kv('Base de calcul',eur(c.base))+kv(`Indemnités repas exonérées (${c.jours} jours)`,eur(c.indem))+'<div>Retraite, santé et prévoyance.</div>')}
+ ${ln('com','Commission de la coopérative',`${S.r.com} % du chiffre d'affaires hors taxes`,'− '+eur(c.com),P(c.com),kv('Chiffre d\'affaires hors taxes',eur(c.ht)))}
+ ${c.av||c.esp?`<div class="cl sb"><span class="grow">Rémunération nette</span><span class="amt">${eur(c.net)}</span></div>`:''}
+ ${c.av?ln('av','Avance déjà versée','','− '+eur(c.av),'','Acompte versé en cours de semaine.'):''}
+ ${c.esp?ln('esp','Espèces déjà encaissées','Payées directement par vos clients','− '+eur(c.esp),'','Ce montant est déjà entre vos mains.'):''}
+ <div class="netbig"><span>${old?'Versé sur votre compte':c.av||c.esp?'Reste à vous verser':'Net à percevoir'}</span><b>${eur(c.reste)}</b></div></div>`;
+}
 function scrHome(d){
- const c=calc(d),o=calc(d,true),lk=Object.keys(d.links),hd=`<div class="row hi"><div class="av">${ini(d)}</div><div class="grow"><div class="s">Bonjour</div><div class="h">${esc(d.prenom)}</div></div><span class="chip ok">Compte actif</span></div>`;
- if(!lk.length)return hd+`<div class="hero"><div class="hl">Bienvenue chez FEELING</div><div class="big" style="font-size:26px">Reliez vos plateformes</div><div class="hs">Reliez votre compte Uber, Bolt ou une autre plateforme une seule fois. Vos courses et votre chiffre d'affaires arrivent ensuite sans aucune saisie.</div><button class="btn" data-act="tab" data-t="plat">Relier mes plateformes</button></div>`;
- const dt=[0,0,0,0,0,0,0];d.rides.forEach(x=>dt[x.d]+=x.m);const mx=Math.max(...dt,1),dl=o.ttc?Math.round((c.ttc-o.ttc)/o.ttc*100):0;
- return hd+`<div class="hero"><div class="hl"><span>Chiffre d'affaires TTC</span><span>Semaine ${PERIOD}</span></div><div class="big">${eur(c.ttc)}</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="dl">${dl>=0?'+':'−'} ${Math.abs(dl)} %</span><span class="hs">par rapport à la semaine précédente</span></div></div>
- <div class="row" style="gap:10px"><button class="netc" data-act="tab" data-t="wal"><span>Net estimé</span><b>${eur(c.net)}</b></button><button class="btn gh sm grow" data-act="frais">${ic('plus',17)} Note de frais</button></div>
- <div class="s3"><div><b>${eur0(c.carte)}</b><span>Carte</span></div><div><b>${eur0(c.ttc-c.carte)}</b><span>Espèces</span></div><div><b>${eur0(c.n?c.ttc/c.n:0)}</b><span>Panier moyen</span></div></div>
+ const c=calc(d),lk=Object.keys(d.links),hd=`<div class="row hi"><div class="av">${ini(d)}</div><div class="grow"><div class="s">Bonjour</div><div class="h">${esc(d.prenom)}</div></div></div>`;
+ if(!lk.length)return hd+`<div class="hero"><div class="hl">Bienvenue chez FEELING</div><div class="big2" style="font-size:26px">Reliez vos plateformes</div><div class="hs">Reliez votre compte Uber, Bolt ou une autre plateforme une seule fois. Vos courses arrivent ensuite sans aucune saisie.</div><button class="btn" data-act="tab" data-t="plat">Relier mes plateformes</button></div>`;
+ const due=S.paid?0:c.reste;
+ return hd+`<div class="hero"><div class="hl"><span>${S.paid?'Versé cette semaine':'À percevoir cette semaine'}</span></div><div class="big2">${eur(S.paid?S.hist[d.id][0].m:due)}</div><div class="hs">Semaine ${PERIOD}</div>
+ <button class="btn b2" data-act="week" data-w="0">Voir le détail de ma paie</button></div>
+ <div class="c"><div class="kv" style="font-size:15px"><span>Chiffre d'affaires brut</span><span>${eur(c.ttc)}</span></div><div class="kv" style="font-size:15px"><span>Retenues</span><span>− ${eur(r2(c.ttc-c.net))}</span></div><div class="kv" style="font-size:15px"><span>Courses</span><span>${c.n}</span></div></div>
  <div class="c"><div class="ct">Mes plateformes <button class="lk" style="min-height:24px" data-act="tab" data-t="plat">Gérer</button></div><div class="apps"><button class="app" data-act="tab" data-t="plat"><span class="add">${ic('plus',22)}</span><span>Ajouter</span></button>${lk.map(p=>`<div class="app"><span class="rel">${mono(p,52)}<i>${ic('ok',11)}</i></span><span>${PLAT[p].n}</span></div>`).join('')}</div></div>
- <div class="c"><div class="ct">Chiffre d'affaires par plateforme</div><div>${lk.map(p=>{const b=c.by[p]||{m:0,n:0};return `<div class="ride">${mono(p,40)}<div class="grow"><div class="rt">${PLAT[p].n}</div><div class="rs">${b.n} courses · ${pct(b.m,c.ttc)} % du chiffre d'affaires</div></div><div class="lv">${eur(b.m)}</div></div>`;}).join('')}</div></div>
- <div class="c"><div class="ct">Chiffre d'affaires par jour</div><div class="bars" role="img" aria-label="Chiffre d'affaires par jour">${dt.map((v,i)=>`<div class="bc"><div class="bv">${v?Math.round(v):''}</div><div class="bw"><div class="bb${v===mx?' mx':''}" style="height:${Math.max(4,v/mx*100)}%"></div></div><div class="bl">${'LMMJVSD'[i]}</div></div>`).join('')}</div></div>
- <div class="c"><div class="ct">Dernières courses reçues <button class="lk" data-act="tab" data-t="wal" style="min-height:24px">Tout voir</button></div><div>${d.rides.slice(0,3).map(x=>`<div class="ride">${mono(x.p,36)}<div class="grow"><div class="rt">${x.f} → ${x.t}${x.nw?'<span class="new">nouveau</span>':''}</div><div class="rs">${dlab(x.d)} · ${x.h}</div></div><div class="lv">${eur(x.m)}</div></div>`).join('')}</div></div>`;
+ <button class="btn gh sm" data-act="frais">${ic('plus',17)} Ajouter une note de frais</button>`;
 }
 function scrWal(d){
- const o=!!S.wk,c=calc(d,o),h=S.hist[d.id],paid=!o&&S.paid,due=paid?0:c.reste,p0=dayD(0);
- return `<h1>Portefeuille</h1><div class="wk"><button data-act="wk" data-w="1" aria-label="Semaine précédente"${o?' disabled':''}>${ic('back',18)}</button><span>Semaine ${per(o)}</span><button data-act="wk" data-w="0" aria-label="Semaine suivante"${o?'':' disabled'}>${ic('chev',18)}</button></div>
- <div class="hero"><div class="hl"><span>${o?'Versé sur votre compte':c.av||c.esp?'Reste à verser':'Net à percevoir'}</span></div><div class="big">${eur(due)}</div><div class="hs">sur ${eur(c.ttc)} de chiffre d'affaires TTC</div>
- ${o?`<div class="st">Virement envoyé le lundi ${pad(p0.getDate())}/${pad(p0.getMonth()+1)}</div>`:paid?`<div class="st">Virement de ${eur(h[0].m)} envoyé le ${h[0].d}</div>`:S.req[d.id]?'<div class="st">Demande de virement envoyée, paiement en cours</div>':`<button class="btn" data-act="req"${due>0?'':' disabled'}>Demander mon virement</button>`}</div>
- <div class="s3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${eur(c.net)}</b><span>Rémunération nette, soit ${pct(c.net,c.ttc)} % du CA</span></div><div><b>${eur(r2(c.av+c.esp))}</b><span>Déjà perçu (avance, espèces)</span></div></div>
- <div class="c"><div class="ct">Où va votre chiffre d'affaires</div>${segHtml(c)}</div>
- <div class="c th-d"><div class="ct">Détail de votre rémunération</div>${calcHtml(d,'a',o)}<div class="s">Touchez une ligne pour voir comment elle est calculée.</div></div>
- <div class="c"><div class="ct">Détail des courses</div>${ridesHtml(d,o)}</div>`;
+ if(S.sub==='week'){const o=!!S.wk;return `<button class="lk" data-act="sub" data-s="">${ic('back',16)} Portefeuille</button><h1>Ma paie</h1><div class="wk"><button data-act="wk" data-w="1" aria-label="Semaine précédente"${o?' disabled':''}>${ic('back',18)}</button><span>Semaine ${per(o)}</span><button data-act="wk" data-w="0" aria-label="Semaine suivante"${o?'':' disabled'}>${ic('chev',18)}</button></div>
+  <div class="c">${cascade(d,o)}</div><p style="font-size:12.5px">Touchez une ligne pour voir comment elle est calculée.</p><div class="c"><div class="ct">Mes courses</div>${ridesHtml(d,o)}</div>`;}
+ const c=calc(d),o=calc(d,true),h=S.hist[d.id],due=S.paid?0:c.reste,p0=dayD(0);
+ return `<h1>Portefeuille</h1><div class="hero"><div class="hl"><span>Solde à recevoir</span></div><div class="big2">${eur(due)}</div>
+ ${S.paid?`<div class="st">Virement de ${eur(h[0].m)} envoyé le ${h[0].d}</div>`:S.req[d.id]?'<div class="st">Demande de virement envoyée, paiement en cours</div>':`<button class="btn" data-act="req"${due>0?'':' disabled'}>Demander mon virement</button>`}</div>
+ <div class="s so" style="font-weight:700;letter-spacing:1.2px">MES SEMAINES</div>
+ <button class="wrow" data-act="week" data-w="0"><span class="grow"><span class="t" style="display:block">Semaine ${per(0)}</span><span class="s">${S.paid?'Payée':'En cours de paiement'} · CA ${eur(c.ttc)}</span></span><b class="so">${eur(c.reste)}</b>${ic('chev',16)}</button>
+ <button class="wrow" data-act="week" data-w="1"><span class="grow"><span class="t" style="display:block">Semaine ${per(1)}</span><span class="s ok">Payée le ${pad(p0.getDate())}/${pad(p0.getMonth()+1)} · CA ${eur(o.ttc)}</span></span><b class="so">${eur(o.reste)}</b>${ic('chev',16)}</button>`;
 }
 function scrPlat(d){
  const c=calc(d);
@@ -503,6 +559,7 @@ document.addEventListener('click',e=>{
  if(a==='link')S.sheet={t:'link',p:el.dataset.p};
  if(a==='frais')S.sheet={t:'frais'};
  if(a==='wk'){S.wk=+el.dataset.w;S.all=false;}
+ if(a==='week'){S.tab='wal';S.sub='week';S.wk=+el.dataset.w;S.all=false;}
  if(a==='addFrais'){const m=parseFloat(String($('fr_m').value).replace(',','.'));if(!(m>0)){toast('Indiquez le montant de la note de frais');return;}d.frais.push({l:$('fr_l').value,ttc:r2(m),tva:20});S.sheet=null;S.sepa='';toast('Note de frais ajoutée : '+eur(r2(m-m/1.2))+' de TVA récupérée');}
  if(a==='closeSheet')S.sheet=null;
  if(a==='doLink'){const p=S.sheet.p,m=$('lk_m').value.trim()||mail(d);S.sheet.busy=true;setTimeout(()=>{d.links[p]={mail:m,since:today()};const k=p==='uber'?14:9;d.rides.push(...gen(Date.now()%9973,p,k,d.days));srt(d.rides);S.sheet=null;S.last[p]='auj. à '+hm();S.paid=false;S.sepa='';render();toast(`Compte ${PLAT[p].n} relié : ${k} courses reçues, aucune saisie`);},1700);}
