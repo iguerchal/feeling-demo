@@ -4,295 +4,546 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FEELING : démo de l'application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1B3F;--navy2:#13295A;--line:#1E3266;--blue:#2563FF;--lime:#C6F432;--mute:#A9B8DC;--bg:#F2F5FB;--ink2:#55628A}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--navy)}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
-.logo{font-weight:800;letter-spacing:3px;font-size:19px}.logo i{color:var(--lime);font-style:normal}
-.top .tag{font-size:12px;color:var(--mute);flex:1}
-.sw{display:none;gap:6px}
-.sw button,.reset{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #3A529A;background:transparent;color:#fff;font-weight:600;font-size:13px}
-.sw button.on{background:var(--lime);color:var(--navy);border-color:var(--lime)}
-.stage{display:flex;gap:26px;padding:22px;align-items:flex-start;max-width:1500px;margin:0 auto}
-#phoneWrap{flex:0 0 392px;position:sticky;top:14px}
-.cap{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--ink2);margin:0 0 10px 6px}
-.phone{background:var(--navy);color:#fff;border-radius:38px;border:8px solid #050D22;height:780px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(11,27,63,.25)}
-.scr{flex:1;overflow-y:auto;padding:24px 20px 18px;display:flex;flex-direction:column;gap:14px}
-.scr h1{margin:0;font-size:26px;line-height:1.15}
-.scr p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
-.prog{display:flex;gap:6px}.prog div{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog div.on{background:var(--lime)}
-.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
-.fld input{height:48px;border-radius:12px;border:1.5px solid #3A529A;background:var(--navy2);color:#fff;padding:0 14px;font-size:15px}
-.btn{min-height:50px;border-radius:14px;border:0;background:var(--lime);color:var(--navy);font-weight:700;font-size:15px;padding:0 16px}
+:root{--n0:#050B1F;--n1:#0A1638;--n2:#111F4D;--n3:#1B2D68;--ln:#243879;--bl:#2B5BFF;--li:#C8F53C;--mu:#A3B3DC;--bg:#F3F5FB;--ink:#0A1638;--ink2:#56628A;--bd:#E3E8F3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+h1,h2,h3,p{margin:0}
+.so,.big,.num,h1,h2,.kpi b{font-family:Sora,Inter,system-ui,sans-serif}
+.num,.big,.lv,td.r{font-variant-numeric:tabular-nums}
+.grow{flex:1;min-width:0}.row{display:flex;align-items:center;gap:12px}
+svg{flex-shrink:0}
+/* barre du haut */
+.top{position:sticky;top:0;z-index:20;background:var(--n1);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 18px}
+.logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:3px;font-size:19px}.logo i{color:var(--li);font-style:normal}
+.tag{font-size:12px;color:var(--mu);flex:1}
+.sw{display:none;background:var(--n2);border-radius:12px;padding:3px;flex:1;max-width:260px}
+.sw button{flex:1;min-height:38px;border-radius:9px;color:var(--mu);font-weight:600;font-size:13px;text-align:center}
+.sw button.on{background:var(--li);color:var(--n1)}
+.tb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #33488F;color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+.stage{display:flex;gap:28px;padding:24px;align-items:flex-start;max-width:1560px;margin:0 auto}
+#pw{flex:0 0 392px;position:sticky;top:84px}
+.cap{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--ink2);margin:0 0 10px 8px}
+/* téléphone */
+.phone{position:relative;background:var(--n1);color:#fff;border-radius:44px;border:10px solid var(--n0);height:min(830px,calc(100vh - 140px));min-height:600px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(10,22,56,.28)}
+.scr{flex:1;overflow-y:auto;padding:22px 18px 22px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr h1{font-size:25px;font-weight:700;line-height:1.15}
+.scr p{font-size:14px;color:var(--mu)}
+.av{width:44px;height:44px;border-radius:22px;background:var(--bl);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;font-family:Sora,sans-serif}
+.hi .s{font-size:13px;color:var(--mu)}.hi .h{font-family:Sora,sans-serif;font-weight:700;font-size:20px}
+.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:20px;background:var(--n2);color:var(--mu);white-space:nowrap}
+.chip.ok{background:rgba(200,245,60,.14);color:var(--li)}
+.hero{background:var(--bl);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.hl{font-size:13px;font-weight:500;color:#DCE5FF;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.hl span{white-space:nowrap}
+.big{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.hs{font-size:13px;color:#DCE5FF}
+.btn{min-height:50px;border-radius:15px;background:var(--li);color:var(--n1);font-weight:700;font-size:15px;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .btn:disabled{opacity:.35;cursor:not-allowed}
-.btn.b2{background:var(--blue);color:#fff}.btn.ghost{background:transparent;border:1.5px solid var(--lime);color:var(--lime)}
-.btn.sm{min-height:44px;font-size:13px;border-radius:12px}
-.card{background:var(--navy2);border-radius:16px;padding:14px 16px}
-.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}
-.t{font-weight:600;font-size:15px}.s{font-size:13px;color:var(--mute)}
-.ok{color:var(--lime)}.wait{color:#FFD166}.ko{color:#FF9DA8}
-.tip{font-size:12px;line-height:1.45;background:#081430;border:1px dashed #3A529A;border-radius:12px;padding:10px 12px;color:var(--mute)}
-.tabs{display:flex;background:#081430;border-top:1px solid var(--line);padding:6px 6px 10px}
-.tabs button{flex:1;min-height:48px;background:none;border:0;color:var(--mute);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.tabs button.on{color:var(--lime)}
-.big{font-size:38px;font-weight:800;line-height:1}
-.kv{display:flex;justify-content:space-between;font-size:14px}.kv span:first-child{color:var(--mute)}
-.bars{display:flex;align-items:flex-end;gap:7px;height:74px}.bars div{flex:1;border-radius:5px;background:#3A529A}
-.bub{max-width:80%;padding:10px 13px;font-size:14px;line-height:1.4;border-radius:16px}
-.bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
-.bub.them{align-self:flex-start;background:var(--navy2);border-bottom-left-radius:4px}
-.send{display:flex;gap:8px}.send input{flex:1;min-width:0;height:48px;border-radius:24px;border:1.5px solid #3A529A;background:var(--navy2);color:#fff;padding:0 16px}
-canvas.sig{width:100%;height:120px;background:#fff;border-radius:12px;touch-action:none;display:block}
-.contract{background:#fff;color:var(--navy);border-radius:14px;padding:14px;font-size:12.5px;line-height:1.5;max-height:200px;overflow-y:auto}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9;max-width:90vw}
+.btn.b2{background:var(--bl);color:#fff}.btn.gh{background:transparent;border:1.5px solid var(--ln);color:#fff}.btn.sm{min-height:44px;font-size:13px;border-radius:12px;padding:0 14px}
+.hero .btn{margin-top:10px}.hero .st{margin-top:10px;background:rgba(5,11,31,.28);border-radius:12px;padding:11px 13px;font-size:13px;font-weight:600}
+.s3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.s3 div{background:var(--n2);border-radius:16px;padding:12px}.s3 b{display:block;font-family:Sora,sans-serif;font-size:20px}.s3 span{font-size:12px;color:var(--mu)}
+.c{background:var(--n2);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ct{font-size:13px;font-weight:600;color:var(--mu);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lk{color:var(--li);font-weight:600;font-size:13px;min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.seg{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}.seg i{display:block;min-width:3px}
+.leg{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.leg div{display:flex;align-items:center;gap:9px}.leg b{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.leg em{font-style:normal;font-size:12px;width:38px;text-align:right;opacity:.75}
+.bars{display:flex;gap:8px}.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bw{height:84px;width:100%;display:flex;align-items:flex-end}.bb{width:100%;border-radius:6px;background:#33488F}.bb.mx{background:var(--li)}
+.bv{font-size:10.5px;color:var(--mu);height:13px}.bl{font-size:11px;color:var(--mu);font-weight:600}
+.mono{box-shadow:inset 0 0 0 1px rgba(10,22,56,.14);border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-family:Sora,sans-serif;font-weight:800;flex-shrink:0}
+.ride{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln)}.ride:first-child{border-top:0}
+.rt{font-weight:600;font-size:14px}.rs{font-size:12px;color:var(--mu)}
+.new{font-size:10.5px;font-weight:700;background:var(--li);color:var(--n1);border-radius:8px;padding:1px 7px;margin-left:6px}
+.fl{display:flex;gap:8px;flex-wrap:wrap}
+.fl button{min-height:36px;padding:0 13px;border-radius:18px;background:var(--n1);color:var(--mu);font-weight:600;font-size:13px}.fl button.on{background:#fff;color:var(--n1)}
+/* calcul (thème sombre et clair) */
+.th-d{--cl:var(--ln);--cm:var(--mu);--cs:#0C1940;--cp:var(--li)}
+.th-l{--cl:var(--bd);--cm:var(--ink2);--cs:#F3F5FB;--cp:#1B7A34}
+.ln{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:9px 0;border-top:1px solid var(--cl)}
+.calc>.ln:first-child{border-top:0}
+.ll{display:block;font-weight:600;font-size:14.5px}.ls{display:block;font-size:12.5px;color:var(--cm)}
+.lv{font-family:Sora,sans-serif;font-weight:600;font-size:14.5px;white-space:nowrap}.lv.pos{color:var(--cp)}
+.cv{color:var(--cm);transition:transform .15s;display:flex}.cv.o{transform:rotate(90deg)}
+.tt{display:flex;gap:10px;background:var(--cs);border-radius:12px;padding:12px 14px;font-weight:700;font-size:14.5px;margin:4px 0}
+.tt span:last-child{font-family:Sora,sans-serif;white-space:nowrap}
+.fin{display:flex;align-items:center;gap:10px;border-radius:14px;padding:15px 16px;font-weight:700;margin-top:6px}
+.fin span:last-child{font-family:Sora,sans-serif;font-size:21px;font-weight:800;white-space:nowrap}
+.th-d .fin{background:var(--li);color:var(--n1)}.th-l .fin{background:var(--n1);color:#fff}.th-l .fin span:last-child{color:var(--li)}
+.lx{background:var(--cs);border-radius:12px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:7px;margin-bottom:10px;color:var(--cm)}
+.kv{display:flex;justify-content:space-between;gap:12px}.kv span:last-child{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.th-d .kv span:last-child{color:#fff}.th-l .kv span:last-child{color:var(--ink)}
+/* divers téléphone */
+.lr{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.pb{font-size:11px;font-weight:700;background:var(--cs);border-radius:8px;padding:1px 7px;color:var(--cm);white-space:nowrap}.pb.pos{color:var(--cp)}
+.dl{background:rgba(5,11,31,.3);border-radius:10px;padding:4px 10px;font-weight:700;font-size:13px;font-family:Sora,sans-serif}
+.netc{min-height:44px;border-radius:12px;background:var(--li);color:var(--n1);padding:5px 14px;display:flex;flex-direction:column;justify-content:center}.netc span{font-size:11px;font-weight:600}.netc b{font-family:Sora,sans-serif;font-size:15px}
+.apps{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:2px}.apps::-webkit-scrollbar{display:none}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#fff;flex-shrink:0;min-width:56px}.app .mono{border-radius:17px}
+.add{width:52px;height:52px;border-radius:17px;border:2px dashed #4A60A8;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.rel{position:relative;display:flex}.rel i{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--li);color:var(--n1);display:flex;align-items:center;justify-content:center;border:2px solid var(--n2)}
+.wk{display:flex;align-items:center;background:var(--n2);border-radius:14px;padding:4px}.wk span{flex:1;text-align:center;font-weight:600;font-size:14px}
+.wk button{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--n1)}.wk button:disabled{opacity:.3}
+.pc{background:var(--n2);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pg div{background:var(--n1);border-radius:12px;padding:9px 10px}.pg b{display:block;font-size:13.5px;font-family:Sora,sans-serif}.pg span{font-size:11px;color:var(--mu)}
+.t{font-weight:600;font-size:15px}.s{font-size:13px;color:var(--mu)}.ok{color:var(--li)}.wt{color:#FFD166}.ko{color:#FF9DA8}
+.tip{font-size:12.5px;background:#0C1940;border:1px dashed #33488F;border-radius:12px;padding:10px 12px;color:var(--mu)}
+.st4{display:flex;gap:6px}.st4 div{flex:1;height:5px;border-radius:3px;background:var(--ln)}.st4 div.on{background:var(--li)}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu)}
+.fld input,.fld select{height:50px;border-radius:13px;border:1.5px solid #33488F;background:var(--n2);color:#fff;padding:0 14px;font-size:16px}
+.mi{display:flex;align-items:center;gap:14px;background:var(--n2);border-radius:18px;padding:16px;width:100%;min-height:64px}
+.mi .ic{width:42px;height:42px;border-radius:13px;background:var(--n1);display:flex;align-items:center;justify-content:center;color:var(--li)}
+.bub{max-width:82%;padding:10px 13px;font-size:14px;border-radius:16px}
+.bub.me{align-self:flex-end;background:var(--bl);color:#fff;border-bottom-right-radius:4px}
+.bub.th{align-self:flex-start;background:var(--n2);border-bottom-left-radius:4px}
+.bub small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.snd{display:flex;gap:8px}.snd input{flex:1;min-width:0;height:50px;border-radius:25px;border:1.5px solid #33488F;background:var(--n2);color:#fff;padding:0 16px;font-size:16px}
+canvas.sig{width:100%;height:120px;background:#fff;border-radius:14px;touch-action:none;display:block}
+.ctr{background:#fff;color:var(--ink);border-radius:14px;padding:14px;font-size:12.5px;max-height:190px;overflow-y:auto}
+.tabs{display:flex;background:var(--n0);border-top:1px solid var(--n3);padding:6px 4px 10px}
+.tabs button{flex:1;min-height:52px;color:#7D8FC2;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tabs button.on{color:var(--li)}
+.sheet{position:absolute;inset:0;background:rgba(5,11,31,.72);display:flex;align-items:flex-end;z-index:5}
+.sheet>div{background:var(--n2);width:100%;border-radius:26px 26px 0 0;padding:22px 18px 26px;display:flex;flex-direction:column;gap:14px}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--n3);border-top-color:var(--li);animation:sp .8s linear infinite;align-self:center}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n0);color:#fff;padding:13px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:50;max-width:92vw;border:1px solid var(--n3)}
 /* back-office */
 #bo{flex:1;min-width:0}
-.bo{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(11,27,63,.08)}
-.bonav{background:var(--navy);display:flex;gap:6px;padding:10px;flex-wrap:wrap}
-.bonav button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
-.bonav button.on{background:var(--blue);color:#fff}
-.bonav .bd{background:var(--lime);color:var(--navy);border-radius:9px;padding:1px 7px;font-size:12px;margin-left:6px}
-.bob{padding:22px;display:flex;flex-direction:column;gap:18px;background:var(--bg)}
-.bob h2{margin:0;font-size:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.w{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.w.dark{background:var(--navy);color:#fff}
-.lab{font-size:12px;font-weight:700;letter-spacing:1.2px;color:#1D4ED8}.w.dark .lab{color:var(--lime)}
-.tw{background:#fff;border-radius:14px;overflow-x:auto}
+.bo{display:flex;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(10,22,56,.09);min-height:830px}
+.side{flex:0 0 218px;background:var(--n1);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.side button{display:flex;align-items:center;gap:11px;min-height:46px;padding:0 12px;border-radius:12px;color:var(--mu);font-weight:600;font-size:14px;white-space:nowrap}
+.side button.on{background:var(--bl);color:#fff}
+.bd{background:var(--li);color:var(--n1);border-radius:9px;padding:1px 7px;font-size:11.5px;font-weight:700;margin-left:auto}
+.main{flex:1;min-width:0;padding:26px;background:var(--bg);display:flex;flex-direction:column;gap:18px}
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mh h2{font-size:24px;font-weight:700;flex:1}
+.per{font-size:13px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g3 .kpi{padding:11px}.g3 .kpi b{font-size:14.5px}
+.kpi{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--bd)}
+.kpi span{font-size:12.5px;color:var(--ink2);font-weight:500}.kpi b{font-size:20px;font-weight:700;white-space:nowrap}.kpi small{font-size:12px;color:var(--ink2)}
+.kpi.dk{background:var(--n1);border-color:var(--n1);color:#fff}.kpi.dk span,.kpi.dk small{color:var(--mu)}.kpi.dk b{color:var(--li)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.w{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--bd);min-width:0}
+.w h3{font-size:15px;font-weight:700}
+.lab{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:#1D46D8}
+.mut{font-size:13px;color:var(--ink2)}
+.hb{display:flex;align-items:center;gap:10px;font-size:13.5px}.hb .tr{flex:1;height:10px;background:var(--bg);border-radius:5px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:5px;background:var(--bl)}
+.tw{background:#fff;border-radius:16px;overflow-x:auto;border:1px solid var(--bd)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:11px 13px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--ink2)}
-tr+tr td{border-top:1px solid #E6EBF5}td.r,th.r{text-align:right}
-tr.live{background:#EEF3FF}
+td,th{padding:12px 14px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--ink2);font-weight:600}
+tr+tr td,thead+tbody tr td{border-top:1px solid var(--bd)}td.r,th.r{text-align:right}
+tr.ck{cursor:pointer}tr.ck:hover td{background:#F7F9FD}tr.sl td{background:#EEF3FF}
 .pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block}
-.p-ok{background:#E4F7B8;color:#2C4A00}.p-w{background:#FFF1CC;color:#6B4A00}.p-b{background:#E3ECFF;color:#1D4ED8}.p-k{background:#FDE3E0;color:#7A1A12}
-.a{min-height:42px;padding:0 14px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:600;font-size:13px}
-.a.l{background:var(--lime);color:var(--navy)}.a.o{background:#fff;color:var(--navy);border:1px solid #C9D2E6}.a.k{background:#fff;color:#B42318;border:1.5px solid #B42318}
+.p-ok{background:#E2F5C0;color:#2C4A00}.p-w{background:#FFF0C7;color:#6B4A00}.p-b{background:#E3EAFF;color:#1D46D8}.p-k{background:#FDE3E0;color:#7A1A12}.p-g{background:var(--bg);color:var(--ink2)}
+.a{min-height:42px;padding:0 15px;border-radius:11px;background:var(--n1);color:#fff;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.a.l{background:var(--li);color:var(--n1)}.a.o{background:#fff;color:var(--ink);border:1px solid #C9D2E6}.a.k{background:#fff;color:#B42318;border:1.5px solid #B42318}.a.b{background:var(--bl)}
 .a:disabled{opacity:.4;cursor:not-allowed}
-.doc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid #E6EBF5}
-.doc img,.ph{width:84px;height:58px;border-radius:8px;object-fit:cover;background:#E6EBF5;border:1px dashed #9AA8C7;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink2);text-align:center}
-.num{width:86px;height:42px;border-radius:9px;border:1px solid #C9D2E6;padding:0 10px;font-weight:700;text-align:right}
-pre{margin:0;background:#081430;color:#D7E0F5;border-radius:12px;padding:14px;font-size:12px;line-height:1.5;overflow:auto;max-height:260px}
-.bo .bub.them{background:#F2F5FB;color:var(--navy)}
-.reply{display:flex;gap:8px}.reply input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid #C9D2E6;padding:0 12px}
-.muted{font-size:13px;color:var(--ink2)}
-@media(max-width:980px){
- .sw{display:flex}.stage{padding:12px;display:block}
- #phoneWrap{position:static;max-width:420px;margin:0 auto}
- body[data-v="bo"] #phoneWrap{display:none}body[data-v="app"] #bo{display:none}
- .phone{height:calc(100vh - 120px);min-height:560px}.cap{display:none}
+.doc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--bd)}
+.doc img,.ph{width:84px;height:58px;border-radius:9px;object-fit:cover;background:var(--bg);border:1px dashed #9AA8C7;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink2);text-align:center}
+.bav{width:34px;height:34px;border-radius:17px;background:#E3EAFF;color:#1D46D8;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;font-family:Sora,sans-serif;margin-right:10px;vertical-align:middle}
+.rl{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--bd)}.rl:first-of-type{border-top:0;padding-top:0}
+.rv{font-family:Sora,sans-serif;font-weight:700;font-size:15px;background:var(--n1);color:var(--li);border-radius:9px;padding:5px 11px;min-width:76px;text-align:center}
+input[type=range]{width:100%;height:28px;accent-color:var(--bl)}
+.inp{height:42px;border-radius:10px;border:1px solid #C9D2E6;padding:0 12px;background:#fff}
+.lvl{display:flex;gap:12px;align-items:flex-start}.lvl .n{width:30px;height:30px;border-radius:15px;background:var(--n1);color:var(--li);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Sora,sans-serif;flex-shrink:0;font-size:14px}
+pre{margin:0;background:var(--n0);color:#D7E0F5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-height:240px}
+.bo .bub.th{background:var(--bg);color:var(--ink)}
+.rp{display:flex;gap:8px}.rp input{flex:1;min-width:0}
+@media(max-width:1020px){
+ .sw{display:flex;max-width:none}.sw button{white-space:nowrap}.tag,.tb.nd,.tb.rs span{display:none}.tb.rs{padding:0 11px}.top{padding:8px 12px}.logo{font-size:16px;letter-spacing:2px}
+ .stage{display:block;padding:0;max-width:none}
+ #pw{position:static}.cap{display:none}
+ body[data-v=bo] #pw,body[data-v=app] #bo{display:none}
+ .phone{border:0;border-radius:0;height:calc(100vh - 60px);height:calc(100dvh - 60px);box-shadow:none}
+ #bo{padding:0}.bo{display:block;border-radius:0;box-shadow:none;overflow:visible}
+ .side{flex-direction:row;overflow-x:auto;padding:8px;position:sticky;top:60px;z-index:10;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .main{padding:16px 12px 40px}.mh h2{font-size:21px}
 }
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}.cv{transition:none}}
 </style>
 </head>
 <body data-v="app">
-<div class="top">
+<header class="top">
   <div class="logo">FEELING<i>.</i></div>
-  <div class="tag">Démo interactive, données d'exemple</div>
-  <div class="sw"><button id="swA" class="on" data-act="view" data-v="app">Chauffeur</button><button id="swB" data-act="view" data-v="bo">Back-office</button></div>
-  <button class="reset" data-act="reset">Réinitialiser</button>
-</div>
+  <span class="tag">Démo interactive · données d'exemple</span>
+  <div class="sw" role="group" aria-label="Choix de la vue"><button id="swA" class="on" data-act="view" data-v="app">Chauffeur</button><button id="swB" data-act="view" data-v="bo">Back-office</button></div>
+  <button class="tb nd" data-act="newd">Nouvelle inscription</button>
+  <button class="tb rs" data-act="reset" aria-label="Réinitialiser la démo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4.6 13a8 8 0 102-7.6L4 9"/></svg><span>Réinitialiser</span></button>
+</header>
 <div class="stage">
-  <section id="phoneWrap"><p class="cap">APPLICATION CHAUFFEUR</p><div class="phone" id="app"><div class="scr" style="justify-content:center;text-align:center;gap:16px"><h1>Ouvrez la démo dans un navigateur</h1><p>L'aperçu de fichier de votre téléphone ou de votre messagerie n'exécute pas la démo. Ouvrez ce fichier avec Chrome, Safari ou Edge, de préférence sur ordinateur.</p></div></div></section>
+  <section id="pw"><p class="cap">APPLICATION CHAUFFEUR</p><div class="phone" id="app"><div class="scr" style="justify-content:center;text-align:center"><h1>Ouvrez la démo dans un navigateur</h1><p>L'aperçu de fichier de votre téléphone ou de votre messagerie n'exécute pas la démo. Ouvrez-la avec Chrome, Safari ou Edge.</p></div></div></section>
   <section id="bo"></section>
 </div>
-<div id="toast"></div>
+<div id="toast" aria-live="polite"></div>
 <script>
-var DOCS=[['id',"Pièce d'identité"],['vtc','Carte professionnelle VTC'],['permis','Permis de conduire'],['rib','RIB']];
-var OTHERS=[{n:'Yanis Diallo',u:1390,b:620,code:'YANIS-3K8M'},{n:'Sofia Martin',u:980,b:500,code:'SOFIA-9P4X'},{n:'Nadia Roche',u:1265,b:0,code:'NADIA-5T1B'}];
-var LIVE={u:1120,b:622};
-var S;
-function init(){S={d:null,tab:'home',bo:'drivers',frais:8,cotis:18,prime:50,imp:{u:false,b:false},req:false,paid:false,sepa:'',slips:[],msgs:[],unreadA:0,unreadD:0,callback:false,checking:false,read:false,drawn:false,hist:[]};}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=n=>Math.round(n*100)/100, pad=n=>String(n).padStart(2,'0');
+const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur0=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const hm=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const today=()=>new Date().toLocaleDateString('fr-FR');
+const IC={home:'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z',rev:'M4 20V11M10 20V4M16 20v-7M21 20H3',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',doc:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',more:'M5 12h.01M12 12h.01M19 12h.01',users:'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.85M15.5 3.2a3.5 3.5 0 010 6.6',sli:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',chat:'M4 5h16v11H9l-5 4z',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z',ok:'M5 12l5 5L20 7',chev:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',down:'M12 4v11M7 11l5 5 5-5M5 20h14',up:'M12 16V5M7 10l5-5 5 5M5 20h14',tel:'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1C10.500 20 4 13.500 4 5a1 1 0 011-1z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',plus:'M12 5v14M5 12h14',send:'M5 12h14M13 6l6 6-6 6',wal:'M3 7h15a3 3 0 013 3v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7V6a2 2 0 012-2h11M17 14h.01',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'};
+const ic=(n,s)=>`<svg aria-hidden="true" width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n==='more'?3.2:2.1}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const PLAT={uber:{n:'Uber',k:'U',c:'#FFFFFF',t:'#0A1638'},bolt:{n:'Bolt',k:'B',c:'#1F9D6B',t:'#fff'},heetch:{n:'Heetch',k:'H',c:'#D6336C',t:'#fff'},freenow:{n:'FREENOW',k:'F',c:'#B45309',t:'#fff'},allocab:{n:'Allocab',k:'A',c:'#0E7490',t:'#fff'},lecab:{n:'LeCab',k:'L',c:'#6741D9',t:'#fff'}};
+const DOCS=[['id',"Pièce d'identité"],['vtc','Carte professionnelle VTC'],['permis','Permis de conduire'],['rib','RIB']];
+const LIEUX=['Gare','Aéroport','Centre-ville','Hôpital','Université','Zone commerciale','Stade','Port','Quartier d\'affaires','Parc des expositions','Vieille ville','Plage'];
+const JR=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const T0=new Date(),MON=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()-((T0.getDay()+6)%7)-7);
+const dayD=i=>new Date(MON.getFullYear(),MON.getMonth(),MON.getDate()+i);
+const dlab=(i,o)=>{const d=dayD(i-(o?7:0));return JR[i]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1);};
+const per=o=>{const a=dayD(o?-7:0),b=dayD(o?-1:6);return 'du '+a.getDate()+(a.getMonth()!==b.getMonth()?' '+MO[a.getMonth()]:'')+' au '+b.getDate()+' '+MO[b.getMonth()];};const PERIOD=per(0);
+const STMT=(()=>{const d=dayD(7);return 'lun. '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' à 06:00';})();
+function rnd(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gen(seed,p,n,days,nw){const R=rnd(seed),a=[];for(let i=0;i<n;i++){const f=Math.floor(R()*LIEUX.length),t=(f+1+Math.floor(R()*(LIEUX.length-1)))%LIEUX.length;a.push({p,d:days[Math.floor(R()*days.length)],h:pad(6+Math.floor(R()*17))+':'+pad(Math.floor(R()*60)),f:LIEUX[f],t:LIEUX[t],m:r2(10+R()*R()*105),cash:R()<.08,nw:!!nw});}return a;}
+const srt=a=>a.sort((x,y)=>(y.nw-x.nw)||(y.d-x.d)||(x.h<y.h?1:-1));
+const mail=d=>(d.prenom+'.'+d.nom).toLowerCase().normalize('NFD').replace(/[^a-z.]/g,'')+'@email.fr';
+function mk(id,prenom,nom,tel,seed,pl,frais,avance,days,more){
+ const d={id,prenom,nom,tel,step:'active',links:{},rides:[],old:[],frais,avance,days,docs:{},signed:'12/10/2026',idOk:true,slips:['Octobre 2026','Septembre 2026'],code:prenom.toUpperCase()+'-'+(seed*7919).toString(36).toUpperCase().slice(0,4),parrain:'',fil:[]};
+ DOCS.forEach(x=>d.docs[x[0]]={st:'ok'});
+ Object.keys(pl).forEach((p,i)=>{d.links[p]={mail:mail(d),since:pad(3+(seed+i*5)%25)+'/0'+(7+(seed+i)%3)+'/2026'};d.rides.push(...gen(seed+i*13,p,pl[p],days));d.old.push(...gen(seed+500+i*13,p,Math.max(2,pl[p]-3),days));});
+ srt(d.rides);srt(d.old);return Object.assign(d,more||{});
+}
+let S;
+function init(){
+ S={r:{tva:10,com:8,cot:22,repas:10,gest:15,prime:50},
+  drivers:[
+   mk('d1','Karim','Benali','06 12 34 56 78',11,{uber:22,bolt:12},[{l:'Carburant',ttc:96,tva:20},{l:'Entretien du véhicule',ttc:48,tva:20}],150,[0,1,2,4,5],{code:'KARIM-7F2Q',fil:[{n:'Hugo G.',act:true},{n:'Lina B.',act:false}]}),
+   mk('d2','Yanis','Diallo','06 23 45 67 89',23,{uber:25,bolt:10,heetch:6},[{l:'Carburant',ttc:132,tva:20}],0,[0,1,2,3,4,5]),
+   mk('d3','Sofia','Martin','06 34 56 78 90',37,{uber:17,bolt:11},[{l:'Carburant',ttc:84,tva:20}],0,[1,2,3,4,5],{parrain:'KARIM-7F2Q'}),
+   mk('d4','Nadia','Roche','06 45 67 89 01',53,{uber:24},[{l:'Carburant',ttc:78,tva:20}],0,[0,2,3,4,6])
+  ],
+  me:'d1',tab:'home',sub:'',bo:'dash',sel:'d1',prev:'d1',open:{},rf:'all',all:false,sheet:null,req:{},paid:false,sepa:'',hist:{},last:{},imp:null,
+  msgs:{d1:[{f:'d',t:'Bonjour, à quoi correspondent les frais de gestion ?',h:'09:12'},{f:'a',t:'Bonjour Karim, c\'est le forfait hebdomadaire qui couvre la paie et les déclarations. Le détail est dans l\'onglet Revenus.',h:'09:40'}]},
+  unA:0,unD:0,cb:{},checking:false,read:false,drawn:false,n:5,wk:0,sim:4000};
+ const l=mk('d5','Lucas','Petit','06 56 78 90 12',71,{},[],0,[0,1,2,3,4],{step:'docs',signed:'',idOk:false,slips:[],parrain:'SOFIA-'+(37*7919).toString(36).toUpperCase().slice(0,4)});
+ l.docs={id:{st:'pending',img:''},vtc:{st:'pending',img:''},permis:{st:'none'},rib:{st:'none'}};S.drivers.push(l);
+}
 init();
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function eur(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
-function now(){return new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
-function today(){return new Date().toLocaleDateString('fr-FR');}
-function calc(u,b){var brut=(S.imp.u?u:0)+(S.imp.b?b:0),f=Math.round(brut*S.frais)/100,c=Math.round(brut*S.cotis)/100;return{u:S.imp.u?u:0,b:S.imp.b?b:0,brut:brut,f:f,c:c,net:Math.round((brut-f-c)*100)/100};}
-function toast(m){var t=document.getElementById('toast');t.innerHTML='<div class="toast">'+esc(m)+'</div>';clearTimeout(toast.h);toast.h=setTimeout(function(){t.innerHTML='';},2600);}
-function allOk(){return DOCS.every(function(x){return S.d.docs[x[0]].st==='ok';});}
-function name(){return S.d.prenom+' '+S.d.nom;}
+const me=()=>S.drivers.find(d=>d.id===S.me), drv=id=>S.drivers.find(d=>d.id===id), act=()=>S.drivers.filter(d=>d.step==='active');
+const nm=d=>d.prenom+' '+d.nom, ini=d=>(d.prenom[0]+d.nom[0]).toUpperCase();
+const allOk=d=>DOCS.every(x=>d.docs[x[0]].st==='ok');
+const mono=(p,s)=>{const P=PLAT[p];s=s||38;return `<span class="mono" style="background:${P.c};color:${P.t};width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px" aria-hidden="true">${P.k}</span>`;};
+function toast(m){$('toast').innerHTML=`<div class="toast">${esc(m)}</div>`;clearTimeout(toast.h);toast.h=setTimeout(()=>{$('toast').innerHTML='';},3000);}
+
+/* ---------- moteur de calcul ---------- */
+function calc(d,old){
+ const r=S.r,by={},days={};let ttc=0,n=0,esp=0;
+ (old?d.old:d.rides).forEach(x=>{by[x.p]=by[x.p]||{m:0,n:0};by[x.p].m=r2(by[x.p].m+x.m);by[x.p].n++;ttc+=x.m;n++;days[x.d]=1;if(x.cash)esp+=x.m;});
+ ttc=r2(ttc);esp=r2(esp);
+ const tvaC=r2(ttc-ttc/(1+r.tva/100));
+ const tvaD=ttc?Math.min(tvaC,r2(d.frais.reduce((s,f)=>s+f.ttc-f.ttc/(1+f.tva/100),0))):0;
+ const tvaN=r2(tvaC-tvaD),ht=r2(ttc-tvaC),htN=r2(ttc-tvaN),com=r2(ht*r.com/100);
+ const gest=Math.min(r.gest*(d.gw||1),Math.max(0,r2(htN-com))),part=r2(htN-com-gest),jours=d.jf||Object.keys(days).length;
+ const indem=Math.min(r2(jours*r.repas),part),base=r2(part-indem),cot=r2(base*r.cot/100),net=r2(part-cot);
+ const av=old?0:Math.min(d.avance||0,net),es=Math.min(esp,r2(net-av)),reste=r2(net-av-es);
+ return{by,ttc,n,esp:es,carte:r2(ttc-esp),tvaC,tvaD,tvaN,ht,htN,com,gest,part,jours,indem,base,cot,net,av,reste};
+}
+function segs(c){return[['TVA reversée à l\'État',c.tvaN,'#5E72B8'],['FEELING : commission et frais',r2(c.com+c.gest),'#2B5BFF'],['Cotisations sociales',c.cot,'#AEBDFF'],['Net chauffeur',c.net,'#C8F53C']];}
+function segHtml(c){const a=segs(c);return `<div class="seg" role="img" aria-label="Répartition du chiffre d'affaires">${a.map(x=>`<i style="flex:${Math.max(x[1],.01)};background:${x[2]}"></i>`).join('')}</div><div class="leg">${a.map(x=>`<div><b style="background:${x[2]}"></b><span class="grow">${x[0]}</span><span class="num">${eur(x[1])}</span><em>${pct(x[1],c.ttc)} %</em></div>`).join('')}</div>`;}
+function calcHtml(d,px,old){
+ const c=calc(d,old),r=S.r,sim=d.id==='sim',np=Object.keys(c.by).length;
+ const P=v=>(c.ttc?v/c.ttc*100:0).toFixed(1).replace('.',',')+' %';
+ const row=(k,lab,sub,val,pb,cls,exp)=>{const o=S.open[px+k];return `<button class="ln" data-act="open" data-k="${px+k}" aria-expanded="${!!o}"><span class="grow"><span class="ll">${lab}</span>${sub?`<span class="ls">${sub}</span>`:''}</span><span class="lr"><span class="lv ${cls||''}">${val}</span>${pb?`<span class="pb ${cls||''}">${pb}</span>`:''}</span><span class="cv${o?' o':''}">${ic('chev',16)}</span></button>${o?`<div class="lx">${exp}</div>`:''}`;};
+ const tot=(l,v)=>`<div class="tt"><span class="grow">${l}</span><span>${v}</span></div>`;
+ const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+ return `<div class="calc">`+
+ row('ca','Chiffre d\'affaires TTC',sim?'Montant saisi pour la simulation':`${c.n} courses sur ${np} plateforme${np>1?'s':''}`,eur(c.ttc),'100 %','',sim?'Montant de simulation.':(Object.keys(c.by).map(p=>kv(`${PLAT[p].n} · ${c.by[p].n} courses`,eur(c.by[p].m))).join('')+kv('Payé par carte',eur(c.carte))+kv('Payé en espèces',eur(r2(c.ttc-c.carte)))||'Aucune course sur la période.'))+
+ row('tvc',`TVA collectée (${r.tva} %)`,'Reversée à l\'État','− '+eur(c.tvaC),'− '+P(c.tvaC),'',`Vos courses sont facturées TTC. La TVA de ${r.tva} % qu'elles contiennent est reversée à l'État : FEELING s'occupe de la déclaration.`)+
+ row('tvd','TVA déductible','Récupérée sur vos notes de frais','+ '+eur(c.tvaD),'+ '+P(c.tvaD),'pos',d.frais.map(f=>kv(`${esc(f.l)} (${eur(f.ttc)} TTC)`,'+ '+eur(r2(f.ttc-f.ttc/(1+f.tva/100))))).join('')+'<div>La TVA payée sur vos frais professionnels vient en déduction de la TVA collectée. Chaque note de frais augmente votre net.</div>')+
+ tot('Chiffre d\'affaires hors TVA',eur(c.htN))+
+ row('com',`Commission FEELING (${r.com} %)`,'Sur le chiffre d\'affaires hors taxes','− '+eur(c.com),'− '+P(c.com),'',kv('Chiffre d\'affaires hors taxes',eur(c.ht))+kv('Taux de commission',r.com+' %'))+
+ row('ges','Frais de gestion','Forfait hebdomadaire','− '+eur(c.gest),'− '+P(c.gest),'','Forfait fixe par semaine : paie, déclarations sociales et fiscales, assurance.')+
+ tot('Votre part avant cotisations',eur(c.part))+
+ row('ind','Indemnités repas',`${c.jours} jours travaillés × ${eur(r.repas)}`,eur(c.indem),'exonérées','pos','Les indemnités sont comprises dans votre part et versées sans cotisations sociales : elles augmentent ce que vous percevez.')+
+ row('cot',`Cotisations sociales (${r.cot} %)`,'URSSAF et prévoyance, hors indemnités','− '+eur(c.cot),'− '+P(c.cot),'',kv('Votre part',eur(c.part))+kv('Indemnités exonérées','− '+eur(c.indem))+kv('Base de cotisations',eur(c.base))+kv('Taux',r.cot+' %')+'<div>Elles financent votre retraite, votre couverture santé et votre prévoyance.</div>')+
+ (c.av||c.esp?tot('Rémunération nette',eur(c.net)):'')+
+ (c.av?row('av','Avance déjà versée','Acompte de la semaine','− '+eur(c.av),'','','Acompte versé en cours de semaine, déduit du virement.'):'')+
+ (c.esp?row('esp','Espèces déjà encaissées','Courses payées en espèces','− '+eur(c.esp),'','','Ces courses vous ont été payées directement par les clients : le montant est déjà entre vos mains, il est donc déduit du virement.'):'')+
+ `<div class="fin"><span class="grow">${old?'Versé sur votre compte':c.av||c.esp?'Reste à verser':'Net à percevoir'}</span><span>${eur(c.reste)}</span></div></div>`;
+}
+function ridesHtml(d,old){
+ const lk=Object.keys(d.links),a=(old?d.old:d.rides).filter(x=>S.rf==='all'||x.p===S.rf),sh=S.all?a:a.slice(0,7);
+ return `<div class="fl"><button data-act="rf" data-p="all" class="${S.rf==='all'?'on':''}">Toutes</button>${lk.map(p=>`<button data-act="rf" data-p="${p}" class="${S.rf===p?'on':''}">${PLAT[p].n}</button>`).join('')}</div><div>`+
+ (sh.map(x=>`<div class="ride">${mono(x.p,36)}<div class="grow"><div class="rt">${x.f} → ${x.t}${x.nw?'<span class="new">nouveau</span>':''}</div><div class="rs">${dlab(x.d,old)} · ${x.h} · ${PLAT[x.p].n} · ${x.cash?'espèces':'carte'}</div></div><div class="lv">${eur(x.m)}</div></div>`).join('')||'<p>Aucune course.</p>')+
+ `</div>${a.length>7?`<button class="lk" data-act="all">${S.all?'Réduire la liste':`Voir les ${a.length} courses`}</button>`:''}`;
+}
 
 /* ---------- application chauffeur ---------- */
-function prog(n){var h='<div class="prog">';for(var i=1;i<=4;i++)h+='<div'+(i<=n?' class="on"':'')+'></div>';return h+'</div>';}
-function app(){
- var d=S.d,h;
- if(!d){h='<div class="scr">'+prog(1)+'<h1>Rejoignez FEELING</h1><p>Créez votre compte chauffeur en quelques minutes.</p>'+
-  '<label class="fld">Prénom<input id="f_p" autocomplete="given-name"></label><label class="fld">Nom<input id="f_n" autocomplete="family-name"></label>'+
-  '<label class="fld">Téléphone<input id="f_t" inputmode="tel" autocomplete="tel"></label><label class="fld">Code de parrainage (facultatif)<input id="f_c" placeholder="Ex. YANIS-3K8M"></label>'+
-  '<div style="flex:1"></div><button class="btn" data-act="signup">Créer mon compte</button></div>';return h;}
- if(d.step==='docs'){
-  h='<div class="scr">'+prog(2)+'<h1>Vos documents</h1><p>Déposez une photo de chaque document. Notre équipe les valide, puis votre contrat vous est proposé.</p>';
-  DOCS.forEach(function(x){var o=d.docs[x[0]],st,bt='';
-   if(o.st==='none'){st='<div class="s">À déposer</div>';bt='<label class="btn b2 sm" style="display:flex;align-items:center">Déposer<input type="file" accept="image/*" data-up="'+x[0]+'" hidden></label>';}
-   else if(o.st==='pending')st='<div class="s wait">En cours de validation</div>';
-   else if(o.st==='ok')st='<div class="s ok">Validé</div>';
-   else{st='<div class="s ko">Refusé : '+esc(o.motif)+'</div>';bt='<label class="btn b2 sm" style="display:flex;align-items:center">Renvoyer<input type="file" accept="image/*" data-up="'+x[0]+'" hidden></label>';}
-   h+='<div class="card row"><div class="grow"><div class="t">'+x[1]+'</div>'+st+'</div>'+bt+'</div>';});
-  h+='<button class="btn ghost sm" data-act="sample">Démo : déposer des documents d\'exemple</button>';
-  if(!allOk())h+='<div class="tip">Démo : validez ou refusez les documents depuis le back-office, onglet Chauffeurs.</div>';
-  h+='<div style="flex:1"></div><button class="btn" data-act="toId"'+(allOk()?'':' disabled')+'>Continuer</button></div>';return h;}
- if(d.step==='identity'){
-  h='<div class="scr">'+prog(3)+'<h1>Vérification d\'identité</h1><p>Une photo de votre pièce d\'identité et un selfie, contrôlés automatiquement par un service spécialisé.</p>'+
-  '<div class="card row"><div class="grow"><div class="t">1. Photo de la pièce d\'identité</div><div class="s '+(d.idPhoto?'ok">Reçue':'">À faire')+'</div></div>'+(d.idPhoto?'':'<button class="btn b2 sm" data-act="idPhoto">Photographier</button>')+'</div>'+
-  '<div class="card row"><div class="grow"><div class="t">2. Selfie</div><div class="s '+(d.selfie?'ok">Reçu':'">À faire')+'</div></div>'+(d.selfie||!d.idPhoto?'':'<button class="btn b2 sm" data-act="selfie">Prendre le selfie</button>')+'</div>';
-  if(S.checking)h+='<div class="card"><div class="t wait">Contrôle automatique en cours...</div><div class="s">Comparaison du selfie avec la pièce d\'identité</div></div>';
-  if(d.idOk)h+='<div class="card" style="background:var(--lime);color:var(--navy)"><div class="t">Identité vérifiée</div><div style="font-size:13px">Le visage correspond à la pièce d\'identité.</div></div>';
-  h+='<div style="flex:1"></div><button class="btn" data-act="toContract"'+(d.idOk?'':' disabled')+'>Passer à la signature</button></div>';return h;}
- if(d.step==='contract'){
-  h='<div class="scr">'+prog(4)+'<h1>Votre contrat</h1><div class="contract"><b>Contrat chauffeur FEELING</b><br>Entre la coopérative FEELING et '+esc(name())+'.<br><br>[Le texte de votre modèle de contrat s\'affiche ici : objet, durée, rémunération, frais de service, cotisations, obligations des parties, résiliation.]<br><br>Fait le '+today()+'.</div>'+
-  '<label class="row s" style="color:#fff;min-height:44px"><input type="checkbox" id="rd" data-chk="read"'+(S.read?' checked':'')+' style="width:22px;height:22px"> J\'ai lu et j\'accepte le contrat</label>'+
-  '<div class="s">Signez dans le cadre</div><canvas class="sig" id="sig" width="640" height="240" aria-label="Zone de signature"></canvas>'+
-  '<button class="btn ghost sm" data-act="clearSig">Effacer</button><div style="flex:1"></div><button class="btn" data-act="sign">Signer électroniquement</button></div>';return h;}
- /* actif */
- var c=calc(LIVE.u,LIVE.b),solde=S.paid?0:c.net,body='';
- if(S.tab==='home'){
-  body='<div class="row"><div class="grow"><div class="s">Bonjour,</div><div style="font-size:22px;font-weight:800">'+esc(d.prenom)+'</div></div><div class="logo" style="font-size:14px">FEELING<i>.</i></div></div>'+
-  '<div class="card" style="background:var(--blue);display:flex;flex-direction:column;gap:11px"><div style="font-size:13px;color:#E3ECFF">Solde disponible</div><div class="big">'+eur(solde)+'</div>'+
-  (S.req&&!S.paid?'<div style="font-size:13px;font-weight:600">Demande de virement envoyée, en attente de paiement</div>':'<button class="btn" data-act="req"'+(solde>0?'':' disabled')+'>Demander un virement</button>')+'</div>';
-  if(!c.brut)body+='<div class="tip">Démo : importez les relevés Uber et Bolt depuis le back-office, onglet Relevés et virements.</div>';
-  else body+='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="row"><div class="grow s">Chiffre d\'affaires, cette semaine</div><div style="font-weight:800;font-size:19px">'+eur(c.brut)+'</div></div>'+
-   '<div class="bars" role="img" aria-label="Chiffre d\'affaires par jour"><div style="height:46%"></div><div style="height:62%"></div><div style="height:38%"></div><div style="height:70%"></div><div style="height:88%"></div><div style="height:100%;background:var(--lime)"></div><div style="height:54%"></div></div>'+
-   '<div class="row"><div class="grow kv" style="background:var(--navy);border-radius:10px;padding:9px 11px"><span>Uber</span><b>'+eur(c.u)+'</b></div><div class="grow kv" style="background:var(--navy);border-radius:10px;padding:9px 11px"><span>Bolt</span><b>'+eur(c.b)+'</b></div></div></div>'+
-   '<div class="card" style="display:flex;flex-direction:column;gap:9px"><div class="kv"><span>Chiffre d\'affaires brut</span><b>'+eur(c.brut)+'</b></div><div class="kv"><span>Frais de service ('+S.frais+' %)</span><b>- '+eur(c.f)+'</b></div><div class="kv"><span>Cotisations ('+S.cotis+' %)</span><b>- '+eur(c.c)+'</b></div><div style="height:1px;background:#2A3F7A"></div><div class="kv" style="font-size:16px"><b>Net pour vous</b><b class="ok">'+eur(c.net)+'</b></div></div>';
-  if(S.hist.length)body+='<div class="s" style="font-weight:700;letter-spacing:1.2px">HISTORIQUE DES VIREMENTS</div>'+S.hist.map(function(x){return'<div class="card row"><div class="grow"><div class="t">Virement reçu</div><div class="s">'+x.d+'</div></div><b class="ok">'+eur(x.m)+'</b></div>';}).join('');
- }
- if(S.tab==='docs'){
-  body='<h1>Mes documents</h1><div class="s" style="font-weight:700;letter-spacing:1.2px">CONTRAT</div><div class="card row"><div class="grow"><div class="t">Contrat chauffeur FEELING</div><div class="s ok">Signé le '+d.signed+', identité vérifiée</div></div><button class="btn b2 sm" data-act="dl">Ouvrir</button></div>'+
-  '<div class="s" style="font-weight:700;letter-spacing:1.2px">BULLETINS DE PAIE</div>'+(S.slips.length?S.slips.map(function(x){return'<div class="card row"><div class="grow"><div class="t">'+x+'</div><div class="s">Déposé le '+today()+'</div></div><button class="btn b2 sm" data-act="dl">Ouvrir</button></div>';}).join(''):'<div class="tip">Aucun bulletin pour le moment. Démo : déposez-en un depuis le back-office, onglet Chauffeurs.</div>')+
-  '<div class="s" style="font-weight:700;letter-spacing:1.2px">MES JUSTIFICATIFS</div>'+DOCS.map(function(x){return'<div class="card row"><div class="grow t">'+x[1]+'</div><div class="s ok">Validé</div></div>';}).join('');
- }
- if(S.tab==='ref'){
-  body='<h1>Parrainage</h1><p>Invitez un chauffeur. Vous recevez '+S.prime+' € quand il devient actif.</p><div class="card" style="background:var(--lime);color:var(--navy);display:flex;flex-direction:column;gap:11px"><div style="font-size:13px;font-weight:600">Votre code de parrainage</div><div style="font-size:30px;font-weight:800;letter-spacing:2px">'+esc(d.code)+'</div><button class="btn sm" style="background:var(--navy);color:#fff" data-act="copyCode">Copier le code</button></div>'+
-  '<div class="row"><div class="card grow"><div style="font-size:24px;font-weight:800">2</div><div class="s">Filleuls</div></div><div class="card grow"><div style="font-size:24px;font-weight:800">1</div><div class="s">Actif</div></div><div class="card grow"><div style="font-size:24px;font-weight:800" class="ok">'+S.prime+' €</div><div class="s">Primes</div></div></div>'+
-  '<div class="card row"><div class="grow"><div class="t">Hugo G.</div><div class="s ok">Actif, prime à venir</div></div><b>+ '+S.prime+' €</b></div><div class="card row"><div class="grow"><div class="t">Lina B.</div><div class="s wait">Inscrite, contrat à signer</div></div><span class="s">En attente</span></div>'+
-  (d.parrain?'<div class="tip">Vous avez été parrainé avec le code '+esc(d.parrain)+'.</div>':'');
- }
- if(S.tab==='chat'){
-  S.unreadD=0;
-  body='<h1>Contact</h1>'+(S.callback?'<div class="card s ok">Demande de rappel envoyée. Un conseiller vous rappelle.</div>':'<button class="btn ghost sm" data-act="callback">Être rappelé par un conseiller</button>')+
-  (S.msgs.length?S.msgs.map(function(m){return'<div class="bub '+(m.f==='d'?'me':'them')+'">'+(m.f==='a'?'<div style="font-size:12px;font-weight:700;color:var(--lime)">Équipe FEELING</div>':'')+esc(m.t)+'<div style="font-size:11px;opacity:.7;margin-top:3px">'+m.h+'</div></div>';}).join(''):'<p>Écrivez à l\'équipe FEELING, elle vous répond ici.</p>')+
-  '<div style="flex:1"></div><div class="send"><input id="m_d" placeholder="Écrire un message" aria-label="Votre message"><button class="btn" style="border-radius:24px;min-width:50px" data-act="sendD" aria-label="Envoyer">&rarr;</button></div>';
- }
- function tb(k,l){return'<button data-act="tab" data-t="'+k+'" class="'+(S.tab===k?'on':'')+'">'+l+(k==='chat'&&S.unreadD?' ('+S.unreadD+')':'')+'</button>';}
- return'<div class="scr">'+body+'</div><div class="tabs">'+tb('home','Accueil')+tb('docs','Documents')+tb('ref','Parrainage')+tb('chat','Contact')+'</div>';
+const st4=n=>'<div class="st4">'+[1,2,3,4].map(i=>`<div${i<=n?' class="on"':''}></div>`).join('')+'</div>';
+function onboard(d){
+ if(!d)return `<div class="scr">${st4(1)}<h1>Rejoignez FEELING</h1><p>Créez votre compte chauffeur en quelques minutes.</p>
+  <label class="fld">Prénom<input id="f_p" autocomplete="given-name"></label><label class="fld">Nom<input id="f_n" autocomplete="family-name"></label>
+  <label class="fld">Téléphone<input id="f_t" inputmode="tel" autocomplete="tel"></label><label class="fld">Code de parrainage (facultatif)<input id="f_c" placeholder="Ex. KARIM-7F2Q"></label>
+  <div class="grow"></div><button class="btn" data-act="signup">Créer mon compte</button><button class="btn gh sm" data-act="backK">Revenir au compte de Karim</button></div>`;
+ if(d.step==='docs'){const ok=allOk(d);return `<div class="scr">${st4(2)}<h1>Vos documents</h1><p>Déposez une photo de chaque document. Notre équipe les valide, puis votre contrat vous est proposé.</p>`+
+  DOCS.map(x=>{const o=d.docs[x[0]],up=l=>`<label class="btn b2 sm">${l}<input type="file" accept="image/*" data-up="${x[0]}" hidden></label>`;
+   const st=o.st==='none'?['s','À déposer',up('Déposer')]:o.st==='pending'?['s wt','En cours de validation','']:o.st==='ok'?['s ok','Validé','']:['s ko','Refusé : '+esc(o.motif),up('Renvoyer')];
+   return `<div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">${x[1]}</div><div class="${st[0]}">${st[1]}</div></div>${st[2]}</div>`;}).join('')+
+  `<button class="btn gh sm" data-act="sample">Démo : déposer des documents d'exemple</button>${ok?'':'<div class="tip">Démo : validez ou refusez les documents depuis le back-office, rubrique Chauffeurs.</div>'}
+  <div class="grow"></div><button class="btn" data-act="toId"${ok?'':' disabled'}>Continuer</button></div>`;}
+ if(d.step==='identity')return `<div class="scr">${st4(3)}<h1>Vérification d'identité</h1><p>Une photo de votre pièce d'identité et un selfie, contrôlés automatiquement par un service spécialisé.</p>
+  <div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">1. Pièce d'identité</div><div class="s ${d.idPhoto?'ok">Photo reçue':'">À photographier'}</div></div>${d.idPhoto?'':'<button class="btn b2 sm" data-act="idPhoto">Photographier</button>'}</div>
+  <div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">2. Selfie</div><div class="s ${d.selfie?'ok">Reçu':'">À faire'}</div></div>${d.selfie||!d.idPhoto?'':'<button class="btn b2 sm" data-act="selfie">Prendre le selfie</button>'}</div>
+  ${S.checking?'<div class="pc"><div class="spin"></div><div class="t" style="text-align:center">Contrôle automatique en cours</div></div>':''}
+  ${d.idOk?'<div class="pc" style="background:var(--li);color:var(--n1)"><div class="t">Identité vérifiée</div><div style="font-size:13px">Le visage correspond à la pièce d\'identité.</div></div>':''}
+  <div class="grow"></div><button class="btn" data-act="toContract"${d.idOk?'':' disabled'}>Passer à la signature</button></div>`;
+ return `<div class="scr">${st4(4)}<h1>Votre contrat</h1><div class="ctr"><b>Contrat chauffeur FEELING</b><br>Entre la coopérative FEELING et ${esc(nm(d))}.<br><br>[Le texte de votre modèle de contrat s'affiche ici : objet, durée, rémunération, commission, cotisations, obligations des parties, résiliation.]<br><br>Fait le ${today()}.</div>
+  <label class="row" style="min-height:44px;font-size:14px"><input type="checkbox" data-chk="read"${S.read?' checked':''} style="width:22px;height:22px"> J'ai lu et j'accepte le contrat</label>
+  <div class="s">Signez dans le cadre</div><canvas class="sig" id="sig" width="640" height="240" aria-label="Zone de signature"></canvas>
+  <button class="btn gh sm" data-act="clearSig">Effacer</button><div class="grow"></div><button class="btn" data-act="sign">Signer électroniquement</button></div>`;
+}
+function scrHome(d){
+ const c=calc(d),o=calc(d,true),lk=Object.keys(d.links),hd=`<div class="row hi"><div class="av">${ini(d)}</div><div class="grow"><div class="s">Bonjour</div><div class="h">${esc(d.prenom)}</div></div><span class="chip ok">Compte actif</span></div>`;
+ if(!lk.length)return hd+`<div class="hero"><div class="hl">Bienvenue chez FEELING</div><div class="big" style="font-size:26px">Reliez vos plateformes</div><div class="hs">Reliez votre compte Uber, Bolt ou une autre plateforme une seule fois. Vos courses et votre chiffre d'affaires arrivent ensuite sans aucune saisie.</div><button class="btn" data-act="tab" data-t="plat">Relier mes plateformes</button></div>`;
+ const dt=[0,0,0,0,0,0,0];d.rides.forEach(x=>dt[x.d]+=x.m);const mx=Math.max(...dt,1),dl=o.ttc?Math.round((c.ttc-o.ttc)/o.ttc*100):0;
+ return hd+`<div class="hero"><div class="hl"><span>Chiffre d'affaires TTC</span><span>Semaine ${PERIOD}</span></div><div class="big">${eur(c.ttc)}</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="dl">${dl>=0?'+':'−'} ${Math.abs(dl)} %</span><span class="hs">par rapport à la semaine précédente</span></div></div>
+ <div class="row" style="gap:10px"><button class="netc" data-act="tab" data-t="wal"><span>Net estimé</span><b>${eur(c.net)}</b></button><button class="btn gh sm grow" data-act="frais">${ic('plus',17)} Note de frais</button></div>
+ <div class="s3"><div><b>${eur0(c.carte)}</b><span>Carte</span></div><div><b>${eur0(c.ttc-c.carte)}</b><span>Espèces</span></div><div><b>${eur0(c.n?c.ttc/c.n:0)}</b><span>Panier moyen</span></div></div>
+ <div class="c"><div class="ct">Mes plateformes <button class="lk" style="min-height:24px" data-act="tab" data-t="plat">Gérer</button></div><div class="apps"><button class="app" data-act="tab" data-t="plat"><span class="add">${ic('plus',22)}</span><span>Ajouter</span></button>${lk.map(p=>`<div class="app"><span class="rel">${mono(p,52)}<i>${ic('ok',11)}</i></span><span>${PLAT[p].n}</span></div>`).join('')}</div></div>
+ <div class="c"><div class="ct">Chiffre d'affaires par plateforme</div><div>${lk.map(p=>{const b=c.by[p]||{m:0,n:0};return `<div class="ride">${mono(p,40)}<div class="grow"><div class="rt">${PLAT[p].n}</div><div class="rs">${b.n} courses · ${pct(b.m,c.ttc)} % du chiffre d'affaires</div></div><div class="lv">${eur(b.m)}</div></div>`;}).join('')}</div></div>
+ <div class="c"><div class="ct">Chiffre d'affaires par jour</div><div class="bars" role="img" aria-label="Chiffre d'affaires par jour">${dt.map((v,i)=>`<div class="bc"><div class="bv">${v?Math.round(v):''}</div><div class="bw"><div class="bb${v===mx?' mx':''}" style="height:${Math.max(4,v/mx*100)}%"></div></div><div class="bl">${'LMMJVSD'[i]}</div></div>`).join('')}</div></div>
+ <div class="c"><div class="ct">Dernières courses reçues <button class="lk" data-act="tab" data-t="wal" style="min-height:24px">Tout voir</button></div><div>${d.rides.slice(0,3).map(x=>`<div class="ride">${mono(x.p,36)}<div class="grow"><div class="rt">${x.f} → ${x.t}${x.nw?'<span class="new">nouveau</span>':''}</div><div class="rs">${dlab(x.d)} · ${x.h}</div></div><div class="lv">${eur(x.m)}</div></div>`).join('')}</div></div>`;
+}
+function scrWal(d){
+ const o=!!S.wk,c=calc(d,o),h=S.hist[d.id],paid=!o&&S.paid,due=paid?0:c.reste,p0=dayD(0);
+ return `<h1>Portefeuille</h1><div class="wk"><button data-act="wk" data-w="1" aria-label="Semaine précédente"${o?' disabled':''}>${ic('back',18)}</button><span>Semaine ${per(o)}</span><button data-act="wk" data-w="0" aria-label="Semaine suivante"${o?'':' disabled'}>${ic('chev',18)}</button></div>
+ <div class="hero"><div class="hl"><span>${o?'Versé sur votre compte':c.av||c.esp?'Reste à verser':'Net à percevoir'}</span></div><div class="big">${eur(due)}</div><div class="hs">sur ${eur(c.ttc)} de chiffre d'affaires TTC</div>
+ ${o?`<div class="st">Virement envoyé le lundi ${pad(p0.getDate())}/${pad(p0.getMonth()+1)}</div>`:paid?`<div class="st">Virement de ${eur(h[0].m)} envoyé le ${h[0].d}</div>`:S.req[d.id]?'<div class="st">Demande de virement envoyée, paiement en cours</div>':`<button class="btn" data-act="req"${due>0?'':' disabled'}>Demander mon virement</button>`}</div>
+ <div class="s3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${eur(c.net)}</b><span>Rémunération nette, soit ${pct(c.net,c.ttc)} % du CA</span></div><div><b>${eur(r2(c.av+c.esp))}</b><span>Déjà perçu (avance, espèces)</span></div></div>
+ <div class="c"><div class="ct">Où va votre chiffre d'affaires</div>${segHtml(c)}</div>
+ <div class="c th-d"><div class="ct">Détail de votre rémunération</div>${calcHtml(d,'a',o)}<div class="s">Touchez une ligne pour voir comment elle est calculée.</div></div>
+ <div class="c"><div class="ct">Détail des courses</div>${ridesHtml(d,o)}</div>`;
+}
+function scrPlat(d){
+ const c=calc(d);
+ return `<h1>Mes plateformes</h1><p>Reliez chaque compte une seule fois. Vos courses et votre chiffre d'affaires arrivent ensuite automatiquement : ni vous ni l'équipe FEELING n'avez de montant à saisir.</p>`+
+ Object.keys(PLAT).map(p=>{const l=d.links[p],b=c.by[p]||{m:0,n:0},ls=S.last[p]||STMT;return l?`<div class="pc"><div class="row">${mono(p,44)}<div class="grow"><div class="t">${PLAT[p].n}</div><div class="s">Relié depuis le ${l.since}</div></div><span class="chip ok">Relié</span></div><div class="pg"><div><b>${b.n}</b><span>Courses</span></div><div><b>${eur0(b.m)}</b><span>CA TTC</span></div><div><b>${ls.split(' à ')[1]}</b><span>${ls.split(' à ')[0]}</span></div></div><div class="s">Compte ${esc(l.mail)} · dernier relevé reçu ${ls}</div></div>`
+  :`<div class="pc" style="flex-direction:row;align-items:center">${mono(p,44)}<div class="grow"><div class="t">${PLAT[p].n}</div><div class="s wt">À relier</div></div><button class="btn b2 sm" data-act="link" data-p="${p}">Relier</button></div>`;}).join('')+
+ `<div class="tip">Aucun mot de passe n'est demandé. FEELING reçoit les relevés des plateformes et rattache chaque course à votre compte grâce à l'identifiant relié.</div>`;
+}
+function scrDocs(d){
+ return `<h1>Mes documents</h1><div class="s so">CONTRAT</div><div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">Contrat chauffeur FEELING</div><div class="s ok">Signé le ${d.signed}, identité vérifiée</div></div><button class="btn b2 sm" data-act="dl">Ouvrir</button></div>
+ <div class="s so">BULLETINS DE PAIE</div>${d.slips.length?d.slips.map(x=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">${x}</div><div class="s">Déposé par FEELING</div></div><button class="btn b2 sm" data-act="dl">Ouvrir</button></div>`).join(''):'<div class="tip">Aucun bulletin pour le moment. Démo : déposez-en un depuis le back-office, rubrique Chauffeurs.</div>'}
+ <div class="s so">MES JUSTIFICATIFS</div>${DOCS.map(x=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow t">${x[1]}</div><div class="s ok">Validé</div></div>`).join('')}`;
+}
+const fils=d=>d.fil.concat(S.drivers.filter(x=>x.parrain===d.code).map(x=>({n:x.prenom+' '+x.nom[0]+'.',act:x.step==='active'})));
+function scrRef(d){
+ const f=fils(d),a=f.filter(x=>x.act).length;
+ return `<h1>Parrainage</h1><p>Invitez un chauffeur à rejoindre FEELING. Vous recevez ${S.r.prime} € quand il devient actif.</p><div class="hero" style="background:var(--li);color:var(--n1)"><div class="hl" style="color:var(--n1)">Votre code de parrainage</div><div class="big" style="font-size:30px;letter-spacing:2px">${esc(d.code)}</div><button class="btn" style="background:var(--n1);color:#fff" data-act="copyCode">Copier le code</button></div>
+ <div class="s3"><div><b>${f.length}</b><span>Filleuls</span></div><div><b>${a}</b><span>Actifs</span></div><div><b class="ok">${a*S.r.prime} €</b><span>Primes</span></div></div>
+ ${f.map(x=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">${esc(x.n)}</div><div class="s ${x.act?'ok">Actif, prime acquise':'wt">Inscription en cours'}</div></div><b class="num">${x.act?'+ '+S.r.prime+' €':''}</b></div>`).join('')||'<div class="tip">Aucun filleul pour le moment. Partagez votre code pour commencer.</div>'}`;
+}
+function scrPro(d){
+ const bk=`<button class="lk" data-act="sub" data-s="">${ic('back',16)} Profil</button>`;
+ if(S.sub==='docs')return bk+scrDocs(d);
+ if(S.sub==='frais')return bk+`<h1>Notes de frais</h1><p>La TVA de vos frais professionnels est récupérée et vient augmenter votre net.</p>${d.frais.map(f=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">${esc(f.l)}</div><div class="s">${eur(f.ttc)} TTC · TVA ${f.tva} %</div></div><b class="num ok">+ ${eur(r2(f.ttc-f.ttc/(1+f.tva/100)))}</b></div>`).join('')||'<div class="tip">Aucune note de frais cette semaine.</div>'}<button class="btn" data-act="frais">${ic('plus',18)} Ajouter une note de frais</button>`;
+ if(S.sub==='chat'){S.unD=0;const m=S.msgs[d.id]||[];return bk+`<h1>Contact</h1>${S.cb[d.id]?'<div class="pc s ok">Demande de rappel envoyée. Un conseiller vous rappelle.</div>':`<button class="btn gh sm" data-act="cb">${ic('tel',17)} Être rappelé par un conseiller</button>`}
+  ${m.length?m.map(x=>`<div class="bub ${x.f==='d'?'me':'th'}">${x.f==='a'?'<b style="font-size:12px;color:var(--li)">Équipe FEELING</b><br>':''}${esc(x.t)}<small>${x.h}</small></div>`).join(''):'<p>Écrivez à l\'équipe FEELING, elle vous répond ici.</p>'}
+  <div class="grow"></div><div class="snd"><input id="m_d" placeholder="Écrire un message" aria-label="Votre message"><button class="btn" style="border-radius:25px;width:50px;padding:0" data-act="sendD" aria-label="Envoyer">${ic('send')}</button></div>`;}
+ const it=(a,i,t,s,x)=>`<button class="mi" ${a}><span class="ic">${ic(i)}</span><span class="grow"><span class="t" style="display:block">${t}</span><span class="s">${s}</span></span>${x||ic('chev',16)}</button>`;
+ return `<div class="pc" style="align-items:center;text-align:center"><div class="av" style="width:64px;height:64px;border-radius:32px;font-size:21px">${ini(d)}</div><div><div class="t" style="font-size:19px">${esc(nm(d))}</div><div class="s">${esc(d.tel||'')}</div></div><span class="chip ok">Compte actif · contrat signé le ${d.signed}</span></div>`+
+ it('data-act="sub" data-s="docs"','doc','Mes documents','Contrat, bulletins de paie, justificatifs')+it('data-act="sub" data-s="frais"','rev','Notes de frais',`${d.frais.length} note${d.frais.length>1?'s':''} cette semaine`)+it('data-act="sub" data-s="chat"','chat','Contact','Messagerie et demande de rappel',S.unD?`<span class="new">${S.unD}</span>`:'')+it('data-act="newd"','plus','Démo : nouvelle inscription','Tester le parcours d\'un nouveau chauffeur');
+}
+function sheetHtml(d){
+ const s=S.sheet;if(!s)return '';
+ if(s.t==='frais')return `<div class="sheet"><div><div class="t" style="font-size:17px">Nouvelle note de frais</div><label class="fld">Type de frais<select id="fr_l">${['Carburant','Entretien du véhicule','Lavage','Péage','Téléphone'].map(x=>`<option>${x}</option>`).join('')}</select></label><label class="fld">Montant TTC (€)<input id="fr_m" inputmode="decimal" placeholder="Ex. 60"></label><p>La TVA à 20 % est récupérée automatiquement. La photo du justificatif sera demandée dans la version finale.</p><button class="btn" data-act="addFrais">Ajouter la note de frais</button><button class="btn gh sm" data-act="closeSheet">Annuler</button></div></div>`;
+ const P=PLAT[s.p];
+ return `<div class="sheet"><div>${s.busy?`<div class="spin"></div><div class="t" style="text-align:center">Recherche de vos courses ${P.n}</div><p style="text-align:center">Rattachement automatique au compte relié</p>`
+  :`<div class="row">${mono(s.p,44)}<div class="grow"><div class="t" style="font-size:17px">Relier mon compte ${P.n}</div><div class="s">Une seule fois, puis tout arrive automatiquement</div></div></div>
+  <label class="fld">E-mail de votre compte ${P.n}<input id="lk_m" type="email" value="${esc(mail(d))}" autocomplete="email"></label>
+  <p>FEELING s'en sert pour rattacher vos courses à votre compte. Aucun mot de passe n'est demandé.</p>
+  <button class="btn" data-act="doLink">Relier mon compte</button><button class="btn gh sm" data-act="closeSheet">Annuler</button>`}</div></div>`;
+}
+function appHtml(){
+ const d=me();if(!d||d.step!=='active')return onboard(d);
+ const b=S.tab==='home'?scrHome(d):S.tab==='wal'?scrWal(d):S.tab==='plat'?scrPlat(d):S.tab==='ref'?scrRef(d):scrPro(d);
+ const tb=(k,i,l)=>`<button data-act="tab" data-t="${k}" class="${S.tab===k?'on':''}">${ic(i,22)}${l}</button>`;
+ return `<div class="scr">${b}</div>${sheetHtml(d)}<div class="tabs">${tb('home','home','Accueil')}${tb('wal','wal','Portefeuille')}${tb('plat','grid','Plateformes')}${tb('ref','gift','Parrainage')}${tb('pro','user','Profil'+(S.unD?' ('+S.unD+')':''))}</div>`;
 }
 
 /* ---------- back-office ---------- */
-function stLabel(){var d=S.d;if(d.step==='active')return'<span class="pill p-ok">Actif</span>';if(DOCS.some(function(x){return d.docs[x[0]].st==='refused';}))return'<span class="pill p-k">Document refusé</span>';return'<span class="pill p-w">En cours</span>';}
-function bo(){
- var d=S.d,b='',pend=d?DOCS.filter(function(x){return d.docs[x[0]].st==='pending';}).length:0;
- function nb(k,l,n){return'<button data-act="bo" data-t="'+k+'" class="'+(S.bo===k?'on':'')+'">'+l+(n?'<span class="bd">'+n+'</span>':'')+'</button>';}
- var nav='<div class="bonav">'+nb('drivers','Chauffeurs',pend)+nb('fin','Relevés et virements',S.req&&!S.paid?1:0)+nb('ref','Parrainage',0)+nb('msg','Messages',S.unreadA+(S.callback?1:0))+'</div>';
- if(S.bo==='drivers'){
-  b='<h2>Chauffeurs</h2><div class="tw"><table><thead><tr><th>Chauffeur</th><th>Documents</th><th>Identité</th><th>Contrat</th><th>Statut</th></tr></thead><tbody>';
-  if(d){var okn=DOCS.filter(function(x){return d.docs[x[0]].st==='ok';}).length;
-   b+='<tr class="live"><td><b>'+esc(name())+'</b> <span class="pill p-b">nouveau</span></td><td>'+okn+' sur 4 validés'+(pend?', <b style="color:#1D4ED8">'+pend+' à valider</b>':'')+'</td><td>'+(d.idOk?'Vérifiée':'À faire')+'</td><td>'+(d.signed?'Signé le '+d.signed:'En attente')+'</td><td>'+stLabel()+'</td></tr>';}
-  OTHERS.forEach(function(o){b+='<tr><td><b>'+o.n+'</b></td><td>4 sur 4 validés</td><td>Vérifiée</td><td>Signé</td><td><span class="pill p-ok">Actif</span></td></tr>';});
-  b+='</tbody></table></div>';
-  if(!d)b+='<div class="w muted">Aucune inscription en cours. Créez un compte dans l\'application chauffeur : il apparaît ici en direct.</div>';
-  else{b+='<div class="w"><div class="lab">DOSSIER DE '+esc(name().toUpperCase())+'</div><div class="muted">Téléphone : '+esc(d.tel||'non renseigné')+(d.parrain?' , parrainé par le code '+esc(d.parrain):'')+'</div>';
-   DOCS.forEach(function(x){var o=d.docs[x[0]],p=o.img?'<img src="'+o.img+'" alt="Document déposé">':'<div class="ph">'+(o.st==='none'?'Non déposé':'Document d\'exemple')+'</div>',r;
-    if(o.st==='pending')r='<button class="a l" data-act="val" data-d="'+x[0]+'">Valider</button><button class="a k" data-act="ref" data-d="'+x[0]+'" data-m="photo floue">Refuser : photo floue</button><button class="a k" data-act="ref" data-d="'+x[0]+'" data-m="document expiré">Refuser : expiré</button>';
-    else if(o.st==='ok')r='<span class="pill p-ok">Validé</span>';else if(o.st==='refused')r='<span class="pill p-k">Refusé : '+esc(o.motif)+'</span>';else r='<span class="muted">En attente du chauffeur</span>';
-    b+='<div class="doc">'+p+'<div class="grow" style="font-weight:600">'+x[1]+'</div>'+r+'</div>';});
-   if(allOk()&&d.step==='docs')b+='<div class="muted">Tous les documents sont validés : le chauffeur peut passer à la vérification d\'identité puis à la signature.</div>';
-   if(d.step==='active')b+='<div class="doc"><div class="grow"><b>Bulletins de paie</b><div class="muted">'+(S.slips.length?S.slips.join(', '):'Aucun bulletin déposé')+'</div></div><button class="a" data-act="slip">Déposer un bulletin de paie</button></div>';
-   b+='</div>';}
- }
- if(S.bo==='fin'){
-  var rows=[],tot={u:0,b:0,brut:0,f:0,c:0,net:0};
-  if(d&&d.step==='active')rows.push({n:name(),c:calc(LIVE.u,LIVE.b),live:1});
-  OTHERS.forEach(function(o){rows.push({n:o.n,c:calc(o.u,o.b)});});
-  rows.forEach(function(r){for(var k in tot)tot[k]+=r.c[k];});
-  b='<h2>Relevés, calculs et virements</h2><div class="grid">'+
-  '<div class="w"><div class="lab">1. IMPORT DES RELEVÉS</div><div class="row"><div class="grow"><b>Relevé Uber</b></div>'+(S.imp.u?'<span class="pill p-ok">Importé</span>':'<button class="a" data-act="imp" data-p="u">Importer le CSV</button>')+'</div><div class="row"><div class="grow"><b>Relevé Bolt</b></div>'+(S.imp.b?'<span class="pill p-ok">Importé</span>':'<button class="a" data-act="imp" data-p="b">Importer le CSV</button>')+'</div><div class="muted">Démo : un relevé d\'exemple est chargé.</div></div>'+
-  '<div class="w"><div class="lab">2. RÈGLES DE CALCUL</div><label class="row"><span class="grow">Frais de service (%)</span><input class="num" type="number" min="0" max="100" step="0.5" value="'+S.frais+'" data-rule="frais"></label><label class="row"><span class="grow">Cotisations (%)</span><input class="num" type="number" min="0" max="100" step="0.5" value="'+S.cotis+'" data-rule="cotis"></label><label class="row"><span class="grow">Prime de parrainage (€)</span><input class="num" type="number" min="0" step="5" value="'+S.prime+'" data-rule="prime"></label><div class="muted">Modifiez un taux : tout se recalcule, y compris dans l\'application.</div></div>'+
-  '<div class="w dark"><div class="lab">3. VIREMENTS GROUPÉS</div><div style="font-size:13px;color:var(--mute)">'+(S.paid?'Virements payés':rows.length+' chauffeurs à payer')+'</div><div style="font-size:30px;font-weight:800">'+eur(S.paid?0:tot.net)+'</div>'+
-  (S.req&&!S.paid&&d?'<div style="font-size:13px;color:var(--lime);font-weight:600">'+esc(name())+' a demandé son virement</div>':'')+
-  '<button class="a l" data-act="sepa"'+(tot.net>0&&!S.paid?'':' disabled')+'>Générer le fichier SEPA pour Qonto</button>'+(S.sepa&&!S.paid?'<button class="a o" data-act="pay">Marquer les virements comme payés</button>':'')+'</div></div>'+
-  '<div class="tw"><table><thead><tr><th>Chauffeur</th><th class="r">Uber</th><th class="r">Bolt</th><th class="r">CA brut</th><th class="r">Frais</th><th class="r">Cotisations</th><th class="r">Net à verser</th><th>Virement</th></tr></thead><tbody>'+
-  rows.map(function(r){var c=r.c;return'<tr'+(r.live?' class="live"':'')+'><td><b>'+esc(r.n)+'</b></td><td class="r">'+eur(c.u)+'</td><td class="r">'+eur(c.b)+'</td><td class="r">'+eur(c.brut)+'</td><td class="r">- '+eur(c.f)+'</td><td class="r">- '+eur(c.c)+'</td><td class="r"><b>'+eur(c.net)+'</b></td><td>'+(S.paid?'<span class="pill p-ok">Payé</span>':c.net>0?'<span class="pill p-b">À payer</span>':'<span class="muted">Aucun relevé</span>')+'</td></tr>';}).join('')+
-  '<tr><td><b>Total</b></td><td class="r"><b>'+eur(tot.u)+'</b></td><td class="r"><b>'+eur(tot.b)+'</b></td><td class="r"><b>'+eur(tot.brut)+'</b></td><td class="r"><b>- '+eur(tot.f)+'</b></td><td class="r"><b>- '+eur(tot.c)+'</b></td><td class="r"><b style="color:#1D4ED8">'+eur(tot.net)+'</b></td><td></td></tr></tbody></table></div>';
-  if(S.sepa)b+='<div class="w"><div class="row" style="flex-wrap:wrap"><div class="grow lab">FICHIER XML SEPA (NORME ISO 20022, IMPORT QONTO)</div><button class="a l" data-act="dlSepa">Télécharger</button><button class="a o" data-act="copySepa">Copier</button></div><pre>'+esc(S.sepa)+'</pre><div class="muted">Fichier prêt à importer dans Qonto (Virements groupés). IBAN d\'exemple.</div></div>';
- }
- if(S.bo==='ref'){
-  b='<h2>Parrainage</h2><div class="tw"><table><thead><tr><th>Parrain</th><th>Code</th><th>Filleul</th><th>Étape du filleul</th><th>Prime</th></tr></thead><tbody>';
-  if(d&&d.parrain)b+='<tr class="live"><td><b>Code utilisé</b></td><td>'+esc(d.parrain)+'</td><td>'+esc(name())+'</td><td>'+(d.step==='active'?'Actif':'Inscription en cours')+'</td><td>'+(d.step==='active'?'<span class="pill p-b">'+S.prime+' € à verser</span>':'<span class="muted">En attente</span>')+'</td></tr>';
-  if(d&&d.step==='active')b+='<tr class="live"><td><b>'+esc(name())+'</b></td><td>'+esc(d.code)+'</td><td>Hugo G.</td><td>Actif</td><td><span class="pill p-b">'+S.prime+' € à verser</span></td></tr><tr class="live"><td><b>'+esc(name())+'</b></td><td>'+esc(d.code)+'</td><td>Lina B.</td><td>Contrat à signer</td><td><span class="muted">En attente</span></td></tr>';
-  b+='<tr><td><b>Yanis Diallo</b></td><td>YANIS-3K8M</td><td>Nadia Roche</td><td>Active</td><td><span class="pill p-ok">'+S.prime+' € versés</span></td></tr><tr><td><b>Sofia Martin</b></td><td>SOFIA-9P4X</td><td>Lucas Petit</td><td>Documents à valider</td><td><span class="muted">En attente</span></td></tr></tbody></table></div><div class="muted">Les primes à verser s\'ajoutent au prochain fichier de virements groupés.</div>';
- }
- if(S.bo==='msg'){
-  S.unreadA=0;
-  b='<h2>Messages des chauffeurs</h2>';
-  if(S.callback)b+='<div class="w"><div class="row"><div class="grow"><b>Demande de rappel</b><div class="muted">'+esc(name())+' , '+esc(d.tel||'téléphone non renseigné')+'</div></div><button class="a" data-act="called">Marquer comme rappelé</button></div></div>';
-  if(!d||!S.msgs.length)b+='<div class="w muted">Aucun message. Écrivez depuis l\'onglet Contact de l\'application : le message arrive ici.</div>';
-  else b+='<div class="w"><div class="lab">CONVERSATION AVEC '+esc(name().toUpperCase())+'</div><div style="display:flex;flex-direction:column;gap:8px">'+S.msgs.map(function(m){return'<div class="bub '+(m.f==='a'?'me':'them')+'">'+esc(m.t)+'<div style="font-size:11px;opacity:.7;margin-top:3px">'+m.h+'</div></div>';}).join('')+'</div><div class="reply"><input id="m_a" placeholder="Votre réponse" aria-label="Votre réponse"><button class="a" data-act="sendA">Envoyer</button></div></div>';
- }
- return'<p class="cap">BACK-OFFICE FEELING</p><div class="bo">'+nav+'<div class="bob">'+b+'</div></div>';
+function totals(){const t={ttc:0,n:0,tvaN:0,com:0,gest:0,cot:0,net:0,reste:0,by:{}};act().forEach(d=>{const c=calc(d);['ttc','n','tvaN','com','gest','cot','net','reste'].forEach(k=>t[k]=r2(t[k]+c[k]));Object.keys(c.by).forEach(p=>{t.by[p]=t.by[p]||{m:0,n:0,d:0};t.by[p].m=r2(t.by[p].m+c.by[p].m);t.by[p].n+=c.by[p].n;});});
+ Object.keys(PLAT).forEach(p=>{t.by[p]=t.by[p]||{m:0,n:0};t.by[p].d=act().filter(d=>d.links[p]).length;});return t;}
+const stPill=d=>d.step==='active'?'<span class="pill p-ok">Actif</span>':DOCS.some(x=>d.docs[x[0]].st==='refused')?'<span class="pill p-k">Document refusé</span>':DOCS.some(x=>d.docs[x[0]].st==='pending')?'<span class="pill p-b">Documents à valider</span>':'<span class="pill p-w">Inscription en cours</span>';
+const head=(t,x)=>`<div class="mh"><h2>${t}</h2>${x||`<span class="per">Semaine ${PERIOD}</span>`}</div>`;
+function boDash(){
+ const t=totals(),mx=Math.max(...Object.values(t.by).map(x=>x.m),1);
+ return head('Tableau de bord')+`<div class="g4"><div class="kpi"><span>Chiffre d'affaires TTC</span><b>${eur(t.ttc)}</b><small>${t.n} courses, ${act().length} chauffeurs actifs</small></div><div class="kpi"><span>Revenus FEELING</span><b>${eur(r2(t.com+t.gest))}</b><small>Commission ${S.r.com} % et frais de gestion</small></div><div class="kpi"><span>Cotisations et TVA à reverser</span><b>${eur(r2(t.cot+t.tvaN))}</b><small>${eur(t.cot)} de cotisations, ${eur(t.tvaN)} de TVA</small></div><div class="kpi dk"><span>Net à verser aux chauffeurs</span><b>${eur(S.paid?0:t.reste)}</b><small>${S.paid?'Virements payés':'Avances déjà déduites'}</small></div></div>
+ <div class="g2"><div class="w"><h3>Chiffre d'affaires par plateforme</h3>${Object.keys(PLAT).map(p=>`<div class="hb">${mono(p,30)}<span style="width:74px;font-weight:600">${PLAT[p].n}</span><span class="tr"><i style="width:${t.by[p].m/mx*100}%"></i></span><span class="num" style="width:96px;text-align:right;font-weight:600">${eur(t.by[p].m)}</span></div>`).join('')}<div class="mut">Tous les montants arrivent par les relevés des plateformes, sans saisie.</div></div>
+ <div class="w"><h3>Où va le chiffre d'affaires</h3>${segHtml({ttc:t.ttc,tvaN:t.tvaN,com:t.com,gest:t.gest,cot:t.cot,net:t.net})}</div></div>
+ <div class="tw"><table><thead><tr><th>Chauffeur</th><th class="r">Courses</th><th class="r">CA TTC</th><th class="r">Commission</th><th class="r">Cotisations</th><th class="r">Net</th></tr></thead><tbody>${act().map(d=>{const c=calc(d);return `<tr class="ck" data-act="sel" data-id="${d.id}" tabindex="0"><td><span class="bav">${ini(d)}</span><b>${esc(nm(d))}</b></td><td class="r">${c.n}</td><td class="r">${eur(c.ttc)}</td><td class="r">${eur(c.com)}</td><td class="r">${eur(c.cot)}</td><td class="r"><b>${eur(c.net)}</b></td></tr>`;}).join('')}</tbody></table></div>`;
+}
+function boDrivers(){
+ const d=drv(S.sel)||S.drivers[0];
+ let h=head('Chauffeurs',`<button class="a o" data-act="newd">${ic('plus',16)} Nouvelle inscription</button>`)+`<div class="tw"><table><thead><tr><th>Chauffeur</th><th>Statut</th><th>Plateformes</th><th class="r">CA TTC</th><th class="r">Net</th></tr></thead><tbody>${S.drivers.map(x=>{const c=calc(x);return `<tr class="ck${x.id===d.id?' sl':''}" data-act="sel" data-id="${x.id}" tabindex="0"><td><span class="bav">${ini(x)}</span><b>${esc(nm(x))}</b></td><td>${stPill(x)}</td><td>${Object.keys(x.links).map(p=>mono(p,26)).join(' ')||'<span class="mut">Aucune</span>'}</td><td class="r">${eur(c.ttc)}</td><td class="r"><b>${eur(c.net)}</b></td></tr>`;}).join('')}</tbody></table></div>`;
+ h+=`<div class="w"><div class="row" style="flex-wrap:wrap"><div class="grow"><div class="lab">FICHE CHAUFFEUR</div><h3 style="font-size:19px">${esc(nm(d))}</h3><div class="mut">${esc(d.tel||'Téléphone non renseigné')}${d.parrain?' · parrainé avec le code '+esc(d.parrain):''}</div></div>${stPill(d)}<button class="a b" data-act="seeApp" data-id="${d.id}">${ic('eye',16)} Voir son application</button></div>`;
+ if(d.step!=='active'){h+=DOCS.map(x=>{const o=d.docs[x[0]],p=o.img?`<img src="${o.img}" alt="Document déposé">`:`<div class="ph">${o.st==='none'?'Non déposé':'Document d\'exemple'}</div>`;
+   const r=o.st==='pending'?`<button class="a l" data-act="val" data-d="${x[0]}">Valider</button><button class="a k" data-act="refu" data-d="${x[0]}" data-m="photo floue">Refuser : photo floue</button><button class="a k" data-act="refu" data-d="${x[0]}" data-m="document expiré">Refuser : expiré</button>`:o.st==='ok'?'<span class="pill p-ok">Validé</span>':o.st==='refused'?`<span class="pill p-k">Refusé : ${esc(o.motif)}</span>`:'<span class="mut">En attente du chauffeur</span>';
+   return `<div class="doc">${p}<div class="grow" style="font-weight:600">${x[1]}</div>${r}</div>`;}).join('')+`<div class="mut">${allOk(d)?'Documents validés : le chauffeur passe à la vérification d\'identité puis à la signature du contrat.':'Le contrat n\'est proposé au chauffeur qu\'une fois tous les documents validés.'}</div></div>`;return h;}
+ h+=`</div><div class="g2"><div class="w th-l"><h3>Détail du calcul</h3>${calcHtml(d,'b')}</div><div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+  <div class="w"><h3>Déductions individuelles</h3><label class="row"><span class="grow">Avance déjà versée (€)</span><input class="inp" style="width:110px;text-align:right" type="number" min="0" step="10" value="${d.avance||0}" data-av="${d.id}"></label><div class="mut">Déduite automatiquement du virement de la semaine.</div></div>
+  <div class="w"><h3>Frais avec TVA récupérable</h3>${d.frais.map(f=>`<div class="kv" style="font-size:14px"><span>${esc(f.l)} (TVA ${f.tva} %)</span><span>${eur(f.ttc)} TTC</span></div>`).join('')||'<div class="mut">Aucun frais déclaré.</div>'}</div>
+  <div class="w"><h3>Plateformes reliées</h3>${Object.keys(d.links).map(p=>`<div class="row">${mono(p,30)}<span class="grow" style="font-weight:600">${PLAT[p].n}</span><span class="mut">${esc(d.links[p].mail)}</span></div>`).join('')||'<div class="mut">Aucune plateforme reliée pour le moment.</div>'}</div>
+  <div class="w"><div class="row"><h3 class="grow">Bulletins de paie</h3><button class="a" data-act="slip" data-id="${d.id}">${ic('up',16)} Déposer</button></div><div class="mut">${d.slips.join(', ')||'Aucun bulletin déposé.'}</div></div></div></div>`;
+ return h;
+}
+function boPlat(){
+ const t=totals();
+ return head('Plateformes et relevés')+`<div class="w"><h3>Comment le chiffre d'affaires arrive, sans saisie</h3>
+  <div class="lvl"><span class="n">1</span><div><b>Relevés des plateformes</b> <span class="pill p-ok">Phase 1</span><div class="mut">Chaque plateforme fournit un relevé unique pour toute la flotte. Vous l'importez ici : chaque course est rattachée au bon chauffeur grâce au compte relié, et tous les calculs se font seuls.</div></div></div>
+  <div class="lvl"><span class="n">2</span><div><b>Réception automatique</b> <span class="pill p-b">Option</span><div class="mut">Les relevés envoyés par e-mail par les plateformes sont transférés vers une adresse FEELING dédiée et importés sans intervention.</div></div></div>
+  <div class="lvl"><span class="n">3</span><div><b>Connexion directe par API</b> <span class="pill p-g">Phase 2</span><div class="mut">Les courses arrivent en continu, dès que la plateforme accorde un accès API au compte flotte de la coopérative.</div></div></div></div>
+ ${S.imp?`<div class="w" style="border-color:#B9DB5A;background:#F6FCE4"><div class="lab" style="color:#2C4A00">RELEVÉ ${PLAT[S.imp.p].n.toUpperCase()} IMPORTÉ À ${S.imp.h}</div><div class="g4"><div><b class="so" style="font-size:22px">${S.imp.n}</b><div class="mut">courses ajoutées</div></div><div><b class="so" style="font-size:22px">${S.imp.dr}</b><div class="mut">chauffeurs reconnus</div></div><div><b class="so" style="font-size:22px">${eur(S.imp.m)}</b><div class="mut">de chiffre d'affaires TTC</div></div><div><b class="so" style="font-size:22px">0</b><div class="mut">montant à saisir</div></div></div><div class="mut">Les soldes des chauffeurs et le prochain fichier de virements sont déjà à jour.</div></div>`:''}
+ <div class="tw"><table><thead><tr><th>Plateforme</th><th class="r">Comptes reliés</th><th class="r">Courses</th><th class="r">CA TTC</th><th>Dernier relevé</th><th></th></tr></thead><tbody>${Object.keys(PLAT).map(p=>`<tr><td>${mono(p,30)} <b style="margin-left:8px">${PLAT[p].n}</b></td><td class="r">${t.by[p].d}</td><td class="r">${t.by[p].n}</td><td class="r">${eur(t.by[p].m)}</td><td>${t.by[p].d?(S.last[p]||STMT):'<span class="mut">Aucun compte relié</span>'}</td><td class="r"><button class="a o" data-act="imp" data-p="${p}"${t.by[p].d?'':' disabled'}>${ic('down',16)} Importer</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="tw"><table><thead><tr><th>Chauffeur</th>${Object.keys(PLAT).map(p=>`<th>${PLAT[p].n}</th>`).join('')}</tr></thead><tbody>${act().map(d=>`<tr><td><b>${esc(nm(d))}</b></td>${Object.keys(PLAT).map(p=>`<td>${d.links[p]?`<span class="pill p-ok">Relié</span>`:'<span class="mut">Non relié</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="mut">Démo : « Importer » charge un relevé d'exemple. Regardez l'application du chauffeur, les nouvelles courses y apparaissent aussitôt.</div>`;
+}
+const RULES=[['tva','TVA sur les courses','Taux appliqué au chiffre d\'affaires TTC des courses.',0,20,.5,' %'],['com','Commission FEELING','Pourcentage du chiffre d\'affaires hors taxes.',0,30,.5,' %'],['cot','Cotisations sociales','Appliquées à la part du chauffeur, hors indemnités.',0,45,.5,' %'],['repas','Indemnité repas','Par jour travaillé, versée sans cotisations.',0,25,1,' €'],['gest','Frais de gestion','Forfait fixe par chauffeur et par semaine.',0,60,1,' €'],['prime','Prime de parrainage','Versée au parrain quand le filleul devient actif.',0,200,10,' €']];
+const rv=k=>String(S.r[k]).replace('.',',')+RULES.find(x=>x[0]===k)[6];
+const simD=()=>({id:'sim',prenom:'Simulation',nom:'libre',links:{},frais:[{l:'Carburant et entretien',ttc:r2(S.sim*.1),tva:20}],avance:0,jf:20,gw:4,rides:[{p:'uber',d:0,m:S.sim,cash:false}],old:[]});
+function prevHtml(){const sim=S.prev==='sim',d=sim?simD():(drv(S.prev)||act()[0]),c=calc(d);return `<div class="row" style="flex-wrap:wrap"><h3 class="grow">Simulation en direct</h3><select class="inp" data-chg="prev" aria-label="Chauffeur simulé">${act().map(x=>`<option value="${x.id}"${x.id===d.id?' selected':''}>${esc(nm(x))}</option>`).join('')}<option value="sim"${sim?' selected':''}>Montant libre sur un mois</option></select></div>
+ ${sim?`<label class="row"><span class="grow">Chiffre d'affaires TTC du mois (€)</span><input class="inp" style="width:120px;text-align:right" type="number" min="0" step="100" value="${S.sim}" data-sim="1"></label><div class="mut">Hypothèses : 20 jours travaillés, frais professionnels égaux à 10 % du chiffre d'affaires, 4 semaines de frais de gestion.</div>`:''}
+ <div class="g3"><div class="kpi"><span>CA TTC</span><b>${eur(c.ttc)}</b></div><div class="kpi"><span>FEELING</span><b>${eur(r2(c.com+c.gest))}</b></div><div class="kpi dk"><span>Net chauffeur</span><b>${eur(c.net)}</b></div></div>${segHtml(c)}<div class="th-l">${calcHtml(d,'p')}</div>`;}
+function boRules(){
+ return head('Règles de calcul','<span class="per">Appliquées à tous les chauffeurs</span>')+`<div class="g2"><div class="w">${RULES.map(x=>`<div class="rl"><div class="row"><div class="grow"><b>${x[1]}</b><div class="mut">${x[2]}</div></div><span class="rv" id="rv_${x[0]}">${rv(x[0])}</span></div><input type="range" min="${x[3]}" max="${x[4]}" step="${x[5]}" value="${S.r[x[0]]}" data-rule="${x[0]}" aria-label="${x[1]}"></div>`).join('')}<div class="mut">Déplacez un curseur : le calcul, l'application des chauffeurs et le fichier de virements se mettent à jour immédiatement. Les taux affichés sont des exemples, à régler avec votre expert-comptable.</div></div><div class="w" id="prev">${prevHtml()}</div></div>`;
+}
+function payRows(){return act().map(d=>({d,c:calc(d)})).filter(x=>x.c.reste>0);}
+function boPay(){
+ const rows=payRows(),tot=r2(rows.reduce((s,x)=>s+x.c.reste,0)),nr=Object.keys(S.req).length;
+ return head('Virements')+`<div class="g2"><div class="w" style="background:var(--n1);color:#fff;border-color:var(--n1)"><div class="lab" style="color:var(--li)">VIREMENTS GROUPÉS</div><div style="color:var(--mu);font-size:13px">${S.paid?'Tous les virements sont payés':rows.length+' chauffeurs à payer'+(nr?', dont '+nr+' demande'+(nr>1?'s':'')+' en attente':'')}</div><div class="big" style="font-size:34px">${eur(S.paid?0:tot)}</div><div class="row" style="flex-wrap:wrap"><button class="a l" data-act="sepa"${tot>0&&!S.paid?'':' disabled'}>Générer le fichier SEPA pour Qonto</button>${S.sepa&&!S.paid?'<button class="a o" data-act="pay">Marquer comme payés</button>':''}</div></div>
+ <div class="w"><h3>Un seul import dans Qonto</h3><div class="mut">Le fichier XML SEPA (norme ISO 20022) contient un virement par chauffeur, avec le montant net déjà calculé. Vous l'importez dans Qonto, rubrique Virements groupés : aucun montant ni IBAN à retaper.</div></div></div>
+ <div class="tw"><table><thead><tr><th>Chauffeur</th><th class="r">CA TTC</th><th class="r">Rémunération nette</th><th class="r">Avance</th><th class="r">Espèces</th><th class="r">À verser</th><th>IBAN</th><th>Statut</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(nm(x.d))}</b></td><td class="r">${eur(x.c.ttc)}</td><td class="r">${eur(x.c.net)}</td><td class="r">${x.c.av?'− '+eur(x.c.av):''}</td><td class="r">${x.c.esp?'− '+eur(x.c.esp):''}</td><td class="r"><b>${eur(x.c.reste)}</b></td><td class="mut">FR76 •••• 0185</td><td>${S.paid?'<span class="pill p-ok">Payé</span>':S.req[x.d.id]?'<span class="pill p-w">Demandé par le chauffeur</span>':'<span class="pill p-b">À payer</span>'}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td class="r"><b style="color:#1D46D8">${eur(tot)}</b></td><td></td><td></td></tr></tbody></table></div>
+ ${S.sepa?`<div class="w"><div class="row" style="flex-wrap:wrap"><div class="grow lab">FICHIER XML SEPA PRÊT POUR QONTO</div><button class="a l" data-act="dlSepa">${ic('down',16)} Télécharger</button><button class="a o" data-act="copySepa">Copier</button></div><pre>${esc(S.sepa)}</pre><div class="mut">IBAN d'exemple.</div></div>`:''}`;
+}
+function boRef(){
+ const rows=[];S.drivers.forEach(d=>fils(d).forEach(f=>rows.push([d,f])));
+ return head('Parrainage',`<span class="per">Prime : ${S.r.prime} € par filleul actif</span>`)+`<div class="tw"><table><thead><tr><th>Parrain</th><th>Code</th><th>Filleul</th><th>Étape du filleul</th><th>Prime</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(nm(x[0]))}</b></td><td class="so">${esc(x[0].code)}</td><td>${esc(x[1].n)}</td><td>${x[1].act?'Actif':'Inscription en cours'}</td><td>${x[1].act?`<span class="pill p-b">${S.r.prime} € à verser</span>`:'<span class="mut">En attente</span>'}</td></tr>`).join('')}</tbody></table></div><div class="mut">Les primes acquises s'ajoutent au prochain fichier de virements. Le montant de la prime se règle dans les règles de calcul.</div>`;
+}
+function boMsg(){
+ S.unA=0;const d=me(),m=d?S.msgs[d.id]||[]:[],cb=S.drivers.filter(x=>S.cb[x.id]);
+ return head('Messages','')+cb.map(x=>`<div class="w"><div class="row" style="flex-wrap:wrap"><div class="grow"><b>Demande de rappel</b><div class="mut">${esc(nm(x))} · ${esc(x.tel||'téléphone non renseigné')}</div></div><button class="a" data-act="called" data-id="${x.id}">Marquer comme rappelé</button></div></div>`).join('')+
+ (m.length?`<div class="w"><div class="lab">CONVERSATION AVEC ${esc(nm(d).toUpperCase())}</div><div style="display:flex;flex-direction:column;gap:8px">${m.map(x=>`<div class="bub ${x.f==='a'?'me':'th'}">${esc(x.t)}<small>${x.h}</small></div>`).join('')}</div><div class="rp"><input class="inp" id="m_a" placeholder="Votre réponse" aria-label="Votre réponse"><button class="a b" data-act="sendA">Envoyer</button></div></div>`:'<div class="w mut">Aucun message. Écrivez depuis la rubrique Contact de l\'application : le message arrive ici.</div>');
+}
+function boHtml(){
+ const pend=S.drivers.reduce((s,d)=>s+DOCS.filter(x=>d.docs[x[0]].st==='pending').length,0),nr=S.paid?0:Object.keys(S.req).length,nm2=S.unA+Object.keys(S.cb).length;
+ const nb=(k,i,l,n)=>`<button data-act="bo" data-t="${k}" class="${S.bo===k?'on':''}">${ic(i,19)}${l}${n?`<span class="bd">${n}</span>`:''}</button>`;
+ const pg={dash:boDash,drivers:boDrivers,plat:boPlat,rules:boRules,pay:boPay,ref:boRef,msg:boMsg}[S.bo]();
+ return `<p class="cap">BACK-OFFICE FEELING</p><div class="bo"><nav class="side">${nb('dash','dash','Tableau de bord')}${nb('drivers','users','Chauffeurs',pend)}${nb('plat','grid','Plateformes')}${nb('rules','sli','Règles de calcul')}${nb('pay','bank','Virements',nr)}${nb('ref','gift','Parrainage')}${nb('msg','chat','Messages',nm2)}</nav><div class="main">${pg}</div></div>`;
 }
 
-function render(){
- document.getElementById('app').innerHTML=app();
- document.getElementById('bo').innerHTML=bo();
- if(S.d&&S.d.step==='contract'){S.drawn=false;sigInit();}
-}
-
-/* ---------- signature ---------- */
-function sigInit(){var c=document.getElementById('sig');if(!c)return;var x=c.getContext('2d'),on=false;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#0B1B3F';
- function pos(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];}
- c.addEventListener('pointerdown',function(e){on=true;var p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault();});
- c.addEventListener('pointermove',function(e){if(!on)return;var p=pos(e);x.lineTo(p[0],p[1]);x.stroke();S.drawn=true;});
- ['pointerup','pointerleave','pointercancel'].forEach(function(n){c.addEventListener(n,function(){on=false;});});}
-
-function sepaXml(rows,total){
- var id='FEELING-'+Date.now(),tx=rows.map(function(r,i){return'      <CdtTrfTxInf>\n        <PmtId><EndToEndId>'+id+'-'+(i+1)+'</EndToEndId></PmtId>\n        <Amt><InstdAmt Ccy="EUR">'+r.c.net.toFixed(2)+'</InstdAmt></Amt>\n        <Cdtr><Nm>'+r.n+'</Nm></Cdtr>\n        <CdtrAcct><Id><IBAN>FR7630001007941234567890185</IBAN></Id></CdtrAcct>\n        <RmtInf><Ustrd>Remuneration FEELING</Ustrd></RmtInf>\n      </CdtTrfTxInf>';}).join('\n');
- return'<?xml version="1.0" encoding="UTF-8"?>\n<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.03">\n  <CstmrCdtTrfInitn>\n    <GrpHdr>\n      <MsgId>'+id+'</MsgId>\n      <CreDtTm>'+new Date().toISOString().slice(0,19)+'</CreDtTm>\n      <NbOfTxs>'+rows.length+'</NbOfTxs>\n      <CtrlSum>'+total.toFixed(2)+'</CtrlSum>\n      <InitgPty><Nm>FEELING</Nm></InitgPty>\n    </GrpHdr>\n    <PmtInf>\n      <PmtInfId>'+id+'-1</PmtInfId>\n      <PmtMtd>TRF</PmtMtd>\n      <Dbtr><Nm>FEELING</Nm></Dbtr>\n'+tx+'\n    </PmtInf>\n  </CstmrCdtTrfInitn>\n</Document>';
-}
-function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok);},function(){toast('Copie impossible ici, sélectionnez le texte');});}catch(e){toast('Copie impossible ici, sélectionnez le texte');}}
+/* ---------- rendu ---------- */
+function renderApp(){const el=$('app'),d=me(),k=(d?d.id+d.step:'new')+S.tab+S.sub;let sc=el.querySelector('.scr');const top=sc&&el.dataset.k===k?sc.scrollTop:0;el.innerHTML=appHtml();el.dataset.k=k;sc=el.querySelector('.scr');if(sc)sc.scrollTop=top;if(d&&d.step==='contract'){S.drawn=false;sigInit();}}
+function renderBo(){$('bo').innerHTML=boHtml();const o=document.querySelector('.side .on');if(o&&window.innerWidth<=1020){const p=o.parentNode;p.scrollLeft=o.offsetLeft-p.offsetLeft-12;}}
+function render(){renderApp();renderBo();}
+function sigInit(){const c=$('sig');if(!c)return;const x=c.getContext('2d');let on=false;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#0A1638';
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];};
+ c.addEventListener('pointerdown',e=>{on=true;const p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault();});
+ c.addEventListener('pointermove',e=>{if(!on)return;const p=pos(e);x.lineTo(p[0],p[1]);x.stroke();S.drawn=true;});
+ ['pointerup','pointerleave','pointercancel'].forEach(n=>c.addEventListener(n,()=>{on=false;}));}
+function sepaXml(rows,total){const id='FEELING-'+Date.now();return `<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.03">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>${id}</MsgId>
+      <CreDtTm>${new Date().toISOString().slice(0,19)}</CreDtTm>
+      <NbOfTxs>${rows.length}</NbOfTxs>
+      <CtrlSum>${total.toFixed(2)}</CtrlSum>
+      <InitgPty><Nm>FEELING</Nm></InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>${id}-1</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <Dbtr><Nm>FEELING</Nm></Dbtr>
+${rows.map((x,i)=>`      <CdtTrfTxInf>
+        <PmtId><EndToEndId>${id}-${i+1}</EndToEndId></PmtId>
+        <Amt><InstdAmt Ccy="EUR">${x.c.reste.toFixed(2)}</InstdAmt></Amt>
+        <Cdtr><Nm>${esc(nm(x.d))}</Nm></Cdtr>
+        <CdtrAcct><Id><IBAN>FR7630001007941234567890185</IBAN></Id></CdtrAcct>
+        <RmtInf><Ustrd>Remuneration FEELING semaine ${PERIOD}</Ustrd></RmtInf>
+      </CdtTrfTxInf>`).join('\n')}
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>`;}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast('Copie impossible ici'));}catch(e){toast('Copie impossible ici');}}
+function setView(v){document.body.dataset.v=v;$('swA').className=v==='app'?'on':'';$('swB').className=v==='bo'?'on':'';window.scrollTo(0,0);}
 
 /* ---------- actions ---------- */
-document.addEventListener('click',function(e){
- var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,d=S.d,v;
- if(a==='view'){document.body.dataset.v=el.dataset.v;document.getElementById('swA').className=el.dataset.v==='app'?'on':'';document.getElementById('swB').className=el.dataset.v==='bo'?'on':'';return;}
- if(a==='reset'){init();toast('Démo réinitialisée');}
- if(a==='signup'){var p=document.getElementById('f_p').value.trim(),n=document.getElementById('f_n').value.trim();if(!p||!n){toast('Renseignez votre prénom et votre nom');return;}
-  S.d={prenom:p,nom:n,tel:document.getElementById('f_t').value.trim(),parrain:document.getElementById('f_c').value.trim().toUpperCase(),step:'docs',docs:{},code:p.toUpperCase().replace(/[^A-Z]/g,'').slice(0,6)+'-7F2Q'};
-  DOCS.forEach(function(x){S.d.docs[x[0]]={st:'none'};});toast('Compte créé');}
- if(a==='sample'){DOCS.forEach(function(x){var o=d.docs[x[0]];if(o.st==='none'||o.st==='refused'){o.st='pending';o.img='';}});toast('Documents envoyés pour validation');}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,d=me();let v;
+ if(a==='view'){setView(el.dataset.v);return;}
+ if(a==='reset'){init();setView('app');toast('Démo réinitialisée');}
+ if(a==='newd'){S.me='new';S.tab='home';S.sub='';setView('app');}
+ if(a==='backK'){S.me='d1';}
+ if(a==='signup'){const p=$('f_p').value.trim(),n=$('f_n').value.trim();if(!p||!n){toast('Renseignez votre prénom et votre nom');return;}
+  const id='d'+(++S.n+1),x=mk(id,p,n,$('f_t').value.trim(),S.n*17,{},[{l:'Carburant',ttc:90,tva:20}],0,[0,1,2,3,4],{step:'docs',signed:'',idOk:false,slips:[],parrain:$('f_c').value.trim().toUpperCase()});
+  DOCS.forEach(y=>x.docs[y[0]]={st:'none'});S.drivers.push(x);S.me=id;S.sel=id;S.bo='drivers';toast('Compte créé');}
+ if(a==='sample'){DOCS.forEach(x=>{const o=d.docs[x[0]];if(o.st==='none'||o.st==='refused')d.docs[x[0]]={st:'pending',img:''};});S.sel=d.id;S.bo='drivers';toast('Documents envoyés pour validation');}
  if(a==='toId')d.step='identity';
  if(a==='idPhoto')d.idPhoto=true;
- if(a==='selfie'){d.selfie=true;S.checking=true;setTimeout(function(){S.checking=false;if(S.d){S.d.idOk=true;render();}},1800);}
- if(a==='toContract')d.step='contract';
- if(a==='clearSig'){S.drawn=false;}
+ if(a==='selfie'){d.selfie=true;S.checking=true;setTimeout(()=>{S.checking=false;d.idOk=true;render();},1800);}
+ if(a==='toContract'){d.step='contract';S.read=false;}
  if(a==='sign'){if(!S.read){toast('Cochez la case pour accepter le contrat');return;}if(!S.drawn){toast('Signez dans le cadre blanc');return;}d.step='active';d.signed=today();S.tab='home';toast('Contrat signé, bienvenue chez FEELING');}
- if(a==='tab')S.tab=el.dataset.t;
- if(a==='bo')S.bo=el.dataset.t;
- if(a==='req'){S.req=true;toast('Demande de virement envoyée');}
+ if(a==='tab'){S.tab=el.dataset.t;S.sub='';S.all=false;}
+ if(a==='sub')S.sub=el.dataset.s;
+ if(a==='open')S.open[el.dataset.k]=!S.open[el.dataset.k];
+ if(a==='rf'){S.rf=el.dataset.p;S.all=false;}
+ if(a==='all')S.all=!S.all;
+ if(a==='link')S.sheet={t:'link',p:el.dataset.p};
+ if(a==='frais')S.sheet={t:'frais'};
+ if(a==='wk'){S.wk=+el.dataset.w;S.all=false;}
+ if(a==='addFrais'){const m=parseFloat(String($('fr_m').value).replace(',','.'));if(!(m>0)){toast('Indiquez le montant de la note de frais');return;}d.frais.push({l:$('fr_l').value,ttc:r2(m),tva:20});S.sheet=null;S.sepa='';toast('Note de frais ajoutée : '+eur(r2(m-m/1.2))+' de TVA récupérée');}
+ if(a==='closeSheet')S.sheet=null;
+ if(a==='doLink'){const p=S.sheet.p,m=$('lk_m').value.trim()||mail(d);S.sheet.busy=true;setTimeout(()=>{d.links[p]={mail:m,since:today()};const k=p==='uber'?14:9;d.rides.push(...gen(Date.now()%9973,p,k,d.days));srt(d.rides);S.sheet=null;S.last[p]='auj. à '+hm();S.paid=false;S.sepa='';render();toast(`Compte ${PLAT[p].n} relié : ${k} courses reçues, aucune saisie`);},1700);}
+ if(a==='req'){S.req[d.id]=true;toast('Demande de virement envoyée');}
  if(a==='dl'){toast('Le PDF s\'ouvre ici dans la version finale');return;}
  if(a==='copyCode'){copy(d.code,'Code copié');return;}
- if(a==='callback'){S.callback=true;toast('Demande de rappel envoyée');}
- if(a==='called'){S.callback=false;}
- if(a==='sendD'){v=document.getElementById('m_d').value.trim();if(!v)return;S.msgs.push({f:'d',t:v,h:now()});S.unreadA++;}
- if(a==='sendA'){v=document.getElementById('m_a').value.trim();if(!v)return;S.msgs.push({f:'a',t:v,h:now()});if(S.tab!=='chat')S.unreadD++;}
- if(a==='val'){d.docs[el.dataset.d].st='ok';toast('Document validé');}
- if(a==='ref'){d.docs[el.dataset.d].st='refused';d.docs[el.dataset.d].motif=el.dataset.m;toast('Document refusé, le chauffeur est prévenu');}
- if(a==='slip'){var mois=['Décembre 2026','Janvier 2027','Février 2027','Mars 2027'][S.slips.length%4];S.slips.unshift('Bulletin de paie, '+mois);toast('Bulletin déposé dans l\'espace du chauffeur');}
- if(a==='imp'){S.imp[el.dataset.p]=true;S.paid=false;S.sepa='';toast('Relevé importé, soldes recalculés');}
- if(a==='sepa'){var rows=[];if(d&&d.step==='active')rows.push({n:name(),c:calc(LIVE.u,LIVE.b)});OTHERS.forEach(function(o){rows.push({n:o.n,c:calc(o.u,o.b)});});rows=rows.filter(function(r){return r.c.net>0;});var t=0;rows.forEach(function(r){t+=r.c.net;});S.sepa=sepaXml(rows,t);toast('Fichier SEPA généré : '+rows.length+' virements');}
+ if(a==='cb'){S.cb[d.id]=true;toast('Demande de rappel envoyée');}
+ if(a==='called')delete S.cb[el.dataset.id];
+ if(a==='sendD'){v=$('m_d').value.trim();if(!v)return;(S.msgs[d.id]=S.msgs[d.id]||[]).push({f:'d',t:v,h:hm()});if(S.bo!=='msg')S.unA++;}
+ if(a==='sendA'){v=$('m_a').value.trim();if(!v)return;S.msgs[d.id].push({f:'a',t:v,h:hm()});if(!(S.tab==='pro'&&S.sub==='chat'))S.unD++;}
+ if(a==='bo'){S.bo=el.dataset.t;if(document.body.dataset.v==='bo')window.scrollTo(0,0);}
+ if(a==='sel'){S.sel=el.dataset.id;S.bo='drivers';}
+ if(a==='seeApp'){S.me=el.dataset.id;S.tab='home';S.sub='';if(window.innerWidth<=1020)setView('app');toast('Application de '+drv(S.me).prenom);}
+ if(a==='val'){drv(S.sel).docs[el.dataset.d].st='ok';toast('Document validé');}
+ if(a==='refu'){const o=drv(S.sel).docs[el.dataset.d];o.st='refused';o.motif=el.dataset.m;toast('Document refusé, le chauffeur est prévenu');}
+ if(a==='slip'){const x=drv(el.dataset.id);x.slips.unshift(['Novembre 2026','Décembre 2026','Janvier 2027'][x.slips.length%3]);toast('Bulletin déposé dans l\'espace du chauffeur');}
+ if(a==='imp'){const p=el.dataset.p,R=rnd(Date.now()%99991);let n=0,dr=0,m=0;act().filter(x=>x.links[p]).forEach(x=>{const k=1+Math.floor(R()*3),g=gen(Math.floor(R()*1e6),p,k,x.days,true);x.rides.forEach(y=>y.nw=false);x.rides.push(...g);srt(x.rides);n+=k;dr++;g.forEach(y=>m+=y.m);});S.last[p]='auj. à '+hm();S.imp={p,n,dr,m:r2(m),h:hm()};S.paid=false;S.sepa='';toast(`Relevé ${PLAT[p].n} importé : ${n} courses rattachées automatiquement`);}
+ if(a==='sepa'){const rows=payRows();S.sepa=sepaXml(rows,rows.reduce((s,x)=>s+x.c.reste,0));toast('Fichier SEPA généré : '+rows.length+' virements');}
  if(a==='copySepa'){copy(S.sepa,'Fichier copié');return;}
- if(a==='dlSepa'){try{var bl=new Blob([S.sepa],{type:'application/xml'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='FEELING_virements_SEPA.xml';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);toast('Fichier téléchargé');}catch(err){toast('Téléchargement impossible ici, utilisez Copier');}return;}
- if(a==='pay'){if(d&&d.step==='active'){S.hist.unshift({d:today(),m:calc(LIVE.u,LIVE.b).net});}S.paid=true;S.req=false;S.sepa='';toast('Virements marqués comme payés');}
+ if(a==='dlSepa'){try{const u=URL.createObjectURL(new Blob([S.sepa],{type:'application/xml'})),l=document.createElement('a');l.href=u;l.download='FEELING_virements_SEPA.xml';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Fichier téléchargé');}catch(err){toast('Téléchargement impossible ici, utilisez Copier');}return;}
+ if(a==='pay'){payRows().forEach(x=>{(S.hist[x.d.id]=S.hist[x.d.id]||[]).unshift({d:today(),m:x.c.reste});});S.paid=true;S.req={};S.sepa='';toast('Virements marqués comme payés');}
  render();
+ if(a==='sendD'&&$('m_d'))$('m_d').focus();
 });
-document.addEventListener('change',function(e){
- var t=e.target;
- if(t.dataset.up&&t.files&&t.files[0]){var k=t.dataset.up,r=new FileReader();r.onload=function(){S.d.docs[k]={st:'pending',img:r.result};toast('Document envoyé pour validation');render();};r.readAsDataURL(t.files[0]);}
- if(t.dataset.rule){var n=parseFloat(t.value);if(isNaN(n)||n<0)n=0;S[t.dataset.rule]=n;S.sepa='';render();}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.up&&t.files&&t.files[0]){const k=t.dataset.up,d=me(),r=new FileReader();r.onload=()=>{d.docs[k]={st:'pending',img:r.result};S.sel=d.id;S.bo='drivers';toast('Document envoyé pour validation');render();};r.readAsDataURL(t.files[0]);}
+ if(t.dataset.chg==='prev'){S.prev=t.value;renderBo();}
+ if(t.dataset.sim){S.sim=Math.max(0,parseFloat(t.value)||0);renderBo();}
+ if(t.dataset.av){drv(t.dataset.av).avance=Math.max(0,parseFloat(t.value)||0);S.sepa='';render();}
  if(t.dataset.chk)S.read=t.checked;
 });
-document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var b=e.target.id==='m_d'?'sendD':e.target.id==='m_a'?'sendA':'';if(b){var x=document.querySelector('[data-act="'+b+'"]');if(x)x.click();}});
+document.addEventListener('input',e=>{
+ const t=e.target,k=t.dataset.rule;if(!k)return;S.r[k]=parseFloat(t.value);S.sepa='';
+ $('rv_'+k).textContent=rv(k);renderApp();$('prev').innerHTML=prevHtml();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;const t=e.target;
+ if(t.id==='m_d'||t.id==='m_a'){const x=document.querySelector(`[data-act="${t.id==='m_d'?'sendD':'sendA'}"]`);if(x)x.click();}
+ else if(t.matches('tr[data-act]'))t.click();
+});
 render();
 </script>
 </body>
