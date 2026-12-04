@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FEELING : démo de l'application</title>
+<title>Feeling : démo de l'application</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--n0:#050B1F;--n1:#0A1638;--n2:#111F4D;--n3:#1B2D68;--ln:#243879;--bl:#2B5BFF;--li:#C8F53C;--mu:#A3B3DC;--bg:#F3F5FB;--ink:#0A1638;--ink2:#56628A;--bd:#E3E8F3}
+:root{--n0:#061114;--n1:#0B1A20;--n2:#12262D;--n3:#1B353D;--ln:#24434B;--bl:#0F766E;--li:#5EEAD4;--mu:#9DB5B8;--bg:#F4F7F7;--ink:#0B1A20;--ink2:#52666A;--bd:#E2E9EA}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -25,12 +25,12 @@ svg{flex-shrink:0}
 .sw{display:none;background:var(--n2);border-radius:12px;padding:3px;flex:1;max-width:260px}
 .sw button{flex:1;min-height:38px;border-radius:9px;color:var(--mu);font-weight:600;font-size:13px;text-align:center}
 .sw button.on{background:var(--li);color:var(--n1)}
-.tb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #33488F;color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+.tb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #2C4A52;color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
 .stage{display:flex;gap:28px;padding:24px;align-items:flex-start;max-width:1560px;margin:0 auto}
 #pw{flex:0 0 392px;position:sticky;top:84px}
 .cap{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--ink2);margin:0 0 10px 8px}
 /* téléphone */
-.phone{position:relative;background:var(--n1);color:#fff;border-radius:44px;border:10px solid var(--n0);height:min(830px,calc(100vh - 140px));min-height:600px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(10,22,56,.28)}
+.phone{position:relative;background:var(--n1);color:#fff;border-radius:44px;border:10px solid var(--n0);height:min(830px,calc(100vh - 140px));min-height:600px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(11,26,32,.28)}
 .scr{flex:1;overflow-y:auto;padding:22px 18px 22px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
 .scr::-webkit-scrollbar{display:none}
 .scr h1{font-size:25px;font-weight:700;line-height:1.15}
@@ -40,9 +40,9 @@ svg{flex-shrink:0}
 .chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:20px;background:var(--n2);color:var(--mu);white-space:nowrap}
 .chip.ok{background:rgba(200,245,60,.14);color:var(--li)}
 .hero{background:var(--bl);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.hl{font-size:13px;font-weight:500;color:#DCE5FF;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.hl span{white-space:nowrap}
+.hl{font-size:13px;font-weight:500;color:#CFF5EE;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.hl span{white-space:nowrap}
 .big{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
-.hs{font-size:13px;color:#DCE5FF}
+.hs{font-size:13px;color:#CFF5EE}
 .btn{min-height:50px;border-radius:15px;background:var(--li);color:var(--n1);font-weight:700;font-size:15px;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .btn.b2{background:var(--bl);color:#fff}.btn.gh{background:transparent;border:1.5px solid var(--ln);color:#fff}.btn.sm{min-height:44px;font-size:13px;border-radius:12px;padding:0 14px}
@@ -57,17 +57,17 @@ svg{flex-shrink:0}
 .leg div{display:flex;align-items:center;gap:9px}.leg b{width:10px;height:10px;border-radius:3px;flex-shrink:0}
 .leg em{font-style:normal;font-size:12px;width:38px;text-align:right;opacity:.75}
 .bars{display:flex;gap:8px}.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
-.bw{height:84px;width:100%;display:flex;align-items:flex-end}.bb{width:100%;border-radius:6px;background:#33488F}.bb.mx{background:var(--li)}
+.bw{height:84px;width:100%;display:flex;align-items:flex-end}.bb{width:100%;border-radius:6px;background:#2C4A52}.bb.mx{background:var(--li)}
 .bv{font-size:10.5px;color:var(--mu);height:13px}.bl{font-size:11px;color:var(--mu);font-weight:600}
-.mono{box-shadow:inset 0 0 0 1px rgba(10,22,56,.14);border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-family:Sora,sans-serif;font-weight:800;flex-shrink:0}
+.mono{box-shadow:inset 0 0 0 1px rgba(11,26,32,.14);border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-family:Sora,sans-serif;font-weight:800;flex-shrink:0}
 .ride{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln)}.ride:first-child{border-top:0}
 .rt{font-weight:600;font-size:14px}.rs{font-size:12px;color:var(--mu)}
 .new{font-size:10.5px;font-weight:700;background:var(--li);color:var(--n1);border-radius:8px;padding:1px 7px;margin-left:6px}
 .fl{display:flex;gap:8px;flex-wrap:wrap}
 .fl button{min-height:36px;padding:0 13px;border-radius:18px;background:var(--n1);color:var(--mu);font-weight:600;font-size:13px}.fl button.on{background:#fff;color:var(--n1)}
 /* calcul (thème sombre et clair) */
-.th-d{--cl:var(--ln);--cm:var(--mu);--cs:#0C1940;--cp:var(--li)}
-.th-l{--cl:var(--bd);--cm:var(--ink2);--cs:#F3F5FB;--cp:#1B7A34}
+.th-d{--cl:var(--ln);--cm:var(--mu);--cs:#0F2228;--cp:var(--li)}
+.th-l{--cl:var(--bd);--cm:var(--ink2);--cs:#F4F7F7;--cp:#1B7A34}
 .ln{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:9px 0;border-top:1px solid var(--cl)}
 .calc>.ln:first-child{border-top:0}
 .ll{display:block;font-weight:600;font-size:14.5px}.ls{display:block;font-size:12.5px;color:var(--cm)}
@@ -88,7 +88,7 @@ svg{flex-shrink:0}
 .netc{min-height:44px;border-radius:12px;background:var(--li);color:var(--n1);padding:5px 14px;display:flex;flex-direction:column;justify-content:center}.netc span{font-size:11px;font-weight:600}.netc b{font-family:Sora,sans-serif;font-size:15px}
 .apps{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:2px}.apps::-webkit-scrollbar{display:none}
 .app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#fff;flex-shrink:0;min-width:56px}.app .mono{border-radius:17px}
-.add{width:52px;height:52px;border-radius:17px;border:2px dashed #4A60A8;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.add{width:52px;height:52px;border-radius:17px;border:2px dashed #3E6168;display:flex;align-items:center;justify-content:center;color:var(--mu)}
 .rel{position:relative;display:flex}.rel i{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--li);color:var(--n1);display:flex;align-items:center;justify-content:center;border:2px solid var(--n2)}
 .wk{display:flex;align-items:center;background:var(--n2);border-radius:14px;padding:4px}.wk span{flex:1;text-align:center;font-weight:600;font-size:14px}
 .wk button{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--n1)}.wk button:disabled{opacity:.3}
@@ -96,21 +96,21 @@ svg{flex-shrink:0}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pg div{background:var(--n1);border-radius:12px;padding:9px 10px}.pg b{display:block;font-size:13.5px;font-family:Sora,sans-serif}.pg span{font-size:11px;color:var(--mu)}
 .t{font-weight:600;font-size:15px}.s{font-size:13px;color:var(--mu)}.ok{color:var(--li)}.wt{color:#FFD166}.ko{color:#FF9DA8}
-.tip{font-size:12.5px;background:#0C1940;border:1px dashed #33488F;border-radius:12px;padding:10px 12px;color:var(--mu)}
+.tip{font-size:12.5px;background:#0F2228;border:1px dashed #2C4A52;border-radius:12px;padding:10px 12px;color:var(--mu)}
 .st4{display:flex;gap:6px}.st4 div{flex:1;height:5px;border-radius:3px;background:var(--ln)}.st4 div.on{background:var(--li)}
 .fld{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu)}
-.fld input,.fld select{height:50px;border-radius:13px;border:1.5px solid #33488F;background:var(--n2);color:#fff;padding:0 14px;font-size:16px}
+.fld input,.fld select{height:50px;border-radius:13px;border:1.5px solid #2C4A52;background:var(--n2);color:#fff;padding:0 14px;font-size:16px}
 .mi{display:flex;align-items:center;gap:14px;background:var(--n2);border-radius:18px;padding:16px;width:100%;min-height:64px}
 .mi .ic{width:42px;height:42px;border-radius:13px;background:var(--n1);display:flex;align-items:center;justify-content:center;color:var(--li)}
 .bub{max-width:82%;padding:10px 13px;font-size:14px;border-radius:16px}
 .bub.me{align-self:flex-end;background:var(--bl);color:#fff;border-bottom-right-radius:4px}
 .bub.th{align-self:flex-start;background:var(--n2);border-bottom-left-radius:4px}
 .bub small{display:block;font-size:11px;opacity:.7;margin-top:3px}
-.snd{display:flex;gap:8px}.snd input{flex:1;min-width:0;height:50px;border-radius:25px;border:1.5px solid #33488F;background:var(--n2);color:#fff;padding:0 16px;font-size:16px}
+.snd{display:flex;gap:8px}.snd input{flex:1;min-width:0;height:50px;border-radius:25px;border:1.5px solid #2C4A52;background:var(--n2);color:#fff;padding:0 16px;font-size:16px}
 canvas.sig{width:100%;height:120px;background:#fff;border-radius:14px;touch-action:none;display:block}
 .ctr{background:#fff;color:var(--ink);border-radius:14px;padding:14px;font-size:12.5px;max-height:190px;overflow-y:auto}
 .tabs{display:flex;background:var(--n0);border-top:1px solid var(--n3);padding:6px 4px 10px}
-.tabs button{flex:1;min-height:52px;color:#7D8FC2;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tabs button{flex:1;min-height:52px;color:#7E9A9E;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .tabs button.on{color:var(--li)}
 .sheet{position:absolute;inset:0;background:rgba(5,11,31,.72);display:flex;align-items:flex-end;z-index:5}
 .sheet>div{background:var(--n2);width:100%;border-radius:26px 26px 0 0;padding:22px 18px 26px;display:flex;flex-direction:column;gap:14px}
@@ -119,7 +119,7 @@ canvas.sig{width:100%;height:120px;background:#fff;border-radius:14px;touch-acti
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n0);color:#fff;padding:13px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:50;max-width:92vw;border:1px solid var(--n3)}
 /* back-office */
 #bo{flex:1;min-width:0}
-.bo{display:flex;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(10,22,56,.09);min-height:830px}
+.bo{display:flex;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(11,26,32,.09);min-height:830px}
 .side{flex:0 0 218px;background:var(--n1);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
 .side button{display:flex;align-items:center;gap:11px;min-height:46px;padding:0 12px;border-radius:12px;color:var(--mu);font-weight:600;font-size:14px;white-space:nowrap}
 .side button.on{background:var(--bl);color:#fff}
@@ -134,71 +134,118 @@ canvas.sig{width:100%;height:120px;background:#fff;border-radius:14px;touch-acti
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
 .w{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--bd);min-width:0}
 .w h3{font-size:15px;font-weight:700}
-.lab{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:#1D46D8}
+.lab{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:#0F766E}
 .mut{font-size:13px;color:var(--ink2)}
 .hb{display:flex;align-items:center;gap:10px;font-size:13.5px}.hb .tr{flex:1;height:10px;background:var(--bg);border-radius:5px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:5px;background:var(--bl)}
 .tw{background:#fff;border-radius:16px;overflow-x:auto;border:1px solid var(--bd)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:12px 14px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--ink2);font-weight:600}
 tr+tr td,thead+tbody tr td{border-top:1px solid var(--bd)}td.r,th.r{text-align:right}
-tr.ck{cursor:pointer}tr.ck:hover td{background:#F7F9FD}tr.sl td{background:#EEF3FF}
+tr.ck{cursor:pointer}tr.ck:hover td{background:#F5FAF9}tr.sl td{background:#EAF8F5}
 .pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block}
-.p-ok{background:#E2F5C0;color:#2C4A00}.p-w{background:#FFF0C7;color:#6B4A00}.p-b{background:#E3EAFF;color:#1D46D8}.p-k{background:#FDE3E0;color:#7A1A12}.p-g{background:var(--bg);color:var(--ink2)}
+.p-ok{background:#E2F5C0;color:#2C4A00}.p-w{background:#FFF0C7;color:#6B4A00}.p-b{background:#D5F5EF;color:#0F766E}.p-k{background:#FDE3E0;color:#7A1A12}.p-g{background:var(--bg);color:var(--ink2)}
 .a{min-height:42px;padding:0 15px;border-radius:11px;background:var(--n1);color:#fff;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.a.l{background:var(--li);color:var(--n1)}.a.o{background:#fff;color:var(--ink);border:1px solid #C9D2E6}.a.k{background:#fff;color:#B42318;border:1.5px solid #B42318}.a.b{background:var(--bl)}
+.a.l{background:var(--li);color:var(--n1)}.a.o{background:#fff;color:var(--ink);border:1px solid #C8D6D8}.a.k{background:#fff;color:#B42318;border:1.5px solid #B42318}.a.b{background:var(--bl)}
 .a:disabled{opacity:.4;cursor:not-allowed}
 .doc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--bd)}
-.doc img,.ph{width:84px;height:58px;border-radius:9px;object-fit:cover;background:var(--bg);border:1px dashed #9AA8C7;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink2);text-align:center}
-.bav{width:34px;height:34px;border-radius:17px;background:#E3EAFF;color:#1D46D8;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;font-family:Sora,sans-serif;margin-right:10px;vertical-align:middle}
+.doc img,.ph{width:84px;height:58px;border-radius:9px;object-fit:cover;background:var(--bg);border:1px dashed #9DB0B3;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink2);text-align:center}
+.bav{width:34px;height:34px;border-radius:17px;background:#D5F5EF;color:#0F766E;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;font-family:Sora,sans-serif;margin-right:10px;vertical-align:middle}
 .rl{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--bd)}.rl:first-of-type{border-top:0;padding-top:0}
 .rv{font-family:Sora,sans-serif;font-weight:700;font-size:15px;background:var(--n1);color:var(--li);border-radius:9px;padding:5px 11px;min-width:76px;text-align:center}
 input[type=range]{width:100%;height:28px;accent-color:var(--bl)}
-.inp{height:42px;border-radius:10px;border:1px solid #C9D2E6;padding:0 12px;background:#fff}
+.inp{height:42px;border-radius:10px;border:1px solid #C8D6D8;padding:0 12px;background:#fff}
 .lvl{display:flex;gap:12px;align-items:flex-start}.lvl .n{width:30px;height:30px;border-radius:15px;background:var(--n1);color:var(--li);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Sora,sans-serif;flex-shrink:0;font-size:14px}
 pre{margin:0;background:var(--n0);color:#D7E0F5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-height:240px}
 .bo .bub.th{background:var(--bg);color:var(--ink)}
 .rp{display:flex;gap:8px}.rp input{flex:1;min-width:0}
 
 /* ---- thème clair de l'application chauffeur ---- */
-.phone{background:#F4F6FB;color:#0A1638;border-color:#0A1638}
-.phone .scr p,.phone .s,.phone .hi .s,.phone .rs,.phone .ct,.phone .s3 span,.phone .pg span,.phone .bl,.phone .bv,.phone .fld,.phone .hl,.phone .hs{color:#56628A}
-.phone .c,.phone .pc,.phone .s3 div,.phone .mi,.phone .hero,.phone .wk,.phone .bub.th{background:#fff;border:1px solid #E3E8F3;color:#0A1638}
-.phone .hero{box-shadow:0 6px 18px rgba(10,22,56,.06)}
-.phone .hero .st{background:#F4F6FB;color:#0A1638}
-.phone .pg div{background:#F4F6FB}
+.phone{background:#F4F7F7;color:#0B1A20;border-color:#0B1A20}
+.phone .scr p,.phone .s,.phone .hi .s,.phone .rs,.phone .ct,.phone .s3 span,.phone .pg span,.phone .bl,.phone .bv,.phone .fld,.phone .hl,.phone .hs{color:#52666A}
+.phone .c,.phone .pc,.phone .s3 div,.phone .mi,.phone .hero,.phone .wk,.phone .bub.th{background:#fff;border:1px solid #E2E9EA;color:#0B1A20}
+.phone .hero{box-shadow:0 6px 18px rgba(11,26,32,.06)}
+.phone .hero .st{background:#F4F7F7;color:#0B1A20}
+.phone .pg div{background:#F4F7F7}
 .phone .ok,.phone .chip.ok{color:#2F7D16}.phone .chip.ok{background:#E8F6D6}
-.phone .chip{background:#EEF1F8;color:#56628A}.phone .wt{color:#9A6700}.phone .ko{color:#B42318}
-.phone .tabs{background:#fff;border-top:1px solid #E3E8F3}.phone .tabs button{color:#7A86AB}.phone .tabs button.on{color:var(--bl)}
-.phone .btn.gh{border-color:#C9D2E6;color:#0A1638}.phone .lk{color:var(--bl)}
-.phone .ride{border-top-color:#E3E8F3}
-.phone .fl button{background:#EEF1F8;color:#56628A}.phone .fl button.on{background:#0A1638;color:#fff}
-.phone .tip{background:#F4F6FB;border-color:#C9D2E6;color:#56628A}
-.phone .fld input,.phone .fld select,.phone .snd input{background:#fff;color:#0A1638;border-color:#C9D2E6}
-.phone .wk button{background:#F4F6FB;color:#0A1638}.phone .wk span{color:#0A1638}
-.phone .sheet>div{background:#fff;color:#0A1638}
-.phone .app{color:#0A1638}.phone .add{border-color:#C9D2E6;color:#56628A}.phone .rel i{border-color:#fff}
-.phone .st4 div{background:#E3E8F3}.phone .st4 div.on{background:var(--bl)}
-.phone .spin{border-color:#E3E8F3;border-top-color:var(--bl)}
-.phone .mi .ic{background:#F4F6FB;color:var(--bl)}
-.phone .ctr{border:1px solid #E3E8F3}
+.phone .chip{background:#EBF1F1;color:#52666A}.phone .wt{color:#9A6700}.phone .ko{color:#B42318}
+.phone .tabs{background:#fff;border-top:1px solid #E2E9EA}.phone .tabs button{color:#7E9A9E}.phone .tabs button.on{color:var(--bl)}
+.phone .btn.gh{border-color:#C8D6D8;color:#0B1A20}.phone .lk{color:var(--bl)}
+.phone .ride{border-top-color:#E2E9EA}
+.phone .fl button{background:#EBF1F1;color:#52666A}.phone .fl button.on{background:#0B1A20;color:#fff}
+.phone .tip{background:#F4F7F7;border-color:#C8D6D8;color:#52666A}
+.phone .fld input,.phone .fld select,.phone .snd input{background:#fff;color:#0B1A20;border-color:#C8D6D8}
+.phone .wk button{background:#F4F7F7;color:#0B1A20}.phone .wk span{color:#0B1A20}
+.phone .sheet>div{background:#fff;color:#0B1A20}
+.phone .app{color:#0B1A20}.phone .add{border-color:#C8D6D8;color:#52666A}.phone .rel i{border-color:#fff}
+.phone .st4 div{background:#E2E9EA}.phone .st4 div.on{background:var(--bl)}
+.phone .spin{border-color:#E2E9EA;border-top-color:var(--bl)}
+.phone .mi .ic{background:#F4F7F7;color:var(--bl)}
+.phone .ctr{border:1px solid #E2E9EA}
 .phone [style*="color:var(--li)"]{color:#2F7D16!important}
 .phone .bub.th b{color:var(--bl)!important}
 .phone .av{color:#fff}
 /* cascade de paie */
 .cas{display:flex;flex-direction:column}
-.cl{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border-top:1px solid #E3E8F3;color:#0A1638}
+.cl{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border-top:1px solid #E2E9EA;color:#0B1A20}
 .cas>.cl:first-child{border-top:0}
-.cl .lab2{display:block;font-weight:600;font-size:15px}.cl .sub2{display:block;font-size:12.5px;color:#56628A}
+.cl .lab2{display:block;font-weight:600;font-size:15px}.cl .sub2{display:block;font-size:12.5px;color:#52666A}
 .cl .amt{font-family:Sora,sans-serif;font-weight:600;font-size:15px;white-space:nowrap}
-.cl .pc2{font-size:11.5px;color:#56628A;font-weight:600;width:44px;text-align:right}
-.cl.sb{background:#F4F6FB;border-radius:12px;border:0;padding:10px 12px;margin:6px 0;font-weight:700}
+.cl .pc2{font-size:11.5px;color:#52666A;font-weight:600;width:44px;text-align:right}
+.cl.sb{background:#F4F7F7;border-radius:12px;border:0;padding:10px 12px;margin:6px 0;font-weight:700}
 .cl.sb .amt{font-weight:800}
-.cx{background:#F4F6FB;border-radius:12px;padding:12px 14px;font-size:13px;color:#56628A;display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
-.cx .kv span:last-child{color:#0A1638}
-.netbig{background:#0A1638;color:#fff;border-radius:18px;padding:18px;margin-top:10px;display:flex;flex-direction:column;gap:4px}
-.netbig span{font-size:13px;color:#A3B3DC;font-weight:600}.netbig b{font-family:Sora,sans-serif;font-size:36px;font-weight:800;color:#C8F53C;line-height:1.1}
-.wrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E3E8F3;border-radius:18px;padding:16px;width:100%;color:#0A1638;min-height:64px}
-.big2{font-family:Sora,sans-serif;font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.5px;color:#0A1638}
+.cx{background:#F4F7F7;border-radius:12px;padding:12px 14px;font-size:13px;color:#52666A;display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.cx .kv span:last-child{color:#0B1A20}
+.netbig{background:#0B1A20;color:#fff;border-radius:18px;padding:18px;margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.netbig span{font-size:13px;color:#A3B3DC;font-weight:600}.netbig b{font-family:Sora,sans-serif;font-size:36px;font-weight:800;color:#2DD4BF;line-height:1.1}
+.wrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E2E9EA;border-radius:18px;padding:16px;width:100%;color:#0B1A20;min-height:64px}
+.big2{font-family:Sora,sans-serif;font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.5px;color:#0B1A20}
+/* ---- application chauffeur Feeling (claire) ---- */
+.fapp{gap:14px;background:#F4F7F7;color:#0B1A20}
+.fapp .t1{font-family:Outfit,sans-serif;font-size:26px;font-weight:700;margin:4px 0 0}
+.hi2 .s{font-size:14px;color:#52666A}.hi2 .h2{font-family:Outfit,sans-serif;font-size:24px;font-weight:700}
+.hcard{background:#0B1A20;color:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.hl2{font-size:14px;color:#B7CBCE;font-weight:500}.hs2{font-size:13px;color:#B7CBCE}
+.h3w{font-family:Outfit,sans-serif;font-size:24px;font-weight:700}
+.netxl{font-family:Outfit,sans-serif;font-weight:800;font-size:46px;line-height:1.05;color:#5EEAD4;letter-spacing:-.5px}
+.evo{font-size:13.5px;font-weight:600}.evo.dn{color:#FDA4AF}.evo.up{color:#5EEAD4}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.split div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.split span{font-size:12px;color:#B7CBCE}.split b{font-family:Outfit,sans-serif;font-size:18px}
+.btnT{min-height:52px;border-radius:16px;background:linear-gradient(90deg,#2DD4BF,#5EEAD4);color:#062A2A;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px}
+.btnO{min-height:52px;border-radius:16px;background:#fff;border:1.5px solid #C8D6D8;color:#0B1A20;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btnO:disabled,.btnT:disabled{opacity:.4;cursor:not-allowed}.btnO svg{color:#0F766E}
+.btnS{min-height:40px;padding:0 14px;border-radius:12px;background:#E6F7F4;color:#0F5F57;font-weight:700;font-size:13px}
+.note{background:#E6F7F4;color:#0F5F57;border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:600}
+.bdg{font-size:12.5px;font-weight:700;border-radius:20px;padding:4px 11px;white-space:nowrap}.bdg.pay{background:#FFF1CC;color:#7A5200}.bdg.ok2{background:#D5F5EF;color:#0F5F57}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles div{background:#fff;border:1px solid #E2E9EA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:3px}
+.tiles span{font-size:13px;color:#52666A}.tiles b{font-family:Outfit,sans-serif;font-size:21px;font-weight:700}.tiles small{font-size:12px;color:#52666A}
+.wcard{background:#fff;border:1px solid #E2E9EA;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.sm2{font-size:13px;color:#52666A;margin:0}
+.wk{display:flex;align-items:center;gap:8px}.wk span{flex:1;text-align:center;font-family:Outfit,sans-serif;font-size:17px;line-height:1.3}.wk small{font-family:Inter,sans-serif;font-size:12.5px;color:#52666A}
+.wk button{width:46px;height:46px;border-radius:23px;border:1.5px solid #C8D6D8;background:#fff;color:#0F766E;display:flex;align-items:center;justify-content:center}.wk button:disabled{opacity:.3}
+.cas2 .cr{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:9px 0;border-top:1px solid #EDF2F2;color:#0B1A20}
+.cas2>.cr:first-child{border-top:0}
+.cr .sg{width:16px;font-weight:700;color:#52666A;font-size:16px;flex-shrink:0}.cr .lb{display:block;font-size:15px}.cr .sb2{display:block;font-size:12.5px;color:#52666A}
+.cr .am{font-family:Outfit,sans-serif;font-size:15.5px;font-weight:500;white-space:nowrap}
+.cr.st .lb,.cr.st .am{font-weight:700}.cr.st .sg{color:#0F766E}
+.cv2{width:15px;color:#94A9AD;display:flex;transition:transform .15s}.cv2.o{transform:rotate(90deg)}
+.cx{background:#F4F7F7;border-radius:12px;padding:11px 13px;font-size:13px;color:#52666A;display:flex;flex-direction:column;gap:6px;margin:0 0 6px 24px}
+.cx .kv span:last-child{color:#0B1A20}
+.netbox{background:#0B1A20;border-radius:18px;padding:16px 18px;margin:10px 0 4px;display:flex;align-items:center;gap:10px}
+.netbox span{flex:1;color:#B7CBCE;font-size:15px}.netbox b{font-family:Outfit,sans-serif;font-size:32px;font-weight:800;color:#5EEAD4}
+.bot{margin-top:6px;border-top:1px dashed #C8D6D8;padding-top:4px}
+.wrow2,.vrow{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1px solid #E2E9EA;border-radius:16px;padding:14px;color:#0B1A20;min-height:64px}
+.wrow2 b,.vrow b{display:block;font-size:15px;font-weight:600}.wrow2 small,.vrow small{display:block;font-size:12.5px;color:#52666A;margin-top:1px}
+.wrow2>svg,.vrow>svg{color:#94A9AD}
+.vi{width:40px;height:40px;border-radius:12px;background:#E6F7F4;color:#0F766E;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ok3{color:#0F766E;font-weight:600}.pay3{color:#8A5A00;font-weight:600}
+.lab2{font-size:11.5px;font-weight:700;letter-spacing:1.3px;color:#52666A;margin-top:6px}
+.fapp .bub.me{background:#0F766E}.fapp .bub.th{background:#fff;border:1px solid #E2E9EA}
+.fapp .ride{border-top-color:#EDF2F2}.fapp .rt{color:#0B1A20}.fapp .lv{color:#0B1A20}
+.phone .tabs .ti{display:flex;padding:3px 14px;border-radius:14px}.phone .tabs button.on .ti{background:#D5F5EF}.phone .tabs button.on{color:#0F766E}
+.flogo{font-family:Outfit,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.6px;color:#fff;line-height:1}
+.flogo .fi{position:relative;display:inline-block}.flogo .fi i{position:absolute;left:50%;top:-.16em;width:.24em;height:.24em;border-radius:50%;background:#2DD4BF;transform:translateX(-50%)}
 @media(max-width:1020px){
  .sw{display:flex;max-width:none}.sw button{white-space:nowrap}.tag,.tb.nd,.tb.rs span{display:none}.tb.rs{padding:0 11px}.top{padding:8px 12px}.logo{font-size:16px;letter-spacing:2px}
  .stage{display:block;padding:0;max-width:none}
@@ -215,7 +262,7 @@ pre{margin:0;background:var(--n0);color:#D7E0F5;border-radius:12px;padding:14px;
 </head>
 <body data-v="app">
 <header class="top">
-  <div class="logo">FEELING<i>.</i></div>
+  <span class="flogo" role="img" aria-label="feeling">feel<span class="fi">ı<i></i></span>ng</span>
   <span class="tag">Démo interactive · données d'exemple</span>
   <div class="sw" role="group" aria-label="Choix de la vue"><button id="swA" class="on" data-act="view" data-v="app">Chauffeur</button><button id="swB" data-act="view" data-v="bo">Back-office</button></div>
   <button class="tb nd" data-act="newd">Nouvelle inscription</button>
@@ -235,30 +282,32 @@ const eur0=n=>Math.round(n).toLocaleString('fr-FR')+' €';
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const hm=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const today=()=>new Date().toLocaleDateString('fr-FR');
-const IC={home:'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z',rev:'M4 20V11M10 20V4M16 20v-7M21 20H3',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',doc:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',more:'M5 12h.01M12 12h.01M19 12h.01',users:'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.85M15.5 3.2a3.5 3.5 0 010 6.6',sli:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',chat:'M4 5h16v11H9l-5 4z',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z',ok:'M5 12l5 5L20 7',chev:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',down:'M12 4v11M7 11l5 5 5-5M5 20h14',up:'M12 16V5M7 10l5-5 5 5M5 20h14',tel:'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1C10.500 20 4 13.500 4 5a1 1 0 011-1z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',plus:'M12 5v14M5 12h14',send:'M5 12h14M13 6l6 6-6 6',wal:'M3 7h15a3 3 0 013 3v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7V6a2 2 0 012-2h11M17 14h.01',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'};
+const IC={home:'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z',rev:'M4 20V11M10 20V4M16 20v-7M21 20H3',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',doc:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',more:'M5 12h.01M12 12h.01M19 12h.01',users:'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.85M15.5 3.2a3.5 3.5 0 010 6.6',sli:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',chat:'M4 5h16v11H9l-5 4z',dash:'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z',ok:'M5 12l5 5L20 7',chev:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',down:'M12 4v11M7 11l5 5 5-5M5 20h14',up:'M12 16V5M7 10l5-5 5 5M5 20h14',tel:'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1C10.500 20 4 13.500 4 5a1 1 0 011-1z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',plus:'M12 5v14M5 12h14',send:'M5 12h14M13 6l6 6-6 6',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',wal:'M3 7h15a3 3 0 013 3v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7V6a2 2 0 012-2h11M17 14h.01',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'};
 const ic=(n,s)=>`<svg aria-hidden="true" width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n==='more'?3.2:2.1}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
-const PLAT={uber:{n:'Uber',k:'U',c:'#FFFFFF',t:'#0A1638'},bolt:{n:'Bolt',k:'B',c:'#1F9D6B',t:'#fff'},heetch:{n:'Heetch',k:'H',c:'#D6336C',t:'#fff'},freenow:{n:'FREENOW',k:'F',c:'#B45309',t:'#fff'},allocab:{n:'Allocab',k:'A',c:'#0E7490',t:'#fff'},lecab:{n:'LeCab',k:'L',c:'#6741D9',t:'#fff'}};
+const PLAT={uber:{n:'Uber',k:'U',c:'#FFFFFF',t:'#0B1A20'},bolt:{n:'Bolt',k:'B',c:'#1F9D6B',t:'#fff'},heetch:{n:'Heetch',k:'H',c:'#D6336C',t:'#fff'},freenow:{n:'FREENOW',k:'F',c:'#B45309',t:'#fff'},allocab:{n:'Allocab',k:'A',c:'#0E7490',t:'#fff'},lecab:{n:'LeCab',k:'L',c:'#6741D9',t:'#fff'}};
 const DOCS=[['id',"Pièce d'identité"],['vtc','Carte professionnelle VTC'],['permis','Permis de conduire'],['rib','RIB']];
 const LIEUX=['Gare','Aéroport','Centre-ville','Hôpital','Université','Zone commerciale','Stade','Port','Quartier d\'affaires','Parc des expositions','Vieille ville','Plage'];
 const JR=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const T0=new Date(),MON=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()-((T0.getDay()+6)%7)-7);
 const dayD=i=>new Date(MON.getFullYear(),MON.getMonth(),MON.getDate()+i);
-const dlab=(i,o)=>{const d=dayD(i-(o?7:0));return JR[i]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1);};
-const per=o=>{const a=dayD(o?-7:0),b=dayD(o?-1:6);return 'du '+a.getDate()+(a.getMonth()!==b.getMonth()?' '+MO[a.getMonth()]:'')+' au '+b.getDate()+' '+MO[b.getMonth()];};const PERIOD=per(0);
+const dlab=(i,w)=>{const d=dayD(i-7*(+w||0));return JR[i]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1);};
+const per=w=>{w=+w||0;const a=dayD(-7*w),b=dayD(6-7*w);return 'du '+a.getDate()+(a.getMonth()!==b.getMonth()?' '+MO[a.getMonth()]:'')+' au '+b.getDate()+' '+MO[b.getMonth()];};const PERIOD=per(0);const MOL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const dd=x=>pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+x.getFullYear();function isoW(t){const d=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));const n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil(((d-y)/864e5+1)/7);}const wn=w=>'S'+isoW(dayD(-7*(+w||0)));
 const STMT=(()=>{const d=dayD(7);return 'lun. '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' à 06:00';})();
 function rnd(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function gen(seed,p,n,days,nw){const R=rnd(seed),a=[];for(let i=0;i<n;i++){const f=Math.floor(R()*LIEUX.length),t=(f+1+Math.floor(R()*(LIEUX.length-1)))%LIEUX.length;a.push({p,d:days[Math.floor(R()*days.length)],h:pad(6+Math.floor(R()*17))+':'+pad(Math.floor(R()*60)),f:LIEUX[f],t:LIEUX[t],m:r2(10+R()*R()*105),cash:R()<.08,nw:!!nw});}return a;}
 const srt=a=>a.sort((x,y)=>(y.nw-x.nw)||(y.d-x.d)||(x.h<y.h?1:-1));
 const mail=d=>(d.prenom+'.'+d.nom).toLowerCase().normalize('NFD').replace(/[^a-z.]/g,'')+'@email.fr';
 function mk(id,prenom,nom,tel,seed,pl,frais,avance,days,more){
- const d={id,prenom,nom,tel,step:'active',links:{},rides:[],old:[],frais,avance,days,docs:{},signed:'12/10/2026',idOk:true,slips:['Octobre 2026','Septembre 2026'],code:prenom.toUpperCase()+'-'+(seed*7919).toString(36).toUpperCase().slice(0,4),parrain:'',fil:[]};
+ const d={id,prenom,nom,tel,step:'active',links:{},wk:[],fw:[],comx:null,days,docs:{},signed:'12/10/2026',idOk:true,slips:['Octobre 2026','Septembre 2026'],code:prenom.toUpperCase()+'-'+(seed*7919).toString(36).toUpperCase().slice(0,4),parrain:'',fil:[]};
  DOCS.forEach(x=>d.docs[x[0]]={st:'ok'});
- Object.keys(pl).forEach((p,i)=>{d.links[p]={mail:mail(d),since:pad(3+(seed+i*5)%25)+'/0'+(7+(seed+i)%3)+'/2026'};d.rides.push(...gen(seed+i*13,p,pl[p],days));d.old.push(...gen(seed+500+i*13,p,Math.max(2,pl[p]-3),days));});
- srt(d.rides);srt(d.old);return Object.assign(d,more||{});
+ const R=rnd(seed*3+1);
+ for(let w=0;w<8;w++){const a=[];Object.keys(pl).forEach((p,i)=>a.push(...gen(seed+i*13+w*101,p,Math.max(2,pl[p]+Math.round((R()-.5)*(w?14:0))),days)));d.wk.push(srt(a));d.fw.push(w?[{l:'Carburant',ttc:r2(60+R()*70),tva:20}]:frais);}
+ Object.keys(pl).forEach((p,i)=>{d.links[p]={mail:mail(d),since:pad(3+(seed+i*5)%25)+'/0'+(7+(seed+i)%3)+'/2026'};});
+ d.rides=d.wk[0];d.frais=d.fw[0];return Object.assign(d,more||{});
 }
 let S;
 function init(){
- S={r:{tva:10,com:8,cot:22,repas:10,gest:15,prime:50},
+ S={inst:[{did:'d1',m:150,st:'done',h:'mardi à 10:12'}],r:{tva:10,com:10,cot:22,repas:10,gest:5,prime:50},
   drivers:[
    mk('d1','Karim','Benali','06 12 34 56 78',11,{uber:22,bolt:12},[{l:'Carburant',ttc:96,tva:20},{l:'Entretien du véhicule',ttc:48,tva:20}],150,[0,1,2,4,5],{code:'KARIM-7F2Q',fil:[{n:'Hugo G.',act:true},{n:'Lina B.',act:false}]}),
    mk('d2','Yanis','Diallo','06 23 45 67 89',23,{uber:25,bolt:10,heetch:6},[{l:'Carburant',ttc:132,tva:20}],0,[0,1,2,3,4,5]),
@@ -266,7 +315,7 @@ function init(){
    mk('d4','Nadia','Roche','06 45 67 89 01',53,{uber:24},[{l:'Carburant',ttc:78,tva:20}],0,[0,2,3,4,6])
   ],
   me:'d1',tab:'home',sub:'',bo:'dash',sel:'d1',prev:'d1',open:{},rf:'all',all:false,sheet:null,req:{},paid:false,sepa:'',hist:{},last:{},imp:null,
-  msgs:{d1:[{f:'d',t:'Bonjour, à quoi correspondent les frais de gestion ?',h:'09:12'},{f:'a',t:'Bonjour Karim, c\'est le forfait hebdomadaire qui couvre la paie et les déclarations. Le détail est dans l\'onglet Revenus.',h:'09:40'}]},
+  msgs:{d1:[{f:'d',t:'Bonjour, à quoi correspondent les frais de service ?',h:'09:12'},{f:'a',t:'Bonjour Karim, ce sont les frais de service : 5 % du brut hors TVA. Le détail est dans l\'onglet Paies.',h:'09:40'}]},
   unA:0,unD:0,cb:{},checking:false,read:false,drawn:false,n:5,wk:0,sim:4000};
  const l=mk('d5','Lucas','Petit','06 56 78 90 12',71,{},[],0,[0,1,2,3,4],{step:'docs',signed:'',idOk:false,slips:[],parrain:'SOFIA-'+(37*7919).toString(36).toUpperCase().slice(0,4)});
  l.docs={id:{st:'pending',img:''},vtc:{st:'pending',img:''},permis:{st:'none'},rib:{st:'none'}};S.drivers.push(l);
@@ -278,53 +327,58 @@ const allOk=d=>DOCS.every(x=>d.docs[x[0]].st==='ok');
 const mono=(p,s)=>{const P=PLAT[p];s=s||38;return `<span class="mono" style="background:${P.c};color:${P.t};width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px" aria-hidden="true">${P.k}</span>`;};
 function toast(m){$('toast').innerHTML=`<div class="toast">${esc(m)}</div>`;clearTimeout(toast.h);toast.h=setTimeout(()=>{$('toast').innerHTML='';},3000);}
 
-/* ---------- moteur de calcul ---------- */
-function calc(d,old){
- const r=S.r,by={},days={};let ttc=0,n=0,esp=0;
- (old?d.old:d.rides).forEach(x=>{by[x.p]=by[x.p]||{m:0,n:0};by[x.p].m=r2(by[x.p].m+x.m);by[x.p].n++;ttc+=x.m;n++;days[x.d]=1;if(x.cash)esp+=x.m;});
+/* ---------- moteur de calcul : un seul calcul, utilisé partout ---------- */
+function calc(d,w){
+ w=+w||0;const r=S.r,rides=d.wk[w]||[],fr=d.fw[w]||[],by={},days={};let ttc=0,n=0,esp=0;
+ rides.forEach(x=>{by[x.p]=by[x.p]||{m:0,n:0};by[x.p].m=r2(by[x.p].m+x.m);by[x.p].n++;ttc+=x.m;n++;days[x.d]=(days[x.d]||0)+x.m;if(x.cash)esp+=x.m;});
  ttc=r2(ttc);esp=r2(esp);
- const tvaC=r2(ttc-ttc/(1+r.tva/100));
- const tvaD=ttc?Math.min(tvaC,r2(d.frais.reduce((s,f)=>s+f.ttc-f.ttc/(1+f.tva/100),0))):0;
- const tvaN=r2(tvaC-tvaD),ht=r2(ttc-tvaC),htN=r2(ttc-tvaN),com=r2(ht*r.com/100);
- const gest=Math.min(r.gest*(d.gw||1),Math.max(0,r2(htN-com))),part=r2(htN-com-gest),jours=d.jf||Object.keys(days).length;
- const indem=Math.min(r2(jours*r.repas),part),base=r2(part-indem),cot=r2(base*r.cot/100),net=r2(part-cot);
- const av=old?0:Math.min(d.avance||0,net),es=Math.min(esp,r2(net-av)),reste=r2(net-av-es);
- return{by,ttc,n,esp:es,carte:r2(ttc-esp),tvaC,tvaD,tvaN,ht,htN,com,gest,part,jours,indem,base,cot,net,av,reste};
+ const tvaC=r2(ttc-ttc/(1+r.tva/100)),tvaD=ttc?Math.min(tvaC,r2(fr.reduce((s,f)=>s+f.ttc-f.ttc/(1+f.tva/100),0))):0,tvaN=r2(tvaC-tvaD),b1=r2(ttc-tvaN);
+ const gest=r2(b1*r.gest/100),b2=r2(b1-gest);
+ let jf=0,jp=0;Object.values(days).forEach(v=>{if(v>=100)jf++;else if(v>=50)jp++;});
+ const indem=Math.min(r2((jf+jp*.5)*r.repas),b2),base=r2(b2-indem),cot=r2(base*r.cot/100),b3=r2(b2-cot);
+ const cr=d.comx!=null?d.comx:r.com,com=r2(b3*cr/100),net=r2(b3-com);
+ const ins=w?[]:S.inst.filter(i=>i.did===d.id),recu0=r2(ins.filter(i=>i.st==='done').reduce((s,i)=>s+i.m,0)),pend=r2(ins.filter(i=>i.st==='pending').reduce((s,i)=>s+i.m,0));
+ const es=Math.min(esp,net),recu=Math.min(recu0,r2(net-es)),reste=r2(net-es-recu);
+ return{by,ttc,n,esp:es,carte:r2(ttc-esp),tvaC,tvaD,tvaN,b1,ht:b1,gest,b2,jf,jp,indem,base,cot,b3,cr,com,net,recu,pend,reste,dispo:Math.max(0,r2(reste-pend))};
 }
-function segs(c){return[['TVA reversée à l\'État',c.tvaN,'#5E72B8'],['FEELING : commission et frais',r2(c.com+c.gest),'#2B5BFF'],['Cotisations sociales',c.cot,'#AEBDFF'],['Net chauffeur',c.net,'#C8F53C']];}
+function segs(c){return[['TVA reversée à l\'État',c.tvaN,'#94A9AD'],['Feeling : frais et commission',r2(c.com+c.gest),'#0F766E'],['Cotisations sociales',c.cot,'#99E6DA'],['Net chauffeur',c.net,'#2DD4BF']];}
 function segHtml(c){const a=segs(c);return `<div class="seg" role="img" aria-label="Répartition du chiffre d'affaires">${a.map(x=>`<i style="flex:${Math.max(x[1],.01)};background:${x[2]}"></i>`).join('')}</div><div class="leg">${a.map(x=>`<div><b style="background:${x[2]}"></b><span class="grow">${x[0]}</span><span class="num">${eur(x[1])}</span><em>${pct(x[1],c.ttc)} %</em></div>`).join('')}</div>`;}
-function calcHtml(d,px,old){
- const c=calc(d,old),r=S.r,sim=d.id==='sim',np=Object.keys(c.by).length;
- const P=v=>(c.ttc?v/c.ttc*100:0).toFixed(1).replace('.',',')+' %';
- const row=(k,lab,sub,val,pb,cls,exp)=>{const o=S.open[px+k];return `<button class="ln" data-act="open" data-k="${px+k}" aria-expanded="${!!o}"><span class="grow"><span class="ll">${lab}</span>${sub?`<span class="ls">${sub}</span>`:''}</span><span class="lr"><span class="lv ${cls||''}">${val}</span>${pb?`<span class="pb ${cls||''}">${pb}</span>`:''}</span><span class="cv${o?' o':''}">${ic('chev',16)}</span></button>${o?`<div class="lx">${exp}</div>`:''}`;};
- const tot=(l,v)=>`<div class="tt"><span class="grow">${l}</span><span>${v}</span></div>`;
+const hd0=d=>(S.hist[d.id]||[{d:today(),m:0}])[0];
+const wkPaid=(w)=>w>0||S.paid;
+function cascade(d,w,px){
+ w=+w||0;px=px||'a';const c=calc(d,w),r=S.r;
+ const L=(sg,lab,sub,amt,cls,k,exp)=>{const o=k&&S.open[px+w+k],head=`<span class="sg">${sg}</span><span class="grow"><span class="lb">${lab}</span>${sub?`<span class="sb2">${sub}</span>`:''}</span><span class="am">${amt}</span>`;
+  return k?`<button class="cr ${cls||''}" data-act="open" data-k="${px+w+k}" aria-expanded="${!!o}">${head}<span class="cv2${o?' o':''}">${ic('chev',15)}</span></button>${o?`<div class="cx">${exp}</div>`:''}`:`<div class="cr ${cls||''}">${head}${px==='a'?'<span class="cv2"></span>':''}</div>`;};
  const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
- return `<div class="calc">`+
- row('ca','Chiffre d\'affaires TTC',sim?'Montant saisi pour la simulation':`${c.n} courses sur ${np} plateforme${np>1?'s':''}`,eur(c.ttc),'100 %','',sim?'Montant de simulation.':(Object.keys(c.by).map(p=>kv(`${PLAT[p].n} · ${c.by[p].n} courses`,eur(c.by[p].m))).join('')+kv('Payé par carte',eur(c.carte))+kv('Payé en espèces',eur(r2(c.ttc-c.carte)))||'Aucune course sur la période.'))+
- row('tvc',`TVA collectée (${r.tva} %)`,'Reversée à l\'État','− '+eur(c.tvaC),'− '+P(c.tvaC),'',`Vos courses sont facturées TTC. La TVA de ${r.tva} % qu'elles contiennent est reversée à l'État : FEELING s'occupe de la déclaration.`)+
- row('tvd','TVA déductible','Récupérée sur vos notes de frais','+ '+eur(c.tvaD),'+ '+P(c.tvaD),'pos',d.frais.map(f=>kv(`${esc(f.l)} (${eur(f.ttc)} TTC)`,'+ '+eur(r2(f.ttc-f.ttc/(1+f.tva/100))))).join('')+'<div>La TVA payée sur vos frais professionnels vient en déduction de la TVA collectée. Chaque note de frais augmente votre net.</div>')+
- tot('Chiffre d\'affaires hors TVA',eur(c.htN))+
- row('com',`Commission FEELING (${r.com} %)`,'Sur le chiffre d\'affaires hors taxes','− '+eur(c.com),'− '+P(c.com),'',kv('Chiffre d\'affaires hors taxes',eur(c.ht))+kv('Taux de commission',r.com+' %'))+
- row('ges','Frais de gestion','Forfait hebdomadaire','− '+eur(c.gest),'− '+P(c.gest),'','Forfait fixe par semaine : paie, déclarations sociales et fiscales, assurance.')+
- tot('Votre part avant cotisations',eur(c.part))+
- row('ind','Indemnités repas',`${c.jours} jours travaillés × ${eur(r.repas)}`,eur(c.indem),'exonérées','pos','Les indemnités sont comprises dans votre part et versées sans cotisations sociales : elles augmentent ce que vous percevez.')+
- row('cot',`Cotisations sociales (${r.cot} %)`,'URSSAF et prévoyance, hors indemnités','− '+eur(c.cot),'− '+P(c.cot),'',kv('Votre part',eur(c.part))+kv('Indemnités exonérées','− '+eur(c.indem))+kv('Base de cotisations',eur(c.base))+kv('Taux',r.cot+' %')+'<div>Elles financent votre retraite, votre couverture santé et votre prévoyance.</div>')+
- (c.av||c.esp?tot('Rémunération nette',eur(c.net)):'')+
- (c.av?row('av','Avance déjà versée','Acompte de la semaine','− '+eur(c.av),'','','Acompte versé en cours de semaine, déduit du virement.'):'')+
- (c.esp?row('esp','Espèces déjà encaissées','Courses payées en espèces','− '+eur(c.esp),'','','Ces courses vous ont été payées directement par les clients : le montant est déjà entre vos mains, il est donc déduit du virement.'):'')+
- `<div class="fin"><span class="grow">${old?'Versé sur votre compte':c.av||c.esp?'Reste à verser':'Net à percevoir'}</span><span>${eur(c.reste)}</span></div></div>`;
+ const ps=Object.keys(c.by);
+ let h=ps.map((p,i)=>L(i?'+':'','Brut '+PLAT[p].n,c.by[p].n+' courses',eur(c.by[p].m))).join('')||L('','Aucune course','','0,00 €');
+ h+=L('=','Brut de la semaine','TTC, toutes plateformes',eur(c.ttc),'st')
+  +L('−','TVA reversée à l\'État','Collectée, moins la TVA de tes frais','−'+eur(c.tvaN),'','tva',kv(`TVA collectée (${String(r.tva).replace('.',',')} %)`,'−'+eur(c.tvaC))+kv('TVA récupérée sur tes notes de frais','+'+eur(c.tvaD)))
+  +L('=','Brut hors TVA','',eur(c.b1),'st')
+  +L('−','Frais de service',`${String(r.gest).replace('.',',')} % du brut hors TVA`,'−'+eur(c.gest))
+  +L('=','Brut après frais','',eur(c.b2),'st')
+  +L('−','Cotisations',`${String(r.cot).replace('.',',')} % du brut après frais, hors indemnités`,'−'+eur(c.cot),'','cot',kv('Brut après frais',eur(c.b2))+kv(`Indemnités repas (${c.jf} j à 100 %, ${c.jp} j à 50 %)`,'−'+eur(c.indem))+kv('Base des cotisations',eur(c.base))+'<div>Les indemnités repas sont versées sans cotisations : 100 % les jours à 100 € de chiffre d\'affaires ou plus, 50 % à partir de 50 €.</div>')
+  +L('=','Après cotisations','',eur(c.b3),'st')
+  +L('−','Commission de la coopérative',`${String(c.cr).replace('.',',')} % du montant après cotisations`,'−'+eur(c.com));
+ h+=`<div class="netbox"><span>Ton net</span><b>${eur(c.net)}</b></div>`;
+ if(w===0){
+  h+=`<div class="bot">${L('','Ton net','',eur(c.net))}${L('−','Déjà reçu','Virements instantanés et espèces','−'+eur(r2(c.recu+c.esp)),'','dr',kv('Virements instantanés',eur(c.recu))+kv('Espèces encaissées directement',eur(c.esp)))}${L('=','Reste à recevoir','',eur(S.paid?0:c.reste),'st')}</div>`;
+  h+=`<div class="row" style="margin-top:10px">${S.paid?'<span class="bdg ok2">Payé</span>':'<span class="bdg pay">À payer</span>'}<span class="sm2">${S.paid?'Virement envoyé le '+hd0(d).d:'Virement prévu le '+dd(dayD(7))}</span></div>`;
+ } else h+=`<div class="row" style="margin-top:10px"><span class="bdg ok2">Payé</span><span class="sm2">Virement envoyé le ${dd(dayD(7-7*w))}</span></div>`;
+ return `<div class="cas2">${h}</div>`;
 }
-function ridesHtml(d,old){
- const lk=Object.keys(d.links),a=(old?d.old:d.rides).filter(x=>S.rf==='all'||x.p===S.rf),sh=S.all?a:a.slice(0,7);
+const calcHtml=(d,px,w)=>cascade(d,w,px);
+function ridesHtml(d,w){
+ w=+w||0;const lk=Object.keys(d.links),a=(d.wk[w]||[]).filter(x=>S.rf==='all'||x.p===S.rf),sh=S.all?a:a.slice(0,10);
  return `<div class="fl"><button data-act="rf" data-p="all" class="${S.rf==='all'?'on':''}">Toutes</button>${lk.map(p=>`<button data-act="rf" data-p="${p}" class="${S.rf===p?'on':''}">${PLAT[p].n}</button>`).join('')}</div><div>`+
- (sh.map(x=>`<div class="ride">${mono(x.p,36)}<div class="grow"><div class="rt">${x.f} → ${x.t}${x.nw?'<span class="new">nouveau</span>':''}</div><div class="rs">${dlab(x.d,old)} · ${x.h} · ${PLAT[x.p].n} · ${x.cash?'espèces':'carte'}</div></div><div class="lv">${eur(x.m)}</div></div>`).join('')||'<p>Aucune course.</p>')+
- `</div>${a.length>7?`<button class="lk" data-act="all">${S.all?'Réduire la liste':`Voir les ${a.length} courses`}</button>`:''}`;
+ (sh.map(x=>`<div class="ride">${mono(x.p,36)}<div class="grow"><div class="rt">${x.f} → ${x.t}${x.nw?'<span class="new">nouveau</span>':''}</div><div class="rs">${dlab(x.d,w)} · ${x.h} · ${x.cash?'espèces':'carte'}</div></div><div class="lv">${eur(x.m)}</div></div>`).join('')||'<p>Aucune course.</p>')+
+ `</div>${a.length>10?`<button class="lk" data-act="all">${S.all?'Réduire la liste':`Voir les ${a.length} courses`}</button>`:''}`;
 }
 
 /* ---------- application chauffeur ---------- */
 const st4=n=>'<div class="st4">'+[1,2,3,4].map(i=>`<div${i<=n?' class="on"':''}></div>`).join('')+'</div>';
 function onboard(d){
- if(!d)return `<div class="scr">${st4(1)}<h1>Rejoignez FEELING</h1><p>Créez votre compte chauffeur en quelques minutes.</p>
+ if(!d)return `<div class="scr">${st4(1)}<h1>Rejoignez Feeling</h1><p>Créez votre compte chauffeur en quelques minutes.</p>
   <label class="fld">Prénom<input id="f_p" autocomplete="given-name"></label><label class="fld">Nom<input id="f_n" autocomplete="family-name"></label>
   <label class="fld">Téléphone<input id="f_t" inputmode="tel" autocomplete="tel"></label><label class="fld">Code de parrainage (facultatif)<input id="f_c" placeholder="Ex. KARIM-7F2Q"></label>
   <div class="grow"></div><button class="btn" data-act="signup">Créer mon compte</button><button class="btn gh sm" data-act="backK">Revenir au compte de Karim</button></div>`;
@@ -340,93 +394,91 @@ function onboard(d){
   ${S.checking?'<div class="pc"><div class="spin"></div><div class="t" style="text-align:center">Contrôle automatique en cours</div></div>':''}
   ${d.idOk?'<div class="pc" style="background:var(--li);color:var(--n1)"><div class="t">Identité vérifiée</div><div style="font-size:13px">Le visage correspond à la pièce d\'identité.</div></div>':''}
   <div class="grow"></div><button class="btn" data-act="toContract"${d.idOk?'':' disabled'}>Passer à la signature</button></div>`;
- return `<div class="scr">${st4(4)}<h1>Votre contrat</h1><div class="ctr"><b>Contrat chauffeur FEELING</b><br>Entre la coopérative FEELING et ${esc(nm(d))}.<br><br>[Le texte de votre modèle de contrat s'affiche ici : objet, durée, rémunération, commission, cotisations, obligations des parties, résiliation.]<br><br>Fait le ${today()}.</div>
+ return `<div class="scr">${st4(4)}<h1>Votre contrat</h1><div class="ctr"><b>Contrat chauffeur Feeling</b><br>Entre la coopérative Feeling et ${esc(nm(d))}.<br><br>[Le texte de votre modèle de contrat s'affiche ici : objet, durée, rémunération, commission, cotisations, obligations des parties, résiliation.]<br><br>Fait le ${today()}.</div>
   <label class="row" style="min-height:44px;font-size:14px"><input type="checkbox" data-chk="read"${S.read?' checked':''} style="width:22px;height:22px"> J'ai lu et j'accepte le contrat</label>
   <div class="s">Signez dans le cadre</div><canvas class="sig" id="sig" width="640" height="240" aria-label="Zone de signature"></canvas>
   <button class="btn gh sm" data-act="clearSig">Effacer</button><div class="grow"></div><button class="btn" data-act="sign">Signer électroniquement</button></div>`;
 }
 
-function cascade(d,old){
- const c=calc(d,old),k=old?'o':'n',P=v=>c.ttc?Math.round(v/c.ttc*100)+' %':'';
- const ln=(key,lab,sub,amt,pc,exp)=>{const o=S.open['c'+k+key];return `<button class="cl" data-act="open" data-k="c${k}${key}" aria-expanded="${!!o}"><span class="grow"><span class="lab2">${lab}</span>${sub?`<span class="sub2">${sub}</span>`:''}</span><span class="amt">${amt}</span><span class="pc2">${pc}</span><span style="color:#56628A;display:flex;transform:rotate(${o?90:0}deg)">${ic('chev',15)}</span></button>${o?`<div class="cx">${exp}</div>`:''}`;};
- const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
- const pl=Object.keys(c.by).map(p=>`<div class="cl"><span>${mono(p,30)}</span><span class="grow"><span class="lab2">${PLAT[p].n}</span><span class="sub2">${c.by[p].n} courses</span></span><span class="amt">${eur(c.by[p].m)}</span><span class="pc2">${P(c.by[p].m)}</span><span style="width:15px"></span></div>`).join('')||'<p>Aucune course cette semaine.</p>';
- return `<div class="cas">${pl}
- <div class="cl sb"><span class="grow">Chiffre d'affaires brut</span><span class="amt">${eur(c.ttc)}</span></div>
- ${ln('tva','TVA reversée à l\'État','Collectée moins celle de vos frais','− '+eur(c.tvaN),P(c.tvaN),kv(`TVA collectée (${S.r.tva} %)`,'− '+eur(c.tvaC))+kv('TVA déductible sur vos notes de frais','+ '+eur(c.tvaD)))}
- ${ln('fra','Frais de gestion','Forfait de la semaine','− '+eur(c.gest),P(c.gest),'Paie, déclarations sociales et fiscales, assurance.')}
- ${ln('cot','Cotisations sociales',`${S.r.cot} %, hors indemnités repas`,'− '+eur(c.cot),P(c.cot),kv('Base de calcul',eur(c.base))+kv(`Indemnités repas exonérées (${c.jours} jours)`,eur(c.indem))+'<div>Retraite, santé et prévoyance.</div>')}
- ${ln('com','Commission de la coopérative',`${S.r.com} % du chiffre d'affaires hors taxes`,'− '+eur(c.com),P(c.com),kv('Chiffre d\'affaires hors taxes',eur(c.ht)))}
- ${c.av||c.esp?`<div class="cl sb"><span class="grow">Rémunération nette</span><span class="amt">${eur(c.net)}</span></div>`:''}
- ${c.av?ln('av','Avance déjà versée','','− '+eur(c.av),'','Acompte versé en cours de semaine.'):''}
- ${c.esp?ln('esp','Espèces déjà encaissées','Payées directement par vos clients','− '+eur(c.esp),'','Ce montant est déjà entre vos mains.'):''}
- <div class="netbig"><span>${old?'Versé sur votre compte':c.av||c.esp?'Reste à vous verser':'Net à percevoir'}</span><b>${eur(c.reste)}</b></div></div>`;
+function weekNav(w,act){return `<div class="wk"><button data-act="${act}" data-w="${Math.min(7,w+1)}" aria-label="Semaine précédente"${w>=7?' disabled':''}>${ic('back',18)}</button><span><b>Semaine ${wn(w).slice(1)}</b><br><small>${per(w)}</small></span><button data-act="${act}" data-w="${Math.max(0,w-1)}" aria-label="Semaine suivante"${w?'':' disabled'}>${ic('chev',18)}</button></div>`;}
+function chartHtml(d){
+ const v=[7,6,5,4,3,2,1,0].map(w=>calc(d,w).net),mx=Math.max(...v,1),mn=Math.min(...v),W=300,H=110,x=i=>12+i*(W-24)/7,y=n=>H-12-(n-mn*.85)/(mx-mn*.85||1)*(H-30);
+ const pts=v.map((n,i)=>x(i)+','+y(n)).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H+18}" width="100%" role="img" aria-label="Net des 8 dernières semaines"><polygon points="${x(0)},${H-6} ${pts} ${x(7)},${H-6}" fill="#2DD4BF" opacity=".14"/><polyline points="${pts}" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>${v.map((n,i)=>`<circle cx="${x(i)}" cy="${y(n)}" r="${i===7?6:3.5}" fill="${i===7?'#2DD4BF':'#fff'}" stroke="#0F766E" stroke-width="2"/><text x="${x(i)}" y="${H+14}" text-anchor="middle" font-size="10" fill="#52666A">${wn(7-i)}</text>`).join('')}</svg>`;
 }
 function scrHome(d){
- const c=calc(d),lk=Object.keys(d.links),hd=`<div class="row hi"><div class="av">${ini(d)}</div><div class="grow"><div class="s">Bonjour</div><div class="h">${esc(d.prenom)}</div></div></div>`;
- if(!lk.length)return hd+`<div class="hero"><div class="hl">Bienvenue chez FEELING</div><div class="big2" style="font-size:26px">Reliez vos plateformes</div><div class="hs">Reliez votre compte Uber, Bolt ou une autre plateforme une seule fois. Vos courses arrivent ensuite sans aucune saisie.</div><button class="btn" data-act="tab" data-t="plat">Relier mes plateformes</button></div>`;
- const due=S.paid?0:c.reste;
- return hd+`<div class="hero"><div class="hl"><span>${S.paid?'Versé cette semaine':'À percevoir cette semaine'}</span></div><div class="big2">${eur(S.paid?S.hist[d.id][0].m:due)}</div><div class="hs">Semaine ${PERIOD}</div>
- <button class="btn b2" data-act="week" data-w="0">Voir le détail de ma paie</button></div>
- <div class="c"><div class="kv" style="font-size:15px"><span>Chiffre d'affaires brut</span><span>${eur(c.ttc)}</span></div><div class="kv" style="font-size:15px"><span>Retenues</span><span>− ${eur(r2(c.ttc-c.net))}</span></div><div class="kv" style="font-size:15px"><span>Courses</span><span>${c.n}</span></div></div>
- <div class="c"><div class="ct">Mes plateformes <button class="lk" style="min-height:24px" data-act="tab" data-t="plat">Gérer</button></div><div class="apps"><button class="app" data-act="tab" data-t="plat"><span class="add">${ic('plus',22)}</span><span>Ajouter</span></button>${lk.map(p=>`<div class="app"><span class="rel">${mono(p,52)}<i>${ic('ok',11)}</i></span><span>${PLAT[p].n}</span></div>`).join('')}</div></div>
- <button class="btn gh sm" data-act="frais">${ic('plus',17)} Ajouter une note de frais</button>`;
+ const lk=Object.keys(d.links);
+ if(!lk.length)return `<div class="hi2"><div class="s">Bonjour</div><div class="h2">${esc(d.prenom)}</div></div><div class="hcard"><div class="hl2">Bienvenue chez Feeling</div><div class="h3w">Relie tes plateformes</div><div class="hs2">Relie ton compte Uber, Bolt ou une autre plateforme une seule fois. Tes courses arrivent ensuite sans aucune saisie.</div><button class="btnT" data-act="mpg" data-p="plat">Relier mes plateformes</button></div>`;
+ const c=calc(d),o=calc(d,1),dv=r2(c.net-o.net),dp=o.net?Math.round(dv/o.net*1000)/10:0,m0=dayD(0).getMonth();
+ let mon=0,mw=0;for(let w=0;w<8;w++){if(dayD(-7*w).getMonth()===m0){mon+=calc(d,w).net;mw++;}}
+ const dispo=S.paid?0:c.dispo;
+ return `<div class="hi2"><div class="s">Bonjour</div><div class="h2">${esc(d.prenom)}</div></div>
+ <div class="hcard"><div class="row"><span class="hl2 grow">Ta paie de la semaine ${wn(0)}</span>${S.paid?'<span class="bdg ok2">Payé</span>':'<span class="bdg pay">À payer</span>'}</div>
+ <div class="netxl">${eur(c.net)}</div><div class="hs2">${per(0)} · net après frais, cotisations et commission</div>
+ <div class="evo ${dv<0?'dn':'up'}">${dv<0?'▼':'▲'} ${dv<0?'−':'+'}${eur(Math.abs(dv))} (${dv<0?'−':'+'}${String(Math.abs(dp)).replace('.',',')} %) par rapport à ${wn(1)}</div>
+ <div class="split"><div><span>Déjà reçu</span><b>${eur(r2(c.recu+c.esp))}</b></div><div><span>Reste à recevoir</span><b>${eur(S.paid?0:c.reste)}</b></div></div>
+ <button class="btnT" data-act="week" data-w="0">Voir le détail ligne par ligne</button></div>
+ <button class="btnO" data-act="inst"${dispo>0?'':' disabled'}>${ic('bolt',18)} Demander un virement instantané</button>
+ ${c.pend?`<div class="note">Demande de ${eur(c.pend)} en cours de traitement par Feeling</div>`:''}
+ <div class="tiles"><div><span>Solde à recevoir</span><b>${eur(S.paid?0:c.reste)}</b><small>${S.paid?'payé le '+hd0(d).d:'virement prévu le '+dd(dayD(7))}</small></div><div><span>Net de ${MOL[m0]}</span><b>${eur(r2(mon))}</b><small>${mw} semaine${mw>1?'s':''} cumulée${mw>1?'s':''}</small></div></div>
+ <div class="wcard"><div class="row"><b class="grow" style="font-size:16px">Tes 8 dernières semaines</b><span class="sm2">net</span></div>${chartHtml(d)}</div>`;
 }
-function scrWal(d){
- if(S.sub==='week'){const o=!!S.wk;return `<button class="lk" data-act="sub" data-s="">${ic('back',16)} Portefeuille</button><h1>Ma paie</h1><div class="wk"><button data-act="wk" data-w="1" aria-label="Semaine précédente"${o?' disabled':''}>${ic('back',18)}</button><span>Semaine ${per(o)}</span><button data-act="wk" data-w="0" aria-label="Semaine suivante"${o?'':' disabled'}>${ic('chev',18)}</button></div>
-  <div class="c">${cascade(d,o)}</div><p style="font-size:12.5px">Touchez une ligne pour voir comment elle est calculée.</p><div class="c"><div class="ct">Mes courses</div>${ridesHtml(d,o)}</div>`;}
- const c=calc(d),o=calc(d,true),h=S.hist[d.id],due=S.paid?0:c.reste,p0=dayD(0);
- return `<h1>Portefeuille</h1><div class="hero"><div class="hl"><span>Solde à recevoir</span></div><div class="big2">${eur(due)}</div>
- ${S.paid?`<div class="st">Virement de ${eur(h[0].m)} envoyé le ${h[0].d}</div>`:S.req[d.id]?'<div class="st">Demande de virement envoyée, paiement en cours</div>':`<button class="btn" data-act="req"${due>0?'':' disabled'}>Demander mon virement</button>`}</div>
- <div class="s so" style="font-weight:700;letter-spacing:1.2px">MES SEMAINES</div>
- <button class="wrow" data-act="week" data-w="0"><span class="grow"><span class="t" style="display:block">Semaine ${per(0)}</span><span class="s">${S.paid?'Payée':'En cours de paiement'} · CA ${eur(c.ttc)}</span></span><b class="so">${eur(c.reste)}</b>${ic('chev',16)}</button>
- <button class="wrow" data-act="week" data-w="1"><span class="grow"><span class="t" style="display:block">Semaine ${per(1)}</span><span class="s ok">Payée le ${pad(p0.getDate())}/${pad(p0.getMonth()+1)} · CA ${eur(o.ttc)}</span></span><b class="so">${eur(o.reste)}</b>${ic('chev',16)}</button>`;
+function scrPay(d){
+ if(S.sub==='week'){const w=S.wk||0;return `<button class="lk" data-act="sub" data-s="">${ic('back',16)} Mes paies</button>${weekNav(w,'wk')}<div class="wcard">${cascade(d,w,'a')}</div><p class="sm2">Touche une ligne avec une flèche pour voir le calcul.</p><button class="btnO" data-act="mpg" data-p="courses" data-w="${w}">Voir les ${calc(d,w).n} courses de la semaine</button>`;}
+ return `<h1 class="t1">Mes paies</h1>`+[0,1,2,3,4,5,6,7].map(w=>{const c=calc(d,w),pd=wkPaid(w);return `<button class="wrow2" data-act="week" data-w="${w}"><span class="grow"><b>Semaine ${wn(w).slice(1)}</b><small>${per(w)}</small></span><span style="text-align:right"><b>${eur(c.net)}</b><small>${pd?'<span class="ok3">Payé</span>':'<span class="pay3">À payer</span>'}</small></span>${ic('chev',16)}</button>`;}).join('');
+}
+function scrVir(d){
+ const c=calc(d),ins=S.inst.filter(i=>i.did===d.id).slice().reverse();
+ return `<h1 class="t1">Mes virements</h1><button class="btnO" data-act="inst"${!S.paid&&c.dispo>0?'':' disabled'}>${ic('bolt',18)} Demander un virement instantané</button>
+ <div class="lab2">CETTE SEMAINE</div>${ins.map(i=>`<div class="vrow"><span class="vi">${ic('bolt',18)}</span><span class="grow"><b>Virement instantané</b><small>Demandé ${i.h}</small></span><span style="text-align:right"><b>${eur(i.m)}</b><small>${i.st==='done'?'<span class="ok3">Reçu</span>':'<span class="pay3">En cours</span>'}</small></span></div>`).join('')}
+ <div class="vrow"><span class="vi">${ic('bank',18)}</span><span class="grow"><b>Paie ${wn(0)}</b><small>${S.paid?'Envoyé le '+hd0(d).d:'Prévu le '+dd(dayD(7))}</small></span><span style="text-align:right"><b>${eur(S.paid?hd0(d).m:c.reste)}</b><small>${S.paid?'<span class="ok3">Payé</span>':'<span class="pay3">À payer</span>'}</small></span></div>
+ <div class="lab2">SEMAINES PRÉCÉDENTES</div>${[1,2,3,4,5,6,7].map(w=>{const x=calc(d,w);return `<div class="vrow"><span class="vi">${ic('bank',18)}</span><span class="grow"><b>Paie ${wn(w)}</b><small>Envoyé le ${dd(dayD(7-7*w))}</small></span><span style="text-align:right"><b>${eur(x.reste)}</b><small><span class="ok3">Payé</span></small></span></div>`;}).join('')}`;
+}
+function scrDocs(d){
+ const r=(t,s,b)=>`<div class="vrow"><span class="vi">${ic('doc',18)}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${b?'<button class="btnS" data-act="dl">Ouvrir</button>':''}</div>`;
+ return `<h1 class="t1">Mes documents</h1><div class="lab2">CONTRAT</div>${r('Contrat chauffeur Feeling','Signé le '+d.signed,1)}<div class="lab2">FICHES DE PAIE</div>${d.slips.length?d.slips.map(x=>r('Fiche de paie '+x,'Déposée par Feeling',1)).join(''):'<p class="sm2">Aucune fiche de paie pour le moment.</p>'}<div class="lab2">MES JUSTIFICATIFS</div>${DOCS.map(x=>r(x[1],'<span class="ok3">Validé</span>')).join('')}`;
 }
 function scrPlat(d){
  const c=calc(d);
- return `<h1>Mes plateformes</h1><p>Reliez chaque compte une seule fois. Vos courses et votre chiffre d'affaires arrivent ensuite automatiquement : ni vous ni l'équipe FEELING n'avez de montant à saisir.</p>`+
- Object.keys(PLAT).map(p=>{const l=d.links[p],b=c.by[p]||{m:0,n:0},ls=S.last[p]||STMT;return l?`<div class="pc"><div class="row">${mono(p,44)}<div class="grow"><div class="t">${PLAT[p].n}</div><div class="s">Relié depuis le ${l.since}</div></div><span class="chip ok">Relié</span></div><div class="pg"><div><b>${b.n}</b><span>Courses</span></div><div><b>${eur0(b.m)}</b><span>CA TTC</span></div><div><b>${ls.split(' à ')[1]}</b><span>${ls.split(' à ')[0]}</span></div></div><div class="s">Compte ${esc(l.mail)} · dernier relevé reçu ${ls}</div></div>`
-  :`<div class="pc" style="flex-direction:row;align-items:center">${mono(p,44)}<div class="grow"><div class="t">${PLAT[p].n}</div><div class="s wt">À relier</div></div><button class="btn b2 sm" data-act="link" data-p="${p}">Relier</button></div>`;}).join('')+
- `<div class="tip">Aucun mot de passe n'est demandé. FEELING reçoit les relevés des plateformes et rattache chaque course à votre compte grâce à l'identifiant relié.</div>`;
+ return `<h1 class="t1">Mes plateformes</h1><p class="sm2">Relie chaque compte une seule fois. Tes courses arrivent ensuite automatiquement, sans aucune saisie.</p>`+
+ Object.keys(PLAT).map(p=>{const l=d.links[p],b=c.by[p]||{m:0,n:0};return `<div class="vrow">${mono(p,42)}<span class="grow"><b>${PLAT[p].n}</b><small>${l?'Connecté depuis le '+l.since:'<span class="pay3">À relier</span>'}</small></span>${l?`<span style="text-align:right"><b>${eur(b.m)}</b><small>${b.n} courses</small></span>`:`<button class="btnS" data-act="link" data-p="${p}">Relier</button>`}</div>`;}).join('');
 }
-function scrDocs(d){
- return `<h1>Mes documents</h1><div class="s so">CONTRAT</div><div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">Contrat chauffeur FEELING</div><div class="s ok">Signé le ${d.signed}, identité vérifiée</div></div><button class="btn b2 sm" data-act="dl">Ouvrir</button></div>
- <div class="s so">BULLETINS DE PAIE</div>${d.slips.length?d.slips.map(x=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">${x}</div><div class="s">Déposé par FEELING</div></div><button class="btn b2 sm" data-act="dl">Ouvrir</button></div>`).join(''):'<div class="tip">Aucun bulletin pour le moment. Démo : déposez-en un depuis le back-office, rubrique Chauffeurs.</div>'}
- <div class="s so">MES JUSTIFICATIFS</div>${DOCS.map(x=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow t">${x[1]}</div><div class="s ok">Validé</div></div>`).join('')}`;
+function scrFrais(d){
+ return `<h1 class="t1">Notes de frais</h1><p class="sm2">La TVA de tes frais professionnels est récupérée : elle augmente ton net.</p>${d.frais.map(f=>`<div class="vrow"><span class="vi">${ic('doc',18)}</span><span class="grow"><b>${esc(f.l)}</b><small>${eur(f.ttc)} TTC</small></span><span style="text-align:right"><b class="ok3">+${eur(r2(f.ttc-f.ttc/(1+f.tva/100)))}</b><small>TVA récupérée</small></span></div>`).join('')||'<p class="sm2">Aucune note de frais cette semaine.</p>'}<button class="btnT" data-act="frais">${ic('plus',18)} Ajouter une note de frais</button>`;
 }
 const fils=d=>d.fil.concat(S.drivers.filter(x=>x.parrain===d.code).map(x=>({n:x.prenom+' '+x.nom[0]+'.',act:x.step==='active'})));
 function scrRef(d){
  const f=fils(d),a=f.filter(x=>x.act).length;
- return `<h1>Parrainage</h1><p>Invitez un chauffeur à rejoindre FEELING. Vous recevez ${S.r.prime} € quand il devient actif.</p><div class="hero" style="background:var(--li);color:var(--n1)"><div class="hl" style="color:var(--n1)">Votre code de parrainage</div><div class="big" style="font-size:30px;letter-spacing:2px">${esc(d.code)}</div><button class="btn" style="background:var(--n1);color:#fff" data-act="copyCode">Copier le code</button></div>
- <div class="s3"><div><b>${f.length}</b><span>Filleuls</span></div><div><b>${a}</b><span>Actifs</span></div><div><b class="ok">${a*S.r.prime} €</b><span>Primes</span></div></div>
- ${f.map(x=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">${esc(x.n)}</div><div class="s ${x.act?'ok">Actif, prime acquise':'wt">Inscription en cours'}</div></div><b class="num">${x.act?'+ '+S.r.prime+' €':''}</b></div>`).join('')||'<div class="tip">Aucun filleul pour le moment. Partagez votre code pour commencer.</div>'}`;
+ return `<h1 class="t1">Parrainage</h1><p class="sm2">Invite un chauffeur : tu reçois ${S.r.prime} € quand il devient actif.</p><div class="hcard"><div class="hl2">Ton code de parrainage</div><div class="netxl" style="font-size:30px;letter-spacing:2px">${esc(d.code)}</div><button class="btnT" data-act="copyCode">Copier le code</button></div>
+ <div class="tiles"><div><span>Filleuls actifs</span><b>${a} sur ${f.length}</b></div><div><span>Primes gagnées</span><b>${a*S.r.prime} €</b></div></div>
+ ${f.map(x=>`<div class="vrow"><span class="vi">${ic('user',18)}</span><span class="grow"><b>${esc(x.n)}</b><small>${x.act?'<span class="ok3">Actif, prime acquise</span>':'<span class="pay3">Inscription en cours</span>'}</small></span><b>${x.act?'+'+S.r.prime+' €':''}</b></div>`).join('')}`;
 }
-function scrPro(d){
- const bk=`<button class="lk" data-act="sub" data-s="">${ic('back',16)} Profil</button>`;
- if(S.sub==='docs')return bk+scrDocs(d);
- if(S.sub==='frais')return bk+`<h1>Notes de frais</h1><p>La TVA de vos frais professionnels est récupérée et vient augmenter votre net.</p>${d.frais.map(f=>`<div class="pc" style="flex-direction:row;align-items:center"><div class="grow"><div class="t">${esc(f.l)}</div><div class="s">${eur(f.ttc)} TTC · TVA ${f.tva} %</div></div><b class="num ok">+ ${eur(r2(f.ttc-f.ttc/(1+f.tva/100)))}</b></div>`).join('')||'<div class="tip">Aucune note de frais cette semaine.</div>'}<button class="btn" data-act="frais">${ic('plus',18)} Ajouter une note de frais</button>`;
- if(S.sub==='chat'){S.unD=0;const m=S.msgs[d.id]||[];return bk+`<h1>Contact</h1>${S.cb[d.id]?'<div class="pc s ok">Demande de rappel envoyée. Un conseiller vous rappelle.</div>':`<button class="btn gh sm" data-act="cb">${ic('tel',17)} Être rappelé par un conseiller</button>`}
-  ${m.length?m.map(x=>`<div class="bub ${x.f==='d'?'me':'th'}">${x.f==='a'?'<b style="font-size:12px;color:var(--li)">Équipe FEELING</b><br>':''}${esc(x.t)}<small>${x.h}</small></div>`).join(''):'<p>Écrivez à l\'équipe FEELING, elle vous répond ici.</p>'}
-  <div class="grow"></div><div class="snd"><input id="m_d" placeholder="Écrire un message" aria-label="Votre message"><button class="btn" style="border-radius:25px;width:50px;padding:0" data-act="sendD" aria-label="Envoyer">${ic('send')}</button></div>`;}
- const it=(a,i,t,s,x)=>`<button class="mi" ${a}><span class="ic">${ic(i)}</span><span class="grow"><span class="t" style="display:block">${t}</span><span class="s">${s}</span></span>${x||ic('chev',16)}</button>`;
- return `<div class="pc" style="align-items:center;text-align:center"><div class="av" style="width:64px;height:64px;border-radius:32px;font-size:21px">${ini(d)}</div><div><div class="t" style="font-size:19px">${esc(nm(d))}</div><div class="s">${esc(d.tel||'')}</div></div><span class="chip ok">Compte actif · contrat signé le ${d.signed}</span></div>`+
- it('data-act="sub" data-s="docs"','doc','Mes documents','Contrat, bulletins de paie, justificatifs')+it('data-act="sub" data-s="frais"','rev','Notes de frais',`${d.frais.length} note${d.frais.length>1?'s':''} cette semaine`)+it('data-act="sub" data-s="chat"','chat','Contact','Messagerie et demande de rappel',S.unD?`<span class="new">${S.unD}</span>`:'')+it('data-act="newd"','plus','Démo : nouvelle inscription','Tester le parcours d\'un nouveau chauffeur');
+function scrChat(d){
+ S.unD=0;const m=S.msgs[d.id]||[];
+ return `<h1 class="t1">Contact</h1>${S.cb[d.id]?'<div class="note">Demande de rappel envoyée. Un conseiller te rappelle.</div>':`<button class="btnO" data-act="cb">${ic('tel',17)} Être rappelé par un conseiller</button>`}
+ ${m.map(x=>`<div class="bub ${x.f==='d'?'me':'th'}">${x.f==='a'?'<b style="font-size:12px">Équipe Feeling</b><br>':''}${esc(x.t)}<small>${x.h}</small></div>`).join('')||'<p class="sm2">Écris à l\'équipe Feeling, elle te répond ici.</p>'}
+ <div class="grow"></div><div class="snd"><input id="m_d" placeholder="Écrire un message" aria-label="Ton message"><button class="btnT" style="width:50px;padding:0;margin:0" data-act="sendD" aria-label="Envoyer">${ic('send')}</button></div>`;
+}
+function scrMore(d){
+ const bk=`<button class="lk" data-act="mpg" data-p="">${ic('back',16)} Plus</button>`,p=S.sub;
+ if(p==='courses')return bk+`<h1 class="t1">Mes courses</h1>${weekNav(S.wk||0,'wkc')}<div class="wcard">${ridesHtml(d,S.wk||0)}</div>`;
+ if(p==='plat')return bk+scrPlat(d);if(p==='frais')return bk+scrFrais(d);if(p==='ref')return bk+scrRef(d);if(p==='chat')return bk+scrChat(d);
+ const it=(k,i,t,s,x)=>`<button class="vrow" data-act="mpg" data-p="${k}"><span class="vi">${ic(i,18)}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${x||''}${ic('chev',16)}</button>`;
+ return `<div class="vrow" style="border:0;background:none;padding:4px 0"><div class="av">${ini(d)}</div><span class="grow"><b style="font-size:18px">${esc(nm(d))}</b><small>${esc(d.tel||'')}</small></span></div>`+it('courses','rev','Mes courses','Le détail de chaque course')+it('plat','grid','Mes plateformes',Object.keys(d.links).length+' connectées')+it('frais','doc','Notes de frais',d.frais.length+' cette semaine')+it('ref','gift','Parrainage','Ton code et tes filleuls')+it('chat','chat','Contact','Messagerie et rappel',S.unD?`<span class="new">${S.unD}</span>`:'')+`<button class="vrow" data-act="newd"><span class="vi">${ic('plus',18)}</span><span class="grow"><b>Démo : nouvelle inscription</b><small>Tester le parcours d'un nouveau chauffeur</small></span></button>`;
 }
 function sheetHtml(d){
  const s=S.sheet;if(!s)return '';
- if(s.t==='frais')return `<div class="sheet"><div><div class="t" style="font-size:17px">Nouvelle note de frais</div><label class="fld">Type de frais<select id="fr_l">${['Carburant','Entretien du véhicule','Lavage','Péage','Téléphone'].map(x=>`<option>${x}</option>`).join('')}</select></label><label class="fld">Montant TTC (€)<input id="fr_m" inputmode="decimal" placeholder="Ex. 60"></label><p>La TVA à 20 % est récupérée automatiquement. La photo du justificatif sera demandée dans la version finale.</p><button class="btn" data-act="addFrais">Ajouter la note de frais</button><button class="btn gh sm" data-act="closeSheet">Annuler</button></div></div>`;
+ const box=b=>`<div class="sheet"><div>${b}</div></div>`;
+ if(s.t==='inst'){const c=calc(d);return box(`<div class="t" style="font-size:18px">Virement instantané</div><p class="sm2">Disponible maintenant : <b>${eur(c.dispo)}</b></p><label class="fld">Montant (€)<input id="in_m" inputmode="decimal" value="${String(c.dispo).replace('.',',')}"></label><p class="sm2">Ta demande est envoyée à Feeling, qui fait le virement. Le montant passe ensuite dans « Déjà reçu ».</p><button class="btnT" data-act="doInst">Envoyer ma demande</button><button class="btnO" data-act="closeSheet">Annuler</button>`);}
+ if(s.t==='frais')return box(`<div class="t" style="font-size:18px">Nouvelle note de frais</div><label class="fld">Type de frais<select id="fr_l">${['Carburant','Entretien du véhicule','Lavage','Péage','Téléphone'].map(x=>`<option>${x}</option>`).join('')}</select></label><label class="fld">Montant TTC (€)<input id="fr_m" inputmode="decimal" placeholder="Ex. 60"></label><p class="sm2">La TVA à 20 % est récupérée automatiquement.</p><button class="btnT" data-act="addFrais">Ajouter</button><button class="btnO" data-act="closeSheet">Annuler</button>`);
  const P=PLAT[s.p];
- return `<div class="sheet"><div>${s.busy?`<div class="spin"></div><div class="t" style="text-align:center">Recherche de vos courses ${P.n}</div><p style="text-align:center">Rattachement automatique au compte relié</p>`
-  :`<div class="row">${mono(s.p,44)}<div class="grow"><div class="t" style="font-size:17px">Relier mon compte ${P.n}</div><div class="s">Une seule fois, puis tout arrive automatiquement</div></div></div>
-  <label class="fld">E-mail de votre compte ${P.n}<input id="lk_m" type="email" value="${esc(mail(d))}" autocomplete="email"></label>
-  <p>FEELING s'en sert pour rattacher vos courses à votre compte. Aucun mot de passe n'est demandé.</p>
-  <button class="btn" data-act="doLink">Relier mon compte</button><button class="btn gh sm" data-act="closeSheet">Annuler</button>`}</div></div>`;
+ return box(s.busy?`<div class="spin"></div><div class="t" style="text-align:center">Recherche de tes courses ${P.n}</div>`:`<div class="row">${mono(s.p,44)}<div class="grow"><div class="t" style="font-size:17px">Relier mon compte ${P.n}</div><div class="sm2">Une seule fois, puis tout arrive automatiquement</div></div></div><label class="fld">E-mail de ton compte ${P.n}<input id="lk_m" type="email" value="${esc(mail(d))}"></label><p class="sm2">Aucun mot de passe n'est demandé.</p><button class="btnT" data-act="doLink">Relier mon compte</button><button class="btnO" data-act="closeSheet">Annuler</button>`);
 }
 function appHtml(){
  const d=me();if(!d||d.step!=='active')return onboard(d);
- const b=S.tab==='home'?scrHome(d):S.tab==='wal'?scrWal(d):S.tab==='plat'?scrPlat(d):S.tab==='ref'?scrRef(d):scrPro(d);
- const tb=(k,i,l)=>`<button data-act="tab" data-t="${k}" class="${S.tab===k?'on':''}">${ic(i,22)}${l}</button>`;
- return `<div class="scr">${b}</div>${sheetHtml(d)}<div class="tabs">${tb('home','home','Accueil')}${tb('wal','wal','Portefeuille')}${tb('plat','grid','Plateformes')}${tb('ref','gift','Parrainage')}${tb('pro','user','Profil'+(S.unD?' ('+S.unD+')':''))}</div>`;
+ const b={home:scrHome,pay:scrPay,vir:scrVir,docs:scrDocs,more:scrMore}[S.tab](d);
+ const tb=(k,i,l,x)=>`<button data-act="tab" data-t="${k}" class="${S.tab===k?'on':''}"><span class="ti">${ic(i,22)}</span>${l}${x||''}</button>`;
+ return `<div class="scr fapp">${b}</div>${sheetHtml(d)}<div class="tabs">${tb('home','home','Accueil')}${tb('pay','rev','Paies')}${tb('vir','swap','Virements')}${tb('docs','doc','Documents')}${tb('more','more','Plus',S.unD?` (${S.unD})`:'')}</div>`;
 }
 
 /* ---------- back-office ---------- */
@@ -436,7 +488,7 @@ const stPill=d=>d.step==='active'?'<span class="pill p-ok">Actif</span>':DOCS.so
 const head=(t,x)=>`<div class="mh"><h2>${t}</h2>${x||`<span class="per">Semaine ${PERIOD}</span>`}</div>`;
 function boDash(){
  const t=totals(),mx=Math.max(...Object.values(t.by).map(x=>x.m),1);
- return head('Tableau de bord')+`<div class="g4"><div class="kpi"><span>Chiffre d'affaires TTC</span><b>${eur(t.ttc)}</b><small>${t.n} courses, ${act().length} chauffeurs actifs</small></div><div class="kpi"><span>Revenus FEELING</span><b>${eur(r2(t.com+t.gest))}</b><small>Commission ${S.r.com} % et frais de gestion</small></div><div class="kpi"><span>Cotisations et TVA à reverser</span><b>${eur(r2(t.cot+t.tvaN))}</b><small>${eur(t.cot)} de cotisations, ${eur(t.tvaN)} de TVA</small></div><div class="kpi dk"><span>Net à verser aux chauffeurs</span><b>${eur(S.paid?0:t.reste)}</b><small>${S.paid?'Virements payés':'Avances déjà déduites'}</small></div></div>
+ return head('Tableau de bord')+`<div class="g4"><div class="kpi"><span>Chiffre d'affaires TTC</span><b>${eur(t.ttc)}</b><small>${t.n} courses, ${act().length} chauffeurs actifs</small></div><div class="kpi"><span>Revenus Feeling</span><b>${eur(r2(t.com+t.gest))}</b><small>Frais de service et commission</small></div><div class="kpi"><span>Cotisations et TVA à reverser</span><b>${eur(r2(t.cot+t.tvaN))}</b><small>${eur(t.cot)} de cotisations, ${eur(t.tvaN)} de TVA</small></div><div class="kpi dk"><span>Net à verser aux chauffeurs</span><b>${eur(S.paid?0:t.reste)}</b><small>${S.paid?'Virements payés':'Déjà reçu déduit'}</small></div></div>
  <div class="g2"><div class="w"><h3>Chiffre d'affaires par plateforme</h3>${Object.keys(PLAT).map(p=>`<div class="hb">${mono(p,30)}<span style="width:74px;font-weight:600">${PLAT[p].n}</span><span class="tr"><i style="width:${t.by[p].m/mx*100}%"></i></span><span class="num" style="width:96px;text-align:right;font-weight:600">${eur(t.by[p].m)}</span></div>`).join('')}<div class="mut">Tous les montants arrivent par les relevés des plateformes, sans saisie.</div></div>
  <div class="w"><h3>Où va le chiffre d'affaires</h3>${segHtml({ttc:t.ttc,tvaN:t.tvaN,com:t.com,gest:t.gest,cot:t.cot,net:t.net})}</div></div>
  <div class="tw"><table><thead><tr><th>Chauffeur</th><th class="r">Courses</th><th class="r">CA TTC</th><th class="r">Commission</th><th class="r">Cotisations</th><th class="r">Net</th></tr></thead><tbody>${act().map(d=>{const c=calc(d);return `<tr class="ck" data-act="sel" data-id="${d.id}" tabindex="0"><td><span class="bav">${ini(d)}</span><b>${esc(nm(d))}</b></td><td class="r">${c.n}</td><td class="r">${eur(c.ttc)}</td><td class="r">${eur(c.com)}</td><td class="r">${eur(c.cot)}</td><td class="r"><b>${eur(c.net)}</b></td></tr>`;}).join('')}</tbody></table></div>`;
@@ -449,7 +501,8 @@ function boDrivers(){
    const r=o.st==='pending'?`<button class="a l" data-act="val" data-d="${x[0]}">Valider</button><button class="a k" data-act="refu" data-d="${x[0]}" data-m="photo floue">Refuser : photo floue</button><button class="a k" data-act="refu" data-d="${x[0]}" data-m="document expiré">Refuser : expiré</button>`:o.st==='ok'?'<span class="pill p-ok">Validé</span>':o.st==='refused'?`<span class="pill p-k">Refusé : ${esc(o.motif)}</span>`:'<span class="mut">En attente du chauffeur</span>';
    return `<div class="doc">${p}<div class="grow" style="font-weight:600">${x[1]}</div>${r}</div>`;}).join('')+`<div class="mut">${allOk(d)?'Documents validés : le chauffeur passe à la vérification d\'identité puis à la signature du contrat.':'Le contrat n\'est proposé au chauffeur qu\'une fois tous les documents validés.'}</div></div>`;return h;}
  h+=`</div><div class="g2"><div class="w th-l"><h3>Détail du calcul</h3>${calcHtml(d,'b')}</div><div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-  <div class="w"><h3>Déductions individuelles</h3><label class="row"><span class="grow">Avance déjà versée (€)</span><input class="inp" style="width:110px;text-align:right" type="number" min="0" step="10" value="${d.avance||0}" data-av="${d.id}"></label><div class="mut">Déduite automatiquement du virement de la semaine.</div></div>
+  <div class="w"><h3>Commission de ce chauffeur</h3><label class="row"><span class="grow">Taux spécifique (%)</span><input class="inp" style="width:110px;text-align:right" type="number" min="0" max="50" step="0.5" placeholder="${S.r.com}" value="${d.comx!=null?d.comx:''}" data-comx="${d.id}"></label><div class="mut">Laisser vide pour appliquer le taux général (${S.r.com} %).</div></div>
+  <div class="w"><h3>Virements instantanés</h3>${S.inst.filter(i=>i.did===d.id).map(i=>`<div class="kv" style="font-size:14px"><span>${eur(i.m)} · ${i.h}</span><span>${i.st==='done'?'Traité':'En attente'}</span></div>`).join('')||'<div class="mut">Aucun cette semaine.</div>'}</div>
   <div class="w"><h3>Frais avec TVA récupérable</h3>${d.frais.map(f=>`<div class="kv" style="font-size:14px"><span>${esc(f.l)} (TVA ${f.tva} %)</span><span>${eur(f.ttc)} TTC</span></div>`).join('')||'<div class="mut">Aucun frais déclaré.</div>'}</div>
   <div class="w"><h3>Plateformes reliées</h3>${Object.keys(d.links).map(p=>`<div class="row">${mono(p,30)}<span class="grow" style="font-weight:600">${PLAT[p].n}</span><span class="mut">${esc(d.links[p].mail)}</span></div>`).join('')||'<div class="mut">Aucune plateforme reliée pour le moment.</div>'}</div>
   <div class="w"><div class="row"><h3 class="grow">Bulletins de paie</h3><button class="a" data-act="slip" data-id="${d.id}">${ic('up',16)} Déposer</button></div><div class="mut">${d.slips.join(', ')||'Aucun bulletin déposé.'}</div></div></div></div>`;
@@ -459,28 +512,28 @@ function boPlat(){
  const t=totals();
  return head('Plateformes et relevés')+`<div class="w"><h3>Comment le chiffre d'affaires arrive, sans saisie</h3>
   <div class="lvl"><span class="n">1</span><div><b>Relevés des plateformes</b> <span class="pill p-ok">Phase 1</span><div class="mut">Chaque plateforme fournit un relevé unique pour toute la flotte. Vous l'importez ici : chaque course est rattachée au bon chauffeur grâce au compte relié, et tous les calculs se font seuls.</div></div></div>
-  <div class="lvl"><span class="n">2</span><div><b>Réception automatique</b> <span class="pill p-b">Option</span><div class="mut">Les relevés envoyés par e-mail par les plateformes sont transférés vers une adresse FEELING dédiée et importés sans intervention.</div></div></div>
+  <div class="lvl"><span class="n">2</span><div><b>Réception automatique</b> <span class="pill p-b">Option</span><div class="mut">Les relevés envoyés par e-mail par les plateformes sont transférés vers une adresse Feeling dédiée et importés sans intervention.</div></div></div>
   <div class="lvl"><span class="n">3</span><div><b>Connexion directe par API</b> <span class="pill p-g">Phase 2</span><div class="mut">Les courses arrivent en continu, dès que la plateforme accorde un accès API au compte flotte de la coopérative.</div></div></div></div>
  ${S.imp?`<div class="w" style="border-color:#B9DB5A;background:#F6FCE4"><div class="lab" style="color:#2C4A00">RELEVÉ ${PLAT[S.imp.p].n.toUpperCase()} IMPORTÉ À ${S.imp.h}</div><div class="g4"><div><b class="so" style="font-size:22px">${S.imp.n}</b><div class="mut">courses ajoutées</div></div><div><b class="so" style="font-size:22px">${S.imp.dr}</b><div class="mut">chauffeurs reconnus</div></div><div><b class="so" style="font-size:22px">${eur(S.imp.m)}</b><div class="mut">de chiffre d'affaires TTC</div></div><div><b class="so" style="font-size:22px">0</b><div class="mut">montant à saisir</div></div></div><div class="mut">Les soldes des chauffeurs et le prochain fichier de virements sont déjà à jour.</div></div>`:''}
  <div class="tw"><table><thead><tr><th>Plateforme</th><th class="r">Comptes reliés</th><th class="r">Courses</th><th class="r">CA TTC</th><th>Dernier relevé</th><th></th></tr></thead><tbody>${Object.keys(PLAT).map(p=>`<tr><td>${mono(p,30)} <b style="margin-left:8px">${PLAT[p].n}</b></td><td class="r">${t.by[p].d}</td><td class="r">${t.by[p].n}</td><td class="r">${eur(t.by[p].m)}</td><td>${t.by[p].d?(S.last[p]||STMT):'<span class="mut">Aucun compte relié</span>'}</td><td class="r"><button class="a o" data-act="imp" data-p="${p}"${t.by[p].d?'':' disabled'}>${ic('down',16)} Importer</button></td></tr>`).join('')}</tbody></table></div>
  <div class="tw"><table><thead><tr><th>Chauffeur</th>${Object.keys(PLAT).map(p=>`<th>${PLAT[p].n}</th>`).join('')}</tr></thead><tbody>${act().map(d=>`<tr><td><b>${esc(nm(d))}</b></td>${Object.keys(PLAT).map(p=>`<td>${d.links[p]?`<span class="pill p-ok">Relié</span>`:'<span class="mut">Non relié</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <div class="mut">Démo : « Importer » charge un relevé d'exemple. Regardez l'application du chauffeur, les nouvelles courses y apparaissent aussitôt.</div>`;
 }
-const RULES=[['tva','TVA sur les courses','Taux appliqué au chiffre d\'affaires TTC des courses.',0,20,.5,' %'],['com','Commission FEELING','Pourcentage du chiffre d\'affaires hors taxes.',0,30,.5,' %'],['cot','Cotisations sociales','Appliquées à la part du chauffeur, hors indemnités.',0,45,.5,' %'],['repas','Indemnité repas','Par jour travaillé, versée sans cotisations.',0,25,1,' €'],['gest','Frais de gestion','Forfait fixe par chauffeur et par semaine.',0,60,1,' €'],['prime','Prime de parrainage','Versée au parrain quand le filleul devient actif.',0,200,10,' €']];
+const RULES=[['tva','TVA sur les courses','Taux appliqué au chiffre d\'affaires TTC des courses.',0,20,.5,' %'],['com','Commission Feeling','Pourcentage du chiffre d\'affaires hors taxes.',0,30,.5,' %'],['cot','Cotisations sociales','Appliquées à la part du chauffeur, hors indemnités.',0,45,.5,' %'],['repas','Indemnité repas','Par jour travaillé, versée sans cotisations.',0,25,1,' €'],['gest','Frais de service','Pourcentage du brut hors TVA.',0,20,.5,' %'],['prime','Prime de parrainage','Versée au parrain quand le filleul devient actif.',0,200,10,' €']];
 const rv=k=>String(S.r[k]).replace('.',',')+RULES.find(x=>x[0]===k)[6];
-const simD=()=>({id:'sim',prenom:'Simulation',nom:'libre',links:{},frais:[{l:'Carburant et entretien',ttc:r2(S.sim*.1),tva:20}],avance:0,jf:20,gw:4,rides:[{p:'uber',d:0,m:S.sim,cash:false}],old:[]});
+const simD=()=>({id:'sim',prenom:'Simulation',nom:'libre',links:{},comx:null,fw:[[{l:'Carburant et entretien',ttc:r2(S.sim*.1),tva:20}]],wk:[Array.from({length:20},(_,i)=>({p:'uber',d:i,m:r2(S.sim/20),cash:false}))]});
 function prevHtml(){const sim=S.prev==='sim',d=sim?simD():(drv(S.prev)||act()[0]),c=calc(d);return `<div class="row" style="flex-wrap:wrap"><h3 class="grow">Simulation en direct</h3><select class="inp" data-chg="prev" aria-label="Chauffeur simulé">${act().map(x=>`<option value="${x.id}"${x.id===d.id?' selected':''}>${esc(nm(x))}</option>`).join('')}<option value="sim"${sim?' selected':''}>Montant libre sur un mois</option></select></div>
- ${sim?`<label class="row"><span class="grow">Chiffre d'affaires TTC du mois (€)</span><input class="inp" style="width:120px;text-align:right" type="number" min="0" step="100" value="${S.sim}" data-sim="1"></label><div class="mut">Hypothèses : 20 jours travaillés, frais professionnels égaux à 10 % du chiffre d'affaires, 4 semaines de frais de gestion.</div>`:''}
- <div class="g3"><div class="kpi"><span>CA TTC</span><b>${eur(c.ttc)}</b></div><div class="kpi"><span>FEELING</span><b>${eur(r2(c.com+c.gest))}</b></div><div class="kpi dk"><span>Net chauffeur</span><b>${eur(c.net)}</b></div></div>${segHtml(c)}<div class="th-l">${calcHtml(d,'p')}</div>`;}
+ ${sim?`<label class="row"><span class="grow">Chiffre d'affaires TTC du mois (€)</span><input class="inp" style="width:120px;text-align:right" type="number" min="0" step="100" value="${S.sim}" data-sim="1"></label><div class="mut">Hypothèses : 20 jours travaillés, frais professionnels égaux à 10 % du chiffre d'affaires.</div>`:''}
+ <div class="g3"><div class="kpi"><span>CA TTC</span><b>${eur(c.ttc)}</b></div><div class="kpi"><span>Feeling</span><b>${eur(r2(c.com+c.gest))}</b></div><div class="kpi dk"><span>Net chauffeur</span><b>${eur(c.net)}</b></div></div>${segHtml(c)}<div class="th-l">${calcHtml(d,'p')}</div>`;}
 function boRules(){
  return head('Règles de calcul','<span class="per">Appliquées à tous les chauffeurs</span>')+`<div class="g2"><div class="w">${RULES.map(x=>`<div class="rl"><div class="row"><div class="grow"><b>${x[1]}</b><div class="mut">${x[2]}</div></div><span class="rv" id="rv_${x[0]}">${rv(x[0])}</span></div><input type="range" min="${x[3]}" max="${x[4]}" step="${x[5]}" value="${S.r[x[0]]}" data-rule="${x[0]}" aria-label="${x[1]}"></div>`).join('')}<div class="mut">Déplacez un curseur : le calcul, l'application des chauffeurs et le fichier de virements se mettent à jour immédiatement. Les taux affichés sont des exemples, à régler avec votre expert-comptable.</div></div><div class="w" id="prev">${prevHtml()}</div></div>`;
 }
 function payRows(){return act().map(d=>({d,c:calc(d)})).filter(x=>x.c.reste>0);}
 function boPay(){
- const rows=payRows(),tot=r2(rows.reduce((s,x)=>s+x.c.reste,0)),nr=Object.keys(S.req).length;
- return head('Virements')+`<div class="g2"><div class="w" style="background:var(--n1);color:#fff;border-color:var(--n1)"><div class="lab" style="color:var(--li)">VIREMENTS GROUPÉS</div><div style="color:var(--mu);font-size:13px">${S.paid?'Tous les virements sont payés':rows.length+' chauffeurs à payer'+(nr?', dont '+nr+' demande'+(nr>1?'s':'')+' en attente':'')}</div><div class="big" style="font-size:34px">${eur(S.paid?0:tot)}</div><div class="row" style="flex-wrap:wrap"><button class="a l" data-act="sepa"${tot>0&&!S.paid?'':' disabled'}>Générer le fichier SEPA pour Qonto</button>${S.sepa&&!S.paid?'<button class="a o" data-act="pay">Marquer comme payés</button>':''}</div></div>
+ const rows=payRows(),tot=r2(rows.reduce((s,x)=>s+x.c.reste,0)),nr=S.inst.filter(i=>i.st==='pending').length;
+ return head('Virements')+`${(()=>{const L=S.inst.map((i,k)=>[i,k]).filter(x=>x[0].st==='pending');return L.length?`<div class="w" style="border-color:#F2D27A;background:#FFFBEB"><div class="lab" style="color:#7A5200">DEMANDES DE VIREMENT INSTANTANÉ</div>${L.map(([i,k])=>`<div class="row" style="flex-wrap:wrap"><b class="grow">${esc(nm(drv(i.did)))} · ${eur(i.m)}</b><span class="mut">${i.h}</span><button class="a l" data-act="instDone" data-i="${k}">Virement fait : marquer traité</button></div>`).join('')}<div class="mut">Phase 1 : vous faites le virement depuis Qonto, puis vous le marquez traité. Le montant passe dans « Déjà reçu » chez le chauffeur. En phase 2, le même bouton déclenchera le paiement automatique.</div></div>`:''})()}<div class="g2"><div class="w" style="background:var(--n1);color:#fff;border-color:var(--n1)"><div class="lab" style="color:var(--li)">VIREMENTS GROUPÉS</div><div style="color:var(--mu);font-size:13px">${S.paid?'Tous les virements sont payés':rows.length+' chauffeurs à payer'+(nr?', dont '+nr+' demande'+(nr>1?'s':'')+' en attente':'')}</div><div class="big" style="font-size:34px">${eur(S.paid?0:tot)}</div><div class="row" style="flex-wrap:wrap"><button class="a l" data-act="sepa"${tot>0&&!S.paid?'':' disabled'}>Générer le fichier SEPA pour Qonto</button>${S.sepa&&!S.paid?'<button class="a o" data-act="pay">Marquer comme payés</button>':''}</div></div>
  <div class="w"><h3>Un seul import dans Qonto</h3><div class="mut">Le fichier XML SEPA (norme ISO 20022) contient un virement par chauffeur, avec le montant net déjà calculé. Vous l'importez dans Qonto, rubrique Virements groupés : aucun montant ni IBAN à retaper.</div></div></div>
- <div class="tw"><table><thead><tr><th>Chauffeur</th><th class="r">CA TTC</th><th class="r">Rémunération nette</th><th class="r">Avance</th><th class="r">Espèces</th><th class="r">À verser</th><th>IBAN</th><th>Statut</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(nm(x.d))}</b></td><td class="r">${eur(x.c.ttc)}</td><td class="r">${eur(x.c.net)}</td><td class="r">${x.c.av?'− '+eur(x.c.av):''}</td><td class="r">${x.c.esp?'− '+eur(x.c.esp):''}</td><td class="r"><b>${eur(x.c.reste)}</b></td><td class="mut">FR76 •••• 0185</td><td>${S.paid?'<span class="pill p-ok">Payé</span>':S.req[x.d.id]?'<span class="pill p-w">Demandé par le chauffeur</span>':'<span class="pill p-b">À payer</span>'}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td class="r"><b style="color:#1D46D8">${eur(tot)}</b></td><td></td><td></td></tr></tbody></table></div>
+ <div class="tw"><table><thead><tr><th>Chauffeur</th><th class="r">CA TTC</th><th class="r">Rémunération nette</th><th class="r">Déjà reçu</th><th class="r">Espèces</th><th class="r">À verser</th><th>IBAN</th><th>Statut</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(nm(x.d))}</b></td><td class="r">${eur(x.c.ttc)}</td><td class="r">${eur(x.c.net)}</td><td class="r">${x.c.recu?'− '+eur(x.c.recu):''}</td><td class="r">${x.c.esp?'− '+eur(x.c.esp):''}</td><td class="r"><b>${eur(x.c.reste)}</b></td><td class="mut">FR76 •••• 0185</td><td>${S.paid?'<span class="pill p-ok">Payé</span>':S.inst.some(i=>i.did===x.d.id&&i.st==='pending')?'<span class="pill p-w">Instantané demandé</span>':'<span class="pill p-b">À payer</span>'}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td class="r"><b style="color:#0F766E">${eur(tot)}</b></td><td></td><td></td></tr></tbody></table></div>
  ${S.sepa?`<div class="w"><div class="row" style="flex-wrap:wrap"><div class="grow lab">FICHIER XML SEPA PRÊT POUR QONTO</div><button class="a l" data-act="dlSepa">${ic('down',16)} Télécharger</button><button class="a o" data-act="copySepa">Copier</button></div><pre>${esc(S.sepa)}</pre><div class="mut">IBAN d'exemple.</div></div>`:''}`;
 }
 function boRef(){
@@ -493,7 +546,7 @@ function boMsg(){
  (m.length?`<div class="w"><div class="lab">CONVERSATION AVEC ${esc(nm(d).toUpperCase())}</div><div style="display:flex;flex-direction:column;gap:8px">${m.map(x=>`<div class="bub ${x.f==='a'?'me':'th'}">${esc(x.t)}<small>${x.h}</small></div>`).join('')}</div><div class="rp"><input class="inp" id="m_a" placeholder="Votre réponse" aria-label="Votre réponse"><button class="a b" data-act="sendA">Envoyer</button></div></div>`:'<div class="w mut">Aucun message. Écrivez depuis la rubrique Contact de l\'application : le message arrive ici.</div>');
 }
 function boHtml(){
- const pend=S.drivers.reduce((s,d)=>s+DOCS.filter(x=>d.docs[x[0]].st==='pending').length,0),nr=S.paid?0:Object.keys(S.req).length,nm2=S.unA+Object.keys(S.cb).length;
+ const pend=S.drivers.reduce((s,d)=>s+DOCS.filter(x=>d.docs[x[0]].st==='pending').length,0),nr=S.inst.filter(i=>i.st==='pending').length,nm2=S.unA+Object.keys(S.cb).length;
  const nb=(k,i,l,n)=>`<button data-act="bo" data-t="${k}" class="${S.bo===k?'on':''}">${ic(i,19)}${l}${n?`<span class="bd">${n}</span>`:''}</button>`;
  const pg={dash:boDash,drivers:boDrivers,plat:boPlat,rules:boRules,pay:boPay,ref:boRef,msg:boMsg}[S.bo]();
  return `<p class="cap">BACK-OFFICE FEELING</p><div class="bo"><nav class="side">${nb('dash','dash','Tableau de bord')}${nb('drivers','users','Chauffeurs',pend)}${nb('plat','grid','Plateformes')}${nb('rules','sli','Règles de calcul')}${nb('pay','bank','Virements',nr)}${nb('ref','gift','Parrainage')}${nb('msg','chat','Messages',nm2)}</nav><div class="main">${pg}</div></div>`;
@@ -503,12 +556,12 @@ function boHtml(){
 function renderApp(){const el=$('app'),d=me(),k=(d?d.id+d.step:'new')+S.tab+S.sub;let sc=el.querySelector('.scr');const top=sc&&el.dataset.k===k?sc.scrollTop:0;el.innerHTML=appHtml();el.dataset.k=k;sc=el.querySelector('.scr');if(sc)sc.scrollTop=top;if(d&&d.step==='contract'){S.drawn=false;sigInit();}}
 function renderBo(){$('bo').innerHTML=boHtml();const o=document.querySelector('.side .on');if(o&&window.innerWidth<=1020){const p=o.parentNode;p.scrollLeft=o.offsetLeft-p.offsetLeft-12;}}
 function render(){renderApp();renderBo();}
-function sigInit(){const c=$('sig');if(!c)return;const x=c.getContext('2d');let on=false;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#0A1638';
+function sigInit(){const c=$('sig');if(!c)return;const x=c.getContext('2d');let on=false;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#0B1A20';
  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];};
  c.addEventListener('pointerdown',e=>{on=true;const p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault();});
  c.addEventListener('pointermove',e=>{if(!on)return;const p=pos(e);x.lineTo(p[0],p[1]);x.stroke();S.drawn=true;});
  ['pointerup','pointerleave','pointercancel'].forEach(n=>c.addEventListener(n,()=>{on=false;}));}
-function sepaXml(rows,total){const id='FEELING-'+Date.now();return `<?xml version="1.0" encoding="UTF-8"?>
+function sepaXml(rows,total){const id='Feeling-'+Date.now();return `<?xml version="1.0" encoding="UTF-8"?>
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.03">
   <CstmrCdtTrfInitn>
     <GrpHdr>
@@ -516,18 +569,18 @@ function sepaXml(rows,total){const id='FEELING-'+Date.now();return `<?xml versio
       <CreDtTm>${new Date().toISOString().slice(0,19)}</CreDtTm>
       <NbOfTxs>${rows.length}</NbOfTxs>
       <CtrlSum>${total.toFixed(2)}</CtrlSum>
-      <InitgPty><Nm>FEELING</Nm></InitgPty>
+      <InitgPty><Nm>Feeling</Nm></InitgPty>
     </GrpHdr>
     <PmtInf>
       <PmtInfId>${id}-1</PmtInfId>
       <PmtMtd>TRF</PmtMtd>
-      <Dbtr><Nm>FEELING</Nm></Dbtr>
+      <Dbtr><Nm>Feeling</Nm></Dbtr>
 ${rows.map((x,i)=>`      <CdtTrfTxInf>
         <PmtId><EndToEndId>${id}-${i+1}</EndToEndId></PmtId>
         <Amt><InstdAmt Ccy="EUR">${x.c.reste.toFixed(2)}</InstdAmt></Amt>
         <Cdtr><Nm>${esc(nm(x.d))}</Nm></Cdtr>
         <CdtrAcct><Id><IBAN>FR7630001007941234567890185</IBAN></Id></CdtrAcct>
-        <RmtInf><Ustrd>Remuneration FEELING semaine ${PERIOD}</Ustrd></RmtInf>
+        <RmtInf><Ustrd>Remuneration Feeling semaine ${PERIOD}</Ustrd></RmtInf>
       </CdtTrfTxInf>`).join('\n')}
     </PmtInf>
   </CstmrCdtTrfInitn>
@@ -550,7 +603,7 @@ document.addEventListener('click',e=>{
  if(a==='idPhoto')d.idPhoto=true;
  if(a==='selfie'){d.selfie=true;S.checking=true;setTimeout(()=>{S.checking=false;d.idOk=true;render();},1800);}
  if(a==='toContract'){d.step='contract';S.read=false;}
- if(a==='sign'){if(!S.read){toast('Cochez la case pour accepter le contrat');return;}if(!S.drawn){toast('Signez dans le cadre blanc');return;}d.step='active';d.signed=today();S.tab='home';toast('Contrat signé, bienvenue chez FEELING');}
+ if(a==='sign'){if(!S.read){toast('Cochez la case pour accepter le contrat');return;}if(!S.drawn){toast('Signez dans le cadre blanc');return;}d.step='active';d.signed=today();S.tab='home';toast('Contrat signé, bienvenue chez Feeling');}
  if(a==='tab'){S.tab=el.dataset.t;S.sub='';S.all=false;}
  if(a==='sub')S.sub=el.dataset.s;
  if(a==='open')S.open[el.dataset.k]=!S.open[el.dataset.k];
@@ -559,7 +612,12 @@ document.addEventListener('click',e=>{
  if(a==='link')S.sheet={t:'link',p:el.dataset.p};
  if(a==='frais')S.sheet={t:'frais'};
  if(a==='wk'){S.wk=+el.dataset.w;S.all=false;}
- if(a==='week'){S.tab='wal';S.sub='week';S.wk=+el.dataset.w;S.all=false;}
+ if(a==='week'){S.tab='pay';S.sub='week';S.wk=+el.dataset.w;S.open={};}
+ if(a==='wkc'){S.wk=+el.dataset.w;S.all=false;}
+ if(a==='mpg'){S.tab='more';S.sub=el.dataset.p;S.all=false;S.rf='all';if(el.dataset.w)S.wk=+el.dataset.w;}
+ if(a==='inst')S.sheet={t:'inst'};
+ if(a==='doInst'){const c=calc(d),m=r2(parseFloat(String($('in_m').value).replace(',','.')));if(!(m>0)||m>c.dispo){toast('Montant possible : jusqu\'à '+eur(c.dispo));return;}S.inst.push({did:d.id,m,st:'pending',h:'aujourd\'hui à '+hm()});S.sheet=null;toast('Demande envoyée à Feeling');}
+ if(a==='instDone'){S.inst[+el.dataset.i].st='done';S.sepa='';toast('Virement instantané marqué comme traité');}
  if(a==='addFrais'){const m=parseFloat(String($('fr_m').value).replace(',','.'));if(!(m>0)){toast('Indiquez le montant de la note de frais');return;}d.frais.push({l:$('fr_l').value,ttc:r2(m),tva:20});S.sheet=null;S.sepa='';toast('Note de frais ajoutée : '+eur(r2(m-m/1.2))+' de TVA récupérée');}
  if(a==='closeSheet')S.sheet=null;
  if(a==='doLink'){const p=S.sheet.p,m=$('lk_m').value.trim()||mail(d);S.sheet.busy=true;setTimeout(()=>{d.links[p]={mail:m,since:today()};const k=p==='uber'?14:9;d.rides.push(...gen(Date.now()%9973,p,k,d.days));srt(d.rides);S.sheet=null;S.last[p]='auj. à '+hm();S.paid=false;S.sepa='';render();toast(`Compte ${PLAT[p].n} relié : ${k} courses reçues, aucune saisie`);},1700);}
@@ -579,7 +637,7 @@ document.addEventListener('click',e=>{
  if(a==='imp'){const p=el.dataset.p,R=rnd(Date.now()%99991);let n=0,dr=0,m=0;act().filter(x=>x.links[p]).forEach(x=>{const k=1+Math.floor(R()*3),g=gen(Math.floor(R()*1e6),p,k,x.days,true);x.rides.forEach(y=>y.nw=false);x.rides.push(...g);srt(x.rides);n+=k;dr++;g.forEach(y=>m+=y.m);});S.last[p]='auj. à '+hm();S.imp={p,n,dr,m:r2(m),h:hm()};S.paid=false;S.sepa='';toast(`Relevé ${PLAT[p].n} importé : ${n} courses rattachées automatiquement`);}
  if(a==='sepa'){const rows=payRows();S.sepa=sepaXml(rows,rows.reduce((s,x)=>s+x.c.reste,0));toast('Fichier SEPA généré : '+rows.length+' virements');}
  if(a==='copySepa'){copy(S.sepa,'Fichier copié');return;}
- if(a==='dlSepa'){try{const u=URL.createObjectURL(new Blob([S.sepa],{type:'application/xml'})),l=document.createElement('a');l.href=u;l.download='FEELING_virements_SEPA.xml';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Fichier téléchargé');}catch(err){toast('Téléchargement impossible ici, utilisez Copier');}return;}
+ if(a==='dlSepa'){try{const u=URL.createObjectURL(new Blob([S.sepa],{type:'application/xml'})),l=document.createElement('a');l.href=u;l.download='Feeling_virements_SEPA.xml';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Fichier téléchargé');}catch(err){toast('Téléchargement impossible ici, utilisez Copier');}return;}
  if(a==='pay'){payRows().forEach(x=>{(S.hist[x.d.id]=S.hist[x.d.id]||[]).unshift({d:today(),m:x.c.reste});});S.paid=true;S.req={};S.sepa='';toast('Virements marqués comme payés');}
  render();
  if(a==='sendD'&&$('m_d'))$('m_d').focus();
@@ -589,7 +647,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.up&&t.files&&t.files[0]){const k=t.dataset.up,d=me(),r=new FileReader();r.onload=()=>{d.docs[k]={st:'pending',img:r.result};S.sel=d.id;S.bo='drivers';toast('Document envoyé pour validation');render();};r.readAsDataURL(t.files[0]);}
  if(t.dataset.chg==='prev'){S.prev=t.value;renderBo();}
  if(t.dataset.sim){S.sim=Math.max(0,parseFloat(t.value)||0);renderBo();}
- if(t.dataset.av){drv(t.dataset.av).avance=Math.max(0,parseFloat(t.value)||0);S.sepa='';render();}
+ if(t.dataset.comx){const v=t.value.trim();drv(t.dataset.comx).comx=v===''?null:Math.max(0,parseFloat(v.replace(',','.'))||0);S.sepa='';render();}
  if(t.dataset.chk)S.read=t.checked;
 });
 document.addEventListener('input',e=>{
